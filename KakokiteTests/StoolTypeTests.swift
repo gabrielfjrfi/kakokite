@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import UIKit
 @testable import Kakokite
 
 struct StoolTypeTests {
@@ -12,5 +13,11 @@ struct StoolTypeTests {
         let entry = Entry(date: Date(timeIntervalSince1970: 1_800_000_000), stoolType: .type1)
         entry.stoolTypeRaw = 99
         #expect(entry.stoolType == .type4)
+    }
+
+    @Test func everyTypeHasAnImage() {
+        for type in StoolType.allCases {
+            #expect(UIImage(named: type.imageName) != nil, "No image named \(type.imageName)")
+        }
     }
 }
