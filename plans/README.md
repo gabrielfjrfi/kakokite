@@ -10,8 +10,8 @@ The owner directs with a few commands (`DRIVING.md`); the coordinator runs
 this loop.
 
 0. **Before the first plan.** `PRODUCT.md` is agreed with the owner, then
-   `SCREENS.md` and `ROADMAP.md` if the app needs them (see "Small apps"
-   below), then `ARCHITECTURE.md` (and `SPEC.md` if the app has core logic).
+   `SCREENS.md`, `ROADMAP.md` and `ARCHITECTURE.md`. Kakokite has no core
+   package and no `SPEC.md`.
 1. **Plan.** On the Mac, the coordinator starts a branch
    `plan/NNN-short-name` from an up-to-date `main`, writes
    `plans/NNN-short-name.md` (three-digit number, kebab-case name), commits
@@ -24,7 +24,7 @@ this loop.
    ends its session with the same text as its final report, which reaches the
    coordinator. The coordinator then stops the session and reviews.
 4. **Review.** The coordinator checks the response *and the uncommitted diff*
-   against the plan, `SCREENS.md`, tests and `SPEC.md`, and looks at every
+   against the plan, `SCREENS.md` and tests, and looks at every
    screenshot. Good: commit on the branch (screenshots included), add a
    `CHANGELOG.md` line if the user sees a change, push, and open a pull
    request in the format below. Not good: a follow-up plan, either a lettered revision
@@ -129,33 +129,32 @@ Tests to add or update, by name and what each asserts.
 
 Follow these whenever you implement a plan.
 
-1. **Read first.** Read the plan in full, then `ARCHITECTURE.md`, and
-   `SPEC.md` if the plan touches core behaviour.
+1. **Read first.** Read the plan in full, then `ARCHITECTURE.md` and the
+   `SCREENS.md` states the plan names.
 2. **Do only what the plan says.** No drive-by refactors, renames, formatting
    sweeps or extra features. If you notice something worth changing, list it
    under *Suggestions* in your response instead.
 3. **Ambiguity stops you.** If the plan is unclear, contradicts the code, or
    would break something, do not guess. Implement what is unambiguous, stop,
    and explain the problem under *Open questions*.
-4. **The core is protected.** Do not modify anything under `<CorePackage>/`
-   (including its tests and fixtures) unless the plan explicitly says so.
-   Never edit `Fixtures/` or any `*expected.json` to make a test pass.
+4. **Tests are the contract.** Never weaken or delete an existing test, or
+   edit fake data or an expected value, to make a test pass. If a test looks
+   wrong, stop with an open question.
 5. **Plans are read-only.** Never edit a plan file. Write only the response
    file for the plan you implemented.
 6. **Verify before reporting.** All of these are required. Use Xcode's
    tools (see "Tools on the Mac" below).
-   - **Build** the `<Scheme>` scheme for an iPhone simulator. Read the build
+   - **Build** the `Kakokite` scheme for an iPhone simulator. Read the build
      log and list every warning in files you changed, or "none".
-   - **Release build:** also build `<Scheme>` with the Release configuration
+   - **Release build:** also build `Kakokite` with the Release configuration
      for an iPhone simulator. It must succeed.
-   - **Core tests:** `swift test --package-path <CorePackage>`. All pass.
-   - **App tests:** run the `<TestTarget>` target. All pass. If the plan
+   - **App tests:** run the `KakokiteTests` target. All pass. If the plan
      changes app logic (view models, formatting, rules), add or update tests.
    - **Simulator checks:** on a named iPhone simulator (the newest installed;
      name it in the response), launch the app, carry out **every** acceptance
      criterion, and take a screenshot as evidence for each. Use the
-     `-FixtureData` launch argument (fake data, no network) for anything that
-     needs content on screen. Save screenshots as
+     `-FixtureData` or `-FixtureEmpty` launch argument (fake data, in
+     memory) for anything that needs a known state on screen. Save screenshots as
      `plans/NNN-short-name/NN-what-it-shows.png` and link them.
    - **Accessibility checks:** for every screen the plan touches, one
      screenshot at the largest accessibility text size and one in Dark Mode,
@@ -182,15 +181,14 @@ on the `.xcodeproj` (the first time for an app, the owner clicks Allow).
 
 - **Build and issues:** `BuildProject`, then `GetBuildLog` and
   `XcodeListNavigatorIssues` for warnings.
-- **Release build:** `xcodebuild -scheme <Scheme> -configuration Release
+- **Release build:** `xcodebuild -scheme Kakokite -configuration Release
   -destination 'platform=iOS Simulator,name=<simulator>' build`.
-- **Tests:** `RunSomeTests` / `RunAllTests` for `<TestTarget>`;
-  `swift test --package-path <CorePackage>` for the core.
+- **Tests:** `RunSomeTests` / `RunAllTests` for `KakokiteTests`.
 - **Previews:** `RenderPreview` to check a SwiftUI view quickly. A preview is
   not acceptance evidence; screenshots come from the running app.
 - **Simulator screenshots:** build with `xcodebuild ... -derivedDataPath
   build/` for the simulator, then `xcrun simctl boot`, `install`,
-  `launch <bundle id> -FixtureData`, and `xcrun simctl io booted screenshot
+  `launch <the app's bundle ID> -FixtureData`, and `xcrun simctl io booted screenshot
   plans/NNN-short-name/NN-what-it-shows.png`.
 - **Accessibility screenshots:** `xcrun simctl ui booted content_size
   accessibility-extra-extra-extra-large` and `xcrun simctl ui booted
@@ -221,7 +219,6 @@ Anything done differently from the plan, and why. "None" if none.
 ## Verification
 - Build: succeeded / failed on <simulator>. Warnings in changed files: none / list.
 - Release build: succeeded / failed.
-- Core tests: N passed, N failed (name any failures).
 - App tests: N passed, N failed (name any failures; list tests added).
 - Simulator checks (<simulator name>):
   1. <criterion> — pass / fail — [screenshot](NNN-short-name/01-....png)
@@ -244,7 +241,7 @@ app's folder, with this prompt for each plan. If Remote Control isn't
 available, it gives the owner the same prompt to paste into Xcode's agent.
 
 > Implement `plans/NNN-short-name.md`. Follow `plans/README.md` exactly: read
-> the plan, ARCHITECTURE.md, SPEC.md and the SCREENS.md states the plan names
+> the plan, ARCHITECTURE.md and the SCREENS.md states the plan names
 > first; do only what the plan says, and if anything is unclear or
 > contradicts the code, implement what is unambiguous and stop with Open
 > questions. Open the project in Xcode with `XcodeOpenWorkspace` and use
