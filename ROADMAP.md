@@ -8,13 +8,14 @@ cuts milestones.
 | # | Milestone | Delivers (from `PRODUCT.md`) | Plans | Status |
 |---|---|---|---|---|
 | M0 | Foundations | Project, tests, fake data, CI, TestFlight | 001 | Not started |
-| M1 | Log a movement | Stored entries, the Log screen (S1) and the entry sheet for new entries (S2-new) | | Not started |
-| M2 | History | Edit and delete (S2-edit), day grouping and counts | | Not started |
-| M3 | Summary | Per-day and per-week counts, most common type (S3) | | Not started |
-| M4 | Release prep | Everything in `RELEASE.md` | | Not started |
+| M1 | One-tap logging | Stored entries and the Log screen with seven type buttons, today's entries and Undo (S1) | | Not started |
+| M2 | Details and history | The entry sheet with optional details (S3) and History by day (S2) | | Not started |
+| M3 | Fiber alongside | Reading fiber from Apple Health, the fiber target and Trends (S4) | | Not started |
+| M4 | Doctor report | PDF and CSV for a date range (S5) | | Not started |
+| M5 | Release prep | Everything in `RELEASE.md` | | Not started |
 
 ## After v1
 Ideas parked for later. Nothing here is planned until it moves into the table.
-- Apple Health, iCloud sync, reminders, export for a doctor.
-- More detail per entry (urgency, pain, blood, colour).
-- Widget or Lock Screen button for one-tap logging.
+- Reminders, iCloud sync.
+- Other Apple Health data alongside (water, exercise, sleep).
+- Widget or Lock Screen button for one-tap logging; Apple Watch.

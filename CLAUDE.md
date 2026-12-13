@@ -1,22 +1,20 @@
-# <AppName> — instructions for coding agents
+# Kakokite — instructions for coding agents
 
-<One sentence: what the app does.> An iPhone app (SwiftUI).
+Kakokite is a private log of bowel movements. An iPhone app (SwiftUI).
 
-What to build is in `PRODUCT.md` (why and for whom), and, when the app has
-them, `SCREENS.md` (every screen and state) and `ROADMAP.md` (milestones). How it's built is in
-`ARCHITECTURE.md`. If the app has a core logic package, `<CorePackage>/`,
-`SPEC.md` is its contract.
+What to build is in `PRODUCT.md` (why and for whom), `SCREENS.md` (every
+screen and state) and `ROADMAP.md` (milestones). How it's built is in
+`ARCHITECTURE.md`. There is no core package and no `SPEC.md`.
 
 **All work is driven by plans** (full or lite). Before changing anything, read
 [`plans/README.md`](plans/README.md) and follow its rules: implement only the
-plan you were given, never modify `<CorePackage>/` unless the plan says so,
-verify with the build, tests and simulator checks, never commit or push, and
+plan you were given, verify with the build, tests and simulator checks, never commit or push, and
 write your report to `plans/NNN-name.response.md` as well as in the chat.
 Use Xcode's MCP tools (`mcp__xcode__*`) for building, testing and previews
 when you have them; `plans/README.md` ("Tools on the Mac") says how.
 
 ## Always
-- Swift 6 strict concurrency; SwiftUI; iPhone only, iOS <min version>+.
+- Swift 6 strict concurrency; SwiftUI; iPhone only, iOS 26+.
 - Tokens and keys go in the Keychain
   (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`), never in UserDefaults,
   files, logs or error messages.
