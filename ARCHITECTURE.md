@@ -69,6 +69,8 @@ a fake `FiberSource`, never Apple Health:
 - `-FixtureData`: several months of made-up entries covering all seven types
   and every detail, with made-up daily fiber.
 - `-FixtureEmpty`: no entries.
+- `-FixtureJustLogged`: as `-FixtureData`, and the Log screen opens as if a
+  type 4 movement had just been logged, with the confirmation kept on screen.
 - `-FixtureNoHealth`: entries as `-FixtureData`, Apple Health not connected.
 - `-FixtureNoFiber`: entries as `-FixtureData`, connected but no fiber data.
 
