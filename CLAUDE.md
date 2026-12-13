@@ -3,7 +3,8 @@
 Kakokite is a private log of bowel movements. An iPhone app (SwiftUI).
 
 What to build is in `PRODUCT.md` (why and for whom), `SCREENS.md` (every
-screen and state) and `ROADMAP.md` (milestones). How it's built is in
+screen and state) and `ROADMAP.md` (milestones). How it looks is in
+`DESIGN.md` and the mockups in `design/`. How it's built is in
 `ARCHITECTURE.md`. There is no core package and no `SPEC.md`.
 
 **All work is driven by plans** (full or lite). Before changing anything, read
