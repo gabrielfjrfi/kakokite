@@ -6,7 +6,7 @@ Plans cite states by ID in their acceptance criteria (e.g. "shows S2-empty").
 ## Navigation
 Three tabs: **Log** (S1), **History** (S2) and **Trends** (S4). The entry
 sheet (S3) opens from an entry on Log or History. The report screen (S5)
-opens from Trends.
+opens from Trends. Settings (S6) opens from a gear button on Log.
 
 ## Screens
 
@@ -72,6 +72,16 @@ Purpose: make something to hand to a doctor.
 Actions: Share PDF and Share CSV open the system share sheet. The PDF shows
 the period, movements per week, how often each type occurred, entries with
 details flagged (blood, severe pain or urgency), and daily fiber if included.
+
+### S6 — Settings
+Purpose: choose how the app looks.
+
+| State | ID | What the user sees | How to reach it with fake data |
+|---|---|---|---|
+| Settings | S6-settings | A sheet titled Settings with one choice, Appearance: System, Light or Dark, and Done | `-FixtureData`, Log, tap the gear |
+
+Actions: choosing an appearance changes the whole app at once and is
+remembered. System follows the iPhone's setting and is the default.
 
 ## Design rules
 The look of the app (colour, type, spacing, the seven type icons, the app

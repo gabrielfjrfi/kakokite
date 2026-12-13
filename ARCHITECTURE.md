@@ -33,7 +33,8 @@ The app makes no network requests.
   a test that loads a store in the previous format.
 - Never delete user data on a failed migration; keep the old store and show
   an error.
-- UserDefaults is for preferences only (the fiber target, the Trends range).
+- UserDefaults is for preferences only (the appearance, the fiber target, the
+  Trends range).
 - Fiber is never stored: it is read from Apple Health each time.
 
 ## Apple Health
