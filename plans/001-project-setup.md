@@ -117,9 +117,9 @@ later plans use for preferences.
   every test.
 
 ## Must not change
-- The bundle ID, the signing team and signing style, entitlements,
-  `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`. (The coordinator sets
-  the final bundle ID separately, once the owner has chosen it.)
+- The bundle ID (`com.gabrielfernandez.kakokite`, final), the signing team
+  and signing style, entitlements,
+  `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`.
 - `CLAUDE.md`, `AGENTS.md`, `plans/README.md`, `.claude/settings.json`,
   `.gitignore`, and the product docs (`PRODUCT.md`, `SCREENS.md`,
   `ROADMAP.md`, `ARCHITECTURE.md`, `RELEASE.md`, `CHANGELOG.md`).
