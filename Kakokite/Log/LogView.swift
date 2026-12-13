@@ -23,7 +23,7 @@ struct LogView: View {
     private static let cardGap: CGFloat = 8
     private static let cardRadius: CGFloat = 16
 
-    @ScaledMetric private var buttonImageSize: CGFloat = 36
+    @ScaledMetric private var buttonImageSize: CGFloat = 40
     @ScaledMetric private var rowImageSize: CGFloat = 30
 
     private var service: LogService { LogService(context: modelContext) }
@@ -82,18 +82,11 @@ struct LogView: View {
                 }
             }
         } else {
-            // Two columns; the odd one out (type 7) takes the full width.
-            let types = StoolType.allCases
-            VStack(spacing: Self.cardGap) {
-                ForEach(Array(stride(from: 0, to: types.count, by: 2)), id: \.self) { index in
-                    HStack(spacing: Self.cardGap) {
-                        typeButton(types[index])
-                        if index + 1 < types.count {
-                            typeButton(types[index + 1])
-                        }
-                    }
-                    // Both cards in a row take the height of the taller one.
-                    .fixedSize(horizontal: false, vertical: true)
+            // Two columns of cards that are all the same size; the odd one
+            // out (type 7) sits alone in the left column of the last row.
+            EqualCardGrid(columns: 2, spacing: Self.cardGap) {
+                ForEach(StoolType.allCases) { type in
+                    typeButton(type)
                 }
             }
         }
@@ -103,21 +96,21 @@ struct LogView: View {
         Button {
             log(type)
         } label: {
-            HStack(spacing: 12) {
-                typeImage(type, size: buttonImageSize)
-                VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 10) {
+                    typeImage(type, size: buttonImageSize)
                     Text(type.title)
                         .font(.headline)
                         .foregroundStyle(.primary)
-                    Text(type.summary)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
                 }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
+                Text(type.summary)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, minHeight: 68, maxHeight: .infinity, alignment: .leading)
+            .multilineTextAlignment(.leading)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .buttonStyle(CardButtonStyle())
         .accessibilityLabel(Text("\(type.title), \(type.summary)"))
@@ -276,6 +269,46 @@ private struct CardButtonStyle: ButtonStyle {
             )
             .contentShape(RoundedRectangle(cornerRadius: 16))
             .opacity(configuration.isPressed ? 0.5 : 1)
+    }
+}
+
+/// A grid whose cells are all the same size: equal columns, and every cell
+/// as tall as the tallest one in the whole grid. A last row that isn't full
+/// starts at the leading edge and leaves the rest empty.
+private struct EqualCardGrid: Layout {
+    let columns: Int
+    let spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let width = proposal.width, !subviews.isEmpty else {
+            return proposal.replacingUnspecifiedDimensions()
+        }
+        let cell = cellSize(in: width, subviews: subviews)
+        let rows = CGFloat((subviews.count + columns - 1) / columns)
+        return CGSize(width: width, height: rows * cell.height + (rows - 1) * spacing)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let cell = cellSize(in: bounds.width, subviews: subviews)
+        for (index, subview) in subviews.enumerated() {
+            let column = CGFloat(index % columns)
+            let row = CGFloat(index / columns)
+            subview.place(
+                at: CGPoint(
+                    x: bounds.minX + column * (cell.width + spacing),
+                    y: bounds.minY + row * (cell.height + spacing)
+                ),
+                proposal: ProposedViewSize(cell)
+            )
+        }
+    }
+
+    private func cellSize(in width: CGFloat, subviews: Subviews) -> CGSize {
+        let cellWidth = max(0, (width - spacing * CGFloat(columns - 1)) / CGFloat(columns))
+        let height = subviews
+            .map { $0.sizeThatFits(ProposedViewSize(width: cellWidth, height: nil)).height }
+            .max() ?? 0
+        return CGSize(width: cellWidth, height: height)
     }
 }
 
