@@ -60,7 +60,7 @@ A smiling orange kite (`#F0702A`) on cream (`#F8E1BE`), a play on the name:
 | S5 Report | `s5-report.jpg` |
 | Style guide, type icons | `style-guide.jpg`, `type-icons.jpg` |
 
-Decisions shown in the mockups: type buttons in a two-column grid (type 7
-full width); Trends plots each movement as a dot by day and type, above
+Decisions shown in the mockups: type buttons in a two-column grid of cards that are all
+the same size (type 7 sits alone in the last row, left column); Trends plots each movement as a dot by day and type, above
 fiber bars against the target, with a weekly table as the text equivalent;
 in the entry sheet, tapping a selected option again clears it.
