@@ -17,11 +17,12 @@ Purpose: record a movement in one tap.
 |---|---|---|---|
 | Nothing today | S1-empty | Seven type buttons (number, short description, icon) and a line saying nothing is logged today | `-FixtureEmpty` |
 | Logged today | S1-content | The seven type buttons, then today's entries, newest first: time, type, and which details are filled in | `-FixtureData` |
-| Just logged | S1-logged | As S1-content, with the new entry on top and a short confirmation offering Add details and Undo | `-FixtureData`, tap a type |
+| Just logged | S1-logged | As S1-content, with the new entry on top and a short confirmation offering Add details and Undo | `-FixtureJustLogged` (or `-FixtureData`, tap a type) |
 
 Actions: tapping a type button records that type at the current time, with
 no further step. Add details, or tapping an entry, opens S3. Undo removes the
-entry just logged.
+entry just logged. Until S3 exists (M2), the confirmation offers only Undo
+and entries don't respond to taps.
 
 ### S2 — History
 Purpose: review and correct past entries.
@@ -73,6 +74,9 @@ the period, movements per week, how often each type occurred, entries with
 details flagged (blood, severe pain or urgency), and daily fiber if included.
 
 ## Design rules
+The look of the app (colour, type, spacing, the seven type icons and
+mockups of every screen) is set in the design milestone (D1 in
+`ROADMAP.md`). Until it is approved, screens use plain system components.
 - Follow Apple's Human Interface Guidelines and system components first.
 - SF Symbols for icons; system fonts with Dynamic Type; semantic colours
   (works in Light and Dark Mode).

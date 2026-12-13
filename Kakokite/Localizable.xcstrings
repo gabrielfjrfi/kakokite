@@ -1,11 +1,80 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Fake data" : {
-      "comment" : "Shown under the app name when the app was launched with made-up data (Debug builds only)."
+    "%@, %@" : {
+      "comment" : "Accessibility label of a type button on the Log screen: the type's title, then its description. For example \"Type 4, Smooth and soft\"."
     },
-    "Kakokite" : {
-      "comment" : "The app name, shown as the heading of the placeholder screen."
+    "Logged type %lld at %@" : {
+      "comment" : "Confirmation shown after logging a movement. The first value is the type number (1 to 7), the second is the time, for example \"Logged type 4 at 09:41\"."
+    },
+    "Logs a movement now" : {
+      "comment" : "Accessibility hint of a type button on the Log screen."
+    },
+    "Log" : {
+      "comment" : "Title of the Log screen."
+    },
+    "Lumpy and sausage-shaped" : {
+      "comment" : "Description of type 2."
+    },
+    "Mushy with ragged edges" : {
+      "comment" : "Description of type 6."
+    },
+    "Nothing logged today" : {
+      "comment" : "Shown on the Log screen under \"Today\" when no movement has been logged today."
+    },
+    "OK" : {
+      "comment" : "Button that dismisses an error alert."
+    },
+    "Separate hard lumps" : {
+      "comment" : "Description of type 1."
+    },
+    "Sausage-shaped with cracks" : {
+      "comment" : "Description of type 3."
+    },
+    "Smooth and soft" : {
+      "comment" : "Description of type 4."
+    },
+    "Soft blobs with clear edges" : {
+      "comment" : "Description of type 5."
+    },
+    "That couldn't be saved. Try again." : {
+      "comment" : "Alert shown when logging a movement or undoing one fails."
+    },
+    "Today" : {
+      "comment" : "Heading above today's entries on the Log screen."
+    },
+    "Type 1" : {
+      "comment" : "Name of stool type 1."
+    },
+    "Type 2" : {
+      "comment" : "Name of stool type 2."
+    },
+    "Type 3" : {
+      "comment" : "Name of stool type 3."
+    },
+    "Type 4" : {
+      "comment" : "Name of stool type 4."
+    },
+    "Type 5" : {
+      "comment" : "Name of stool type 5."
+    },
+    "Type 6" : {
+      "comment" : "Name of stool type 6."
+    },
+    "Type 7" : {
+      "comment" : "Name of stool type 7."
+    },
+    "Undo" : {
+      "comment" : "Button in the confirmation that removes the movement just logged."
+    },
+    "Watery, no solid pieces" : {
+      "comment" : "Description of type 7."
+    },
+    "Your entries have not been deleted. Try restarting your iPhone." : {
+      "comment" : "Second line of the message shown when the log couldn't be opened."
+    },
+    "Your log couldn't be opened." : {
+      "comment" : "Shown full screen when the stored log can't be opened at launch."
     }
   },
   "version" : "1.0"

@@ -30,4 +30,16 @@ struct AppEnvironmentTests {
         let environment = AppEnvironment(arguments: ["Kakokite", "-Something"])
         #expect(environment.fixtureMode == .none)
     }
+
+    @Test func justLoggedArgument() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureJustLogged"])
+        #expect(environment.fixtureMode == .data)
+        #expect(environment.startsJustLogged == true)
+    }
+
+    @Test func justLoggedLosesToEmpty() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureJustLogged", "-FixtureEmpty"])
+        #expect(environment.fixtureMode == .empty)
+        #expect(environment.startsJustLogged == false)
+    }
 }

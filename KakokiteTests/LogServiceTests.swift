@@ -1,0 +1,95 @@
+import Foundation
+import SwiftData
+import Testing
+@testable import Kakokite
+
+@MainActor struct LogServiceTests {
+
+    private func makeService() throws -> (LogService, ModelContainer) {
+        let container = try AppStore.makeContainer(for: AppEnvironment(arguments: ["Kakokite", "-FixtureEmpty"]))
+        return (LogService(context: container.mainContext), container)
+    }
+
+    @Test func logInsertsEntryWithTypeAndDate() throws {
+        let (service, container) = try makeService()
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+
+        try service.log(.type3, at: date)
+
+        let entries = try container.mainContext.fetch(FetchDescriptor<Entry>())
+        #expect(entries.count == 1)
+        let entry = try #require(entries.first)
+        #expect(entry.stoolType == .type3)
+        #expect(entry.date == date)
+        #expect(entry.urgencyRaw == nil)
+        #expect(entry.painRaw == nil)
+        #expect(entry.blood == nil)
+        #expect(entry.colourRaw == nil)
+        #expect(entry.sizeRaw == nil)
+        #expect(entry.durationMinutes == nil)
+        #expect(entry.note == nil)
+    }
+
+    @Test func undoRemovesOnlyThatEntry() throws {
+        let (service, container) = try makeService()
+        let first = try service.log(.type2, at: Date(timeIntervalSince1970: 1_800_000_000))
+        let second = try service.log(.type5, at: Date(timeIntervalSince1970: 1_800_000_600))
+        let firstID = first.id
+
+        try service.undo(second)
+
+        let entries = try container.mainContext.fetch(FetchDescriptor<Entry>())
+        #expect(entries.map(\.id) == [firstID])
+        #expect(entries.first?.stoolType == .type2)
+    }
+
+    @Test func entriesOnDayAreThatDayOnlyNewestFirst() throws {
+        // The container must outlive the context, so it is kept to the end.
+        let (service, container) = try makeService()
+        defer { withExtendedLifetime(container) {} }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "Europe/Madrid"))
+
+        func date(day: Int, hour: Int, minute: Int) throws -> Date {
+            try #require(calendar.date(from: DateComponents(year: 2026, month: 6, day: day, hour: hour, minute: minute)))
+        }
+        try service.log(.type1, at: date(day: 14, hour: 23, minute: 59))
+        try service.log(.type2, at: date(day: 15, hour: 8, minute: 0))
+        try service.log(.type3, at: date(day: 15, hour: 0, minute: 0))
+        try service.log(.type4, at: date(day: 15, hour: 20, minute: 0))
+        try service.log(.type5, at: date(day: 16, hour: 0, minute: 0))
+
+        let today = try service.entries(onDayOf: date(day: 15, hour: 12, minute: 0), calendar: calendar)
+
+        #expect(today.map(\.stoolType) == [.type4, .type2, .type3])
+        #expect(try today.map(\.date) == [
+            date(day: 15, hour: 20, minute: 0),
+            date(day: 15, hour: 8, minute: 0),
+            date(day: 15, hour: 0, minute: 0),
+        ])
+    }
+
+    @Test func entriesPersistAcrossContainers() throws {
+        let folder = FileManager.default.temporaryDirectory
+            .appending(path: "KakokiteTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: "test.store")
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+
+        let loggedID: UUID
+        do {
+            let container = try AppStore.makeContainer(at: url)
+            let entry = try LogService(context: container.mainContext).log(.type6, at: date)
+            loggedID = entry.id
+        }
+
+        let reopened = try AppStore.makeContainer(at: url)
+        let entries = try reopened.mainContext.fetch(FetchDescriptor<Entry>())
+        #expect(entries.count == 1)
+        let entry = try #require(entries.first)
+        #expect(entry.id == loggedID)
+        #expect(entry.date == date)
+        #expect(entry.stoolType == .type6)
+    }
+}
