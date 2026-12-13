@@ -74,6 +74,9 @@ the period, movements per week, how often each type occurred, entries with
 details flagged (blood, severe pain or urgency), and daily fiber if included.
 
 ## Design rules
+The look of the app (colour, type, spacing, the seven type icons and
+mockups of every screen) is set in the design milestone (D1 in
+`ROADMAP.md`). Until it is approved, screens use plain system components.
 - Follow Apple's Human Interface Guidelines and system components first.
 - SF Symbols for icons; system fonts with Dynamic Type; semantic colours
   (works in Light and Dark Mode).

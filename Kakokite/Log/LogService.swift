@@ -1,0 +1,42 @@
+import Foundation
+import SwiftData
+
+/// Records movements, removes them again, and reads a day's entries.
+@MainActor struct LogService {
+    let context: ModelContext
+
+    /// Inserts one entry of the given type and saves.
+    @discardableResult func log(_ type: StoolType, at date: Date = .now) throws -> Entry {
+        let entry = Entry(date: date, stoolType: type)
+        context.insert(entry)
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+        return entry
+    }
+
+    /// Deletes that entry and saves.
+    func undo(_ entry: Entry) throws {
+        context.delete(entry)
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+    }
+
+    /// The entries on the calendar day that contains `date`, newest first.
+    func entries(onDayOf date: Date, calendar: Calendar = .current) throws -> [Entry] {
+        let start = calendar.startOfDay(for: date)
+        guard let end = calendar.date(byAdding: .day, value: 1, to: start) else { return [] }
+        let descriptor = FetchDescriptor<Entry>(
+            predicate: #Predicate { $0.date >= start && $0.date < end },
+            sortBy: [SortDescriptor(\.date, order: .reverse)]
+        )
+        return try context.fetch(descriptor)
+    }
+}
