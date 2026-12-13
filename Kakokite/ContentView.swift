@@ -1,17 +1,30 @@
 import SwiftUI
-import Playgrounds
 
+/// Placeholder screen until the first feature plan replaces it.
 struct ContentView: View {
+    @Environment(\.appEnvironment) private var appEnvironment
+
     var body: some View {
-        Text("Hello, world!")
+        ScrollView {
+            VStack(spacing: 8) {
+                Text("Kakokite")
+                    .font(.largeTitle)
+                    .accessibilityAddTraits(.isHeader)
+
+                if appEnvironment.usesFakeData {
+                    Text("Fake data")
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
             .padding()
+        }
     }
 }
 
 #Preview {
     ContentView()
-}
-
-#Playground {
-    _ = 1 + 2
+        .environment(\.appEnvironment, AppEnvironment(arguments: ["Kakokite", "-FixtureData"]))
 }
