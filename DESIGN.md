@@ -1,0 +1,66 @@
+# Design
+
+The look of Kakokite, approved by the owner on 14 December 2026. UI plans
+build against this file and the mockups in `design/`. The mockups show
+intent (layout, hierarchy, colour); where a mockup and a system component
+disagree on a detail, the system component wins.
+
+## Feel
+Calm and clean, like a health app: system components, white space, one warm
+accent. The seven type icons and the app icon are the playful part. Wording
+stays plain and matter-of-fact (see `SCREENS.md`).
+
+## Colour
+Use semantic system colours for everything except the accent and fiber.
+
+| Role | Light | Dark | In code |
+|---|---|---|---|
+| Background | system grouped background | same | `Color(.systemGroupedBackground)` |
+| Surface (cards, type buttons, sheets) | secondary grouped background | same | `Color(.secondarySystemGroupedBackground)` |
+| Text | primary label | same | `.primary` |
+| Secondary text | secondary label | same | `.secondary` |
+| Accent (links, selection, main buttons) | `#9A5B2E` | `#E3A676` | `AccentColor` in the asset catalog |
+| Fiber (charts only) | `#2C6E91` | `#7DB8D6` | added with the fiber milestone |
+| Destructive (delete only) | system red | same | `.red` / `role: .destructive` |
+
+No type is coloured as good or bad. Nothing is told apart by colour alone:
+selection also changes weight or adds an outline.
+
+## Type
+San Francisco through the system text styles, always with Dynamic Type:
+large title for screen titles, title 2 bold for section headings, headline
+for buttons and row titles, body for text and values, subheadline for times
+and counts, footnote for descriptions and details.
+
+## Spacing and shape
+Screen margin 16. Gap between cards 8 to 14. Corner radius 16 for cards and
+buttons, 12 for small controls. Tap targets at least 44 pt. Layouts stack
+vertically at accessibility text sizes.
+
+## Type icons
+Seven shaded characters, one per type, drawn for this app: image sets
+`Type1` to `Type7` in `Kakokite/Assets.xcassets` (vector, 48 pt design
+size). All seven use the same browns (`#9C6640`, shade `#74472A`, highlight
+`#C08A5E`). They are decorative: the number and description always sit next
+to the icon, and the icon is hidden from VoiceOver.
+
+## App icon
+A smiling orange kite (`#F0702A`) on cream (`#F8E1BE`), a play on the name:
+`AppIcon` in the asset catalog.
+
+## Mockups (`design/`)
+| Screen | File |
+|---|---|
+| S1 Log, just logged | `s1-log.jpg` (dark: `s1-log-dark.jpg`) |
+| S1 Log, nothing today | `s1-log-empty.jpg` |
+| S2 History | `s2-history.jpg` |
+| S3 Entry sheet | `s3-entry.jpg` |
+| S4 Trends | `s4-trends.jpg` |
+| S4 Trends, Apple Health not connected | `s4-trends-nohealth.jpg` |
+| S5 Report | `s5-report.jpg` |
+| Style guide, type icons | `style-guide.jpg`, `type-icons.jpg` |
+
+Decisions shown in the mockups: type buttons in a two-column grid of cards that are all
+the same size (type 7 sits alone in the last row, left column); Trends plots each movement as a dot by day and type, above
+fiber bars against the target, with a weekly table as the text equivalent;
+in the entry sheet, tapping a selected option again clears it.

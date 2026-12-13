@@ -20,6 +20,12 @@ struct LogView: View {
     /// How long the confirmation stays on screen.
     private static let confirmationDuration: Duration = .seconds(6)
 
+    private static let cardGap: CGFloat = 8
+    private static let cardRadius: CGFloat = 16
+
+    @ScaledMetric private var buttonImageSize: CGFloat = 40
+    @ScaledMetric private var rowImageSize: CGFloat = 30
+
     private var service: LogService { LogService(context: modelContext) }
 
     var body: some View {
@@ -30,6 +36,7 @@ struct LogView: View {
             }
             .padding()
         }
+        .background(Color(.systemGroupedBackground))
         .navigationTitle("Log")
         .safeAreaInset(edge: .bottom) {
             if let justLogged {
@@ -67,35 +74,56 @@ struct LogView: View {
 
     // MARK: Type buttons
 
-    private var typeButtons: some View {
-        VStack(spacing: 12) {
-            ForEach(StoolType.allCases) { type in
-                Button {
-                    log(type)
-                } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: type.symbolName)
-                            .font(.title)
-                            .accessibilityHidden(true)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(type.title)
-                                .font(.headline)
-                            Text(type.summary)
-                                .font(.subheadline)
-                        }
-                        .multilineTextAlignment(.leading)
-                        Spacer(minLength: 0)
-                    }
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+    @ViewBuilder private var typeButtons: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(spacing: Self.cardGap) {
+                ForEach(StoolType.allCases) { type in
+                    typeButton(type)
                 }
-                .buttonStyle(.bordered)
-                // A rounded rectangle keeps wrapped text inside the shape
-                // at large text sizes; the default capsule doesn't.
-                .buttonBorderShape(.roundedRectangle(radius: 16))
-                .accessibilityLabel(Text("\(type.title), \(type.summary)"))
-                .accessibilityHint(Text("Logs a movement now"))
+            }
+        } else {
+            // Two columns of cards that are all the same size; the odd one
+            // out (type 7) sits alone in the left column of the last row.
+            EqualCardGrid(columns: 2, spacing: Self.cardGap) {
+                ForEach(StoolType.allCases) { type in
+                    typeButton(type)
+                }
             }
         }
+    }
+
+    private func typeButton(_ type: StoolType) -> some View {
+        Button {
+            log(type)
+        } label: {
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 10) {
+                    typeImage(type, size: buttonImageSize)
+                    Text(type.title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                }
+                Text(type.summary)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.leading)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        }
+        .buttonStyle(CardButtonStyle())
+        .accessibilityLabel(Text("\(type.title), \(type.summary)"))
+        .accessibilityHint(Text("Logs a movement now"))
+    }
+
+    /// The type's character. Decorative: the title always sits next to it.
+    private func typeImage(_ type: StoolType, size: CGFloat) -> some View {
+        Image(type.imageName)
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
     }
 
     // MARK: Today
@@ -110,52 +138,81 @@ struct LogView: View {
                 Text("Nothing logged today")
                     .foregroundStyle(.secondary)
             } else {
-                ForEach(todayEntries) { entry in
-                    entryRow(entry)
-                    if entry.id != todayEntries.last?.id {
-                        Divider()
+                VStack(spacing: 0) {
+                    ForEach(todayEntries) { entry in
+                        entryRow(entry)
+                        if entry.id != todayEntries.last?.id {
+                            Divider()
+                        }
                     }
                 }
+                .background(
+                    Color(.secondarySystemGroupedBackground),
+                    in: RoundedRectangle(cornerRadius: Self.cardRadius)
+                )
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func entryRow(_ entry: Entry) -> some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
-            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
-        return layout {
-            Text(Self.time(of: entry))
-                .font(.body.monospacedDigit())
-            VStack(alignment: .leading, spacing: 2) {
-                Text(entry.stoolType.title)
-                    .font(.headline)
-                Text(entry.stoolType.summary)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+        HStack(spacing: 12) {
+            typeImage(entry.stoolType, size: rowImageSize)
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: 2) {
+                    entryTitle(entry)
+                    entryTime(entry)
+                }
+            } else {
+                entryTitle(entry)
+                Spacer(minLength: 8)
+                entryTime(entry)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         .accessibilityElement(children: .combine)
+    }
+
+    private func entryTitle(_ entry: Entry) -> some View {
+        Text(entry.stoolType.title)
+            .font(.headline)
+    }
+
+    private func entryTime(_ entry: Entry) -> some View {
+        Text(Self.time(of: entry))
+            .font(.subheadline.monospacedDigit())
+            .foregroundStyle(.secondary)
     }
 
     // MARK: Confirmation
 
+    /// An inverted bar: the label colour behind, the background colour on
+    /// top, so it stands out and keeps full contrast in Light and Dark Mode.
     private func confirmationBar(for entry: Entry) -> some View {
         let layout = dynamicTypeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
             : AnyLayout(HStackLayout(spacing: 12))
         return layout {
             Text(Self.confirmationText(for: entry))
+                .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Button("Undo") {
+            Button {
                 undo(entry)
+            } label: {
+                Text("Undo")
+                    .font(.subheadline.bold())
+                    .underline()
+                    .frame(minWidth: 44, minHeight: 44)
+                    .contentShape(Rectangle())
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.plain)
         }
-        .padding()
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+        .foregroundStyle(Color(.systemBackground))
+        .padding(.horizontal, 16)
+        .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 12 : 4)
+        .background(Color(.label), in: RoundedRectangle(cornerRadius: Self.cardRadius))
         .padding(.horizontal)
         .padding(.bottom, 8)
     }
@@ -199,6 +256,59 @@ struct LogView: View {
 
     private static func confirmationText(for entry: Entry) -> String {
         String(localized: "Logged type \(entry.stoolType.rawValue) at \(time(of: entry))")
+    }
+}
+
+/// A card that dims while pressed.
+private struct CardButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(
+                Color(.secondarySystemGroupedBackground),
+                in: RoundedRectangle(cornerRadius: 16)
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 16))
+            .opacity(configuration.isPressed ? 0.5 : 1)
+    }
+}
+
+/// A grid whose cells are all the same size: equal columns, and every cell
+/// as tall as the tallest one in the whole grid. A last row that isn't full
+/// starts at the leading edge and leaves the rest empty.
+private struct EqualCardGrid: Layout {
+    let columns: Int
+    let spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let width = proposal.width, !subviews.isEmpty else {
+            return proposal.replacingUnspecifiedDimensions()
+        }
+        let cell = cellSize(in: width, subviews: subviews)
+        let rows = CGFloat((subviews.count + columns - 1) / columns)
+        return CGSize(width: width, height: rows * cell.height + (rows - 1) * spacing)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let cell = cellSize(in: bounds.width, subviews: subviews)
+        for (index, subview) in subviews.enumerated() {
+            let column = CGFloat(index % columns)
+            let row = CGFloat(index / columns)
+            subview.place(
+                at: CGPoint(
+                    x: bounds.minX + column * (cell.width + spacing),
+                    y: bounds.minY + row * (cell.height + spacing)
+                ),
+                proposal: ProposedViewSize(cell)
+            )
+        }
+    }
+
+    private func cellSize(in width: CGFloat, subviews: Subviews) -> CGSize {
+        let cellWidth = max(0, (width - spacing * CGFloat(columns - 1)) / CGFloat(columns))
+        let height = subviews
+            .map { $0.sizeThatFits(ProposedViewSize(width: cellWidth, height: nil)).height }
+            .max() ?? 0
+        return CGSize(width: cellWidth, height: height)
     }
 }
 

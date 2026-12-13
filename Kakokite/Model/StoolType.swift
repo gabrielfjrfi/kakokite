@@ -33,6 +33,6 @@ nonisolated enum StoolType: Int, CaseIterable, Sendable, Identifiable {
         }
     }
 
-    /// The SF Symbol showing the type's number.
-    var symbolName: String { "\(rawValue).circle.fill" }
+    /// The asset catalog image for the type ("Type1" … "Type7").
+    var imageName: String { "Type\(rawValue)" }
 }

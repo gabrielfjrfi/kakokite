@@ -9,7 +9,7 @@ cuts milestones.
 |---|---|---|---|---|
 | M0 | Foundations | Project, tests, fake data, CI, TestFlight | 001 | Done |
 | M1 | One-tap logging | Stored entries and the Log screen with seven type buttons, today's entries and Undo (S1) | 002 | Done |
-| D1 | Design | Mockups of every screen, a simple style guide (colour, type, spacing) and the seven type icons, approved by the owner before more screens are built. Later plans build against it | | Not started |
+| D1 | Design | Mockups of every screen, a simple style guide (colour, type, spacing) and the seven type icons, approved by the owner before more screens are built. Later plans build against it | 004 | Done |
 | M2 | Details and history | The entry sheet with optional details (S3) and History by day (S2) | | Not started |
 | M3 | Fiber alongside | Reading fiber from Apple Health, the fiber target and Trends (S4) | | Not started |
 | M4 | Doctor report | PDF and CSV for a date range (S5) | | Not started |

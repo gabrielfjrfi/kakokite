@@ -74,14 +74,14 @@ the period, movements per week, how often each type occurred, entries with
 details flagged (blood, severe pain or urgency), and daily fiber if included.
 
 ## Design rules
-The look of the app (colour, type, spacing, the seven type icons and
-mockups of every screen) is set in the design milestone (D1 in
-`ROADMAP.md`). Until it is approved, screens use plain system components.
+The look of the app (colour, type, spacing, the seven type icons, the app
+icon and mockups of every screen) is in `DESIGN.md` and `design/`.
 - Follow Apple's Human Interface Guidelines and system components first.
-- SF Symbols for icons; system fonts with Dynamic Type; semantic colours
-  (works in Light and Dark Mode).
+- SF Symbols for interface icons; the seven type icons are the app's own.
+  System fonts with Dynamic Type; semantic colours (works in Light and Dark
+  Mode).
 - Every state is usable at the largest accessibility text size and with
   VoiceOver. Types are never told apart by colour alone, and charts have a
   text equivalent.
 - Wording is plain and matter-of-fact: "movement", "type 4". No jokes in the
-  interface, and no medical claims or advice anywhere.
+  wording, and no medical claims or advice anywhere.
