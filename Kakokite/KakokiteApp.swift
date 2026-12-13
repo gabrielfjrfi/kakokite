@@ -6,6 +6,8 @@ import SwiftUI
     /// Built once at launch. Nil if the store couldn't be opened; the store
     /// is left untouched in that case.
     private let container: ModelContainer?
+    /// The chosen appearance, as stored (see `Appearance`).
+    @AppStorage(Appearance.storageKey) private var storedAppearance: String?
 
     init() {
         let appEnvironment = AppEnvironment(arguments: ProcessInfo.processInfo.arguments)
@@ -15,15 +17,47 @@ import SwiftUI
 
     var body: some Scene {
         WindowGroup {
-            if let container {
-                NavigationStack {
-                    LogView()
+            Group {
+                if let container {
+                    NavigationStack {
+                        LogView()
+                    }
+                    .modelContainer(container)
+                    .environment(\.appEnvironment, appEnvironment)
+                } else {
+                    StoreErrorView()
                 }
-                .modelContainer(container)
-                .environment(\.appEnvironment, appEnvironment)
-            } else {
-                StoreErrorView()
             }
+            .background(WindowAppearance(colorScheme: Appearance(storedValue: storedAppearance).colorScheme))
+        }
+    }
+}
+
+/// Applies the chosen appearance to the whole window, so everything in it
+/// follows at once: the screens, an open sheet and alerts. A nil scheme
+/// follows the iPhone's setting.
+///
+/// `preferredColorScheme` is not enough here: a sheet that is open while the
+/// choice changes keeps the scheme it was presented with.
+private struct WindowAppearance: UIViewRepresentable {
+    let colorScheme: ColorScheme?
+
+    func makeUIView(context: Context) -> WindowStyleView {
+        WindowStyleView()
+    }
+
+    func updateUIView(_ view: WindowStyleView, context: Context) {
+        view.style = UIUserInterfaceStyle(colorScheme)
+    }
+
+    final class WindowStyleView: UIView {
+        var style: UIUserInterfaceStyle = .unspecified {
+            didSet { window?.overrideUserInterfaceStyle = style }
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            window?.overrideUserInterfaceStyle = style
         }
     }
 }

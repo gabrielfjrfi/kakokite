@@ -16,6 +16,7 @@ struct LogView: View {
     @State private var logCount = 0
     @State private var showsSaveError = false
     @State private var hasAppeared = false
+    @State private var showsSettings = false
 
     /// How long the confirmation stays on screen.
     private static let confirmationDuration: Duration = .seconds(6)
@@ -38,6 +39,19 @@ struct LogView: View {
         }
         .background(Color(.systemGroupedBackground))
         .navigationTitle("Log")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    showsSettings = true
+                } label: {
+                    Image(systemName: "gearshape")
+                }
+                .accessibilityLabel(Text("Settings"))
+            }
+        }
+        .sheet(isPresented: $showsSettings) {
+            SettingsView()
+        }
         .safeAreaInset(edge: .bottom) {
             if let justLogged {
                 confirmationBar(for: justLogged)
