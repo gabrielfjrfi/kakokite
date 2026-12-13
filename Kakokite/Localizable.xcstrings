@@ -1,0 +1,12 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Fake data" : {
+      "comment" : "Shown under the app name when the app was launched with made-up data (Debug builds only)."
+    },
+    "Kakokite" : {
+      "comment" : "The app name, shown as the heading of the placeholder screen."
+    }
+  },
+  "version" : "1.0"
+}
