@@ -59,7 +59,7 @@ Purpose: movements and fiber side by side.
 
 Actions: Connect asks for read access to dietary fiber. The fiber target is
 set here (grams per day, 5 to 80, 30 until changed) by tapping it. Create
-report opens S5 (the button arrives with the report, M4). A range is whole
+report opens S5. A range is whole
 weeks counted back from today. For the 1 year range the fiber chart shows
 weekly averages instead of daily bars.
 
@@ -71,9 +71,14 @@ Purpose: make something to hand to a doctor.
 | Options | S5-options | Date range, whether to include fiber, and two actions: Share PDF and Share CSV | `-FixtureData`, Trends, Create report |
 | No entries in range | S5-empty | A message that the chosen range has no entries; the share actions are unavailable | `-FixtureData`, pick a range before the first entry |
 
-Actions: Share PDF and Share CSV open the system share sheet. The PDF shows
-the period, movements per week, how often each type occurred, entries with
-details flagged (blood, severe pain or urgency), and daily fiber if included.
+Actions: Share PDF and Share CSV open the system share sheet. The period
+is the last 91 days until changed. The PDF shows the period, movements per
+week, days without a movement, how often each type occurred, entries with
+blood, severe pain or severe urgency, fiber against the target if included,
+and a table by week. The CSV is one row per entry, with a second file of
+daily fiber if included. Include fiber is offered only when fiber can be
+read. Nothing in the report interprets the data. Files are temporary and
+removed when the share sheet closes.
 
 ### S6 — Settings
 Purpose: choose how the app looks.
