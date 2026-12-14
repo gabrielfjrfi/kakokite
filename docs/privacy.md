@@ -3,15 +3,15 @@
 **Effective date:** 15 December 2026
 
 This Privacy Policy describes how Kakokite (the "App"), an application for
-iPhone published by Gabriel Fernandez ("we", "us" or "our"), handles
-information when you use the App. By using the App you acknowledge the
-practices described in this Policy.
+iPhone published by Gabriel Fernandez, handles information when you use
+it. By using the App you acknowledge the practices described in this
+Policy.
 
 ## 1. Summary
 
-The App operates entirely on your device. We do not collect, transmit,
-sell, share or otherwise have access to any information you enter into the
-App. The App has no user accounts, no servers, no analytics, no advertising
+The App operates entirely on your device. The App does not collect,
+transmit, sell or share any information you enter into it, and no such
+information is accessible to its publisher. The App has no user accounts, no servers, no analytics, no advertising
 and no third-party software development kits.
 
 ## 2. Information stored on your device
@@ -25,7 +25,8 @@ App's protected storage:
 - **Preferences**, namely your chosen appearance and your daily fiber
   target.
 
-This information is not transmitted to us or to any third party.
+This information is not transmitted by the App to its publisher or to any
+third party.
 
 ## 3. Apple Health data
 
@@ -52,9 +53,9 @@ solely by you, and the handling of the files after sharing is governed by
 the terms and privacy policies of the service you select. The App deletes
 its temporary copies of the files when the share sheet is closed.
 
-## 5. Information we collect
+## 5. Information collected
 
-We do not collect any personal information through the App. No information
+The App does not collect any personal information. No information
 is disclosed to, sold to, or shared with third parties, and the App does
 not track you across apps or websites owned by other companies.
 
@@ -63,7 +64,7 @@ not track you across apps or websites owned by other companies.
 If you have enabled iCloud Backup or back up your device to a computer,
 information stored by the App may be included in those backups. Such
 backups are controlled by you and are subject to Apple's terms and privacy
-policy. We have no access to them.
+policy. The App's publisher has no access to them.
 
 ## 7. Data retention and deletion
 
@@ -81,8 +82,8 @@ device and of any reports you choose to share.
 
 ## 9. Children's privacy
 
-The App is not directed to children under the age of 13, and we do not
-knowingly collect personal information from children.
+The App is not directed to children under the age of 13, and the App does
+not knowingly collect personal information from children.
 
 ## 10. No medical advice
 
@@ -91,11 +92,11 @@ diagnosis or treatment.
 
 ## 11. Changes to this Policy
 
-We may update this Policy from time to time. Any changes will be posted on
+This Policy may be updated from time to time. Any changes will be posted on
 this page with a revised effective date. Your continued use of the App
 after changes are posted constitutes acknowledgement of the revised Policy.
 
 ## 12. Contact
 
-If you have any questions about this Policy, please contact us at
+For any questions about this Policy or the App, please write to
 [gabrielfjrfi@gmail.com](mailto:gabrielfjrfi@gmail.com).
