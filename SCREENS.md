@@ -69,7 +69,7 @@ Purpose: make something to hand to a doctor.
 | State | ID | What the user sees | How to reach it with fake data |
 |---|---|---|---|
 | Options | S5-options | Date range, whether to include fiber, and two actions: Share PDF and Share CSV | `-FixtureData`, Trends, Create report |
-| No entries in range | S5-empty | A message that the chosen range has no entries; the share actions are unavailable | `-FixtureData`, pick a range before the first entry |
+| No entries in range | S5-empty | A message that the chosen range has no entries; the share actions are unavailable and the fiber option is not shown | `-FixtureData`, pick a range before the first entry |
 
 Actions: Share PDF and Share CSV open the system share sheet. The period
 is the last 91 days until changed. The PDF shows the period, movements per

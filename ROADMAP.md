@@ -15,7 +15,7 @@ cuts milestones.
 | D2 | Design colours | The warm background and the accent from the mockups on every screen | 008 | Done |
 | M3 | Fiber alongside | Reading fiber from Apple Health, the fiber target and Trends (S4) | 009, 010 | Done |
 | M4 | Doctor report | PDF and CSV for a date range (S5) | 011 | Done |
-| M5 | Release prep | Everything in `RELEASE.md` | | Not started |
+| M5 | Release prep | Everything in `RELEASE.md` | 012 | In progress |
 
 ## After v1
 Ideas parked for later. Nothing here is planned until it moves into the table.
