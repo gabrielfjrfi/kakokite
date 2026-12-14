@@ -3,9 +3,8 @@
 **Effective date:** 15 December 2026
 
 This Privacy Policy describes how Kakokite (the "App"), an application for
-iPhone published by Gabriel Fernandez, handles information when you use
-it. By using the App you acknowledge the practices described in this
-Policy.
+iPhone, handles information when you use it. By using the App you
+acknowledge the practices described in this Policy.
 
 ## 1. Summary
 
