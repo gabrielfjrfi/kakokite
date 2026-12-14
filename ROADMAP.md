@@ -13,7 +13,7 @@ cuts milestones.
 | A1 | Appearance setting | Settings sheet with Appearance: System, Light or Dark (S6) | 005 | Done |
 | M2 | Details and history | The entry sheet with optional details (S3) and History by day (S2) | 006, 007 | Done |
 | D2 | Design colours | The warm background and the accent from the mockups on every screen | 008 | Done |
-| M3 | Fiber alongside | Reading fiber from Apple Health, the fiber target and Trends (S4) | 009 | In progress |
+| M3 | Fiber alongside | Reading fiber from Apple Health, the fiber target and Trends (S4) | 009, 010 | In progress |
 | M4 | Doctor report | PDF and CSV for a date range (S5) | | Not started |
 | M5 | Release prep | Everything in `RELEASE.md` | | Not started |
 
