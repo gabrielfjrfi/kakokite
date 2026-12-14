@@ -38,7 +38,7 @@ struct LogView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Color(.appBackground))
         .navigationTitle("Log")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -47,6 +47,7 @@ struct LogView: View {
                 } label: {
                     Image(systemName: "gearshape")
                 }
+                .tint(.accentColor)
                 .accessibilityLabel(Text("Settings"))
             }
         }
@@ -169,11 +170,12 @@ struct LogView: View {
                         }
                         if entry.id != todayEntries.last?.id {
                             Divider()
+                                .overlay(Color(.appSeparator))
                         }
                     }
                 }
                 .background(
-                    Color(.secondarySystemGroupedBackground),
+                    Color(.appSurface),
                     in: RoundedRectangle(cornerRadius: Self.cardRadius)
                 )
             }
@@ -293,7 +295,7 @@ private struct CardButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .background(
-                Color(.secondarySystemGroupedBackground),
+                Color(.appSurface),
                 in: RoundedRectangle(cornerRadius: 16)
             )
             .contentShape(RoundedRectangle(cornerRadius: 16))
