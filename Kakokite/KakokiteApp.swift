@@ -6,6 +6,9 @@ import SwiftUI
     /// Built once at launch. Nil if the store couldn't be opened; the store
     /// is left untouched in that case.
     private let container: ModelContainer?
+    /// Chosen once at launch: a fake for the fixture arguments, otherwise
+    /// none until the app can read Apple Health.
+    private let fiberSource: any FiberSource
     /// The chosen appearance, as stored (see `Appearance`).
     @AppStorage(Appearance.storageKey) private var storedAppearance: String?
     @State private var selectedTab: AppTab
@@ -14,7 +17,11 @@ import SwiftUI
         let appEnvironment = AppEnvironment(arguments: ProcessInfo.processInfo.arguments)
         self.appEnvironment = appEnvironment
         self.container = try? AppStore.makeContainer(for: appEnvironment)
-        self._selectedTab = State(initialValue: appEnvironment.startsOnHistory ? .history : .log)
+        self.fiberSource = appEnvironment.makeFiberSource()
+        let firstTab: AppTab = appEnvironment.startsOnHistory ? .history
+            : appEnvironment.startsOnTrends ? .trends
+            : .log
+        self._selectedTab = State(initialValue: firstTab)
     }
 
     var body: some Scene {
@@ -32,9 +39,15 @@ import SwiftUI
                                 HistoryView()
                             }
                         }
+                        Tab("Trends", systemImage: "chart.xyaxis.line", value: AppTab.trends) {
+                            NavigationStack {
+                                TrendsView()
+                            }
+                        }
                     }
                     .modelContainer(container)
                     .environment(\.appEnvironment, appEnvironment)
+                    .environment(\.fiberSource, fiberSource)
                 } else {
                     StoreErrorView()
                 }
@@ -44,9 +57,9 @@ import SwiftUI
     }
 }
 
-/// The tabs of the tab bar. Trends arrives with its screen.
+/// The tabs of the tab bar.
 private enum AppTab: Hashable {
-    case log, history
+    case log, history, trends
 }
 
 /// Applies the chosen appearance to the whole window, so everything in it

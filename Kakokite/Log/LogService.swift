@@ -76,6 +76,18 @@ nonisolated enum LogError: Error, Equatable {
         return try context.fetch(descriptor)
     }
 
+    /// The entries from the interval's start up to, but not including, its
+    /// end, oldest first.
+    func entries(in interval: DateInterval) throws -> [Entry] {
+        let start = interval.start
+        let end = interval.end
+        let descriptor = FetchDescriptor<Entry>(
+            predicate: #Predicate { $0.date >= start && $0.date < end },
+            sortBy: [SortDescriptor(\.date)]
+        )
+        return try context.fetch(descriptor)
+    }
+
     /// Every entry, newest first.
     func allEntries() throws -> [Entry] {
         try context.fetch(FetchDescriptor<Entry>(sortBy: [SortDescriptor(\.date, order: .reverse)]))

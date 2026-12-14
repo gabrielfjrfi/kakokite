@@ -230,4 +230,34 @@ import Testing
             Date(timeIntervalSince1970: 1_790_000_000),
         ])
     }
+
+    @Test func entriesInIntervalAreThoseOnlyOldestFirst() throws {
+        let (service, container) = try makeService()
+        defer { withExtendedLifetime(container) {} }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "Europe/Madrid"))
+
+        func date(day: Int, hour: Int, minute: Int) throws -> Date {
+            try #require(calendar.date(from: DateComponents(year: 2026, month: 6, day: day, hour: hour, minute: minute)))
+        }
+        try service.log(.type1, at: date(day: 9, hour: 23, minute: 59))
+        try service.log(.type2, at: date(day: 12, hour: 8, minute: 0))
+        try service.log(.type3, at: date(day: 10, hour: 0, minute: 0))
+        try service.log(.type4, at: date(day: 14, hour: 23, minute: 59))
+        try service.log(.type5, at: date(day: 15, hour: 0, minute: 0))
+        try service.log(.type6, at: date(day: 10, hour: 18, minute: 30))
+
+        // From the start of the 10th up to, but not including, the 15th.
+        let interval = DateInterval(
+            start: try date(day: 10, hour: 0, minute: 0),
+            end: try date(day: 15, hour: 0, minute: 0)
+        )
+        let entries = try service.entries(in: interval)
+
+        #expect(entries.map(\.stoolType) == [.type3, .type6, .type2, .type4])
+        #expect(entries.map(\.date) == entries.map(\.date).sorted())
+
+        let empty = DateInterval(start: try date(day: 20, hour: 0, minute: 0), end: try date(day: 27, hour: 0, minute: 0))
+        #expect(try service.entries(in: empty).isEmpty)
+    }
 }

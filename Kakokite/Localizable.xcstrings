@@ -1,6 +1,12 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ in %@, %@ per day, most often type %lld." : {
+      "comment" : "Sentence that describes the movements chart on the Trends screen to VoiceOver. The values are the number of movements (already with its noun, for example \"38 movements\"), the range, the movements per day and the most frequent type number. For example \"38 movements in 4 weeks, 1.4 per day, most often type 1.\""
+    },
+    "%@ per day" : {
+      "comment" : "An amount per day. On the Trends screen: movements per day beside the Movements by type heading and in the spoken form of a week's row, for example \"1.4 per day\". In the Fiber target sheet: the target with its unit, for example \"30 g per day\" (spoken \"30 grams per day\")."
+    },
     "%@ · %@" : {
       "comment" : "Line under the type buttons in Entry details: the selected type's title, then its description. For example \"Type 2 · Lumpy and sausage-shaped\"."
     },
@@ -31,7 +37,7 @@
       }
     },
     "%lld movements" : {
-      "comment" : "Number of movements on a day: beside the Today heading on the Log screen, and beside each day's heading on the History screen. For example \"2 movements\".",
+      "comment" : "Number of movements: beside the Today heading on the Log screen, beside each day's heading on the History screen, and at the start of the sentence that describes the movements chart on the Trends screen to VoiceOver. For example \"2 movements\".",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -53,6 +59,15 @@
         }
       }
     },
+    "1 year" : {
+      "comment" : "A range on the Trends screen: an option of the range control, and the range named inside the sentences that describe the charts to VoiceOver (\"No movements in 1 year.\")."
+    },
+    "3 months" : {
+      "comment" : "A range on the Trends screen: an option of the range control, and the range named inside the sentences that describe the charts to VoiceOver (\"No movements in 3 months.\")."
+    },
+    "4 weeks" : {
+      "comment" : "A range on the Trends screen: an option of the range control, and the range named inside the sentences that describe the charts to VoiceOver (\"38 movements in 4 weeks…\")."
+    },
     "Add details" : {
       "comment" : "Button in the confirmation that opens Entry details for the movement just logged."
     },
@@ -61,6 +76,12 @@
     },
     "Appearance" : {
       "comment" : "Label of the choice in Settings for how the app looks: System, Light or Dark."
+    },
+    "average type %@" : {
+      "comment" : "Part of the spoken form of a week's row in the weekly averages on the Trends screen, after the week and the movements per day. For example \"average type 1.5\"."
+    },
+    "Avg type" : {
+      "comment" : "Column heading in the weekly averages table on the Trends screen: the average type (1 to 7) of the week's movements. Short for \"Average type\". Also the label of that value in a week's block at large text sizes."
     },
     "Black" : {
       "comment" : "Colour option in Entry details."
@@ -74,6 +95,9 @@
     "Cancel" : {
       "comment" : "Button that closes Entry details or New entry without saving, and that closes the \"Delete this entry?\" question without deleting."
     },
+    "Changes your fiber target" : {
+      "comment" : "Accessibility hint of the Target button on the Trends screen."
+    },
     "Choose" : {
       "comment" : "Value of the Type menu in New entry at large text sizes while no type is chosen: a short form of \"Choose a type\", which doesn't fit there."
     },
@@ -83,11 +107,17 @@
     "Colour" : {
       "comment" : "Label of the colour menu in Entry details."
     },
+    "Connect Apple Health" : {
+      "comment" : "Button on the Trends screen that asks for read access to dietary fiber in Apple Health."
+    },
     "Dark" : {
       "comment" : "Appearance option: the app is always dark."
     },
     "Dark brown" : {
       "comment" : "Colour option in Entry details."
+    },
+    "Day" : {
+      "comment" : "Name of the horizontal axis of the charts on the Trends screen, for accessibility."
     },
     "Delete" : {
       "comment" : "Button that confirms deleting an entry, and the action shown when an entry is swiped on the History screen."
@@ -105,13 +135,31 @@
       "comment" : "Question asked when Cancel is tapped in Entry details after something was changed."
     },
     "Done" : {
-      "comment" : "Button that closes the Settings sheet."
+      "comment" : "Button that closes the Settings sheet, and the Fiber target sheet."
     },
     "Entries appear here once you log a movement." : {
       "comment" : "Text of the message on the History screen when nothing has been logged."
     },
     "Entry details" : {
       "comment" : "Title of the sheet where an entry's time, type and details are edited."
+    },
+    "Fiber" : {
+      "comment" : "Column heading in the weekly averages table on the Trends screen: average grams of fiber per day. Also the label of that value in a week's block at large text sizes."
+    },
+    "fiber %@" : {
+      "comment" : "Part of the spoken form of a week's row in the weekly averages on the Trends screen. The value is the average with its unit spelled out, for example \"fiber 27 grams\"."
+    },
+    "Fiber averaged %@ per day; target %@; %lld of %lld days reached it." : {
+      "comment" : "Sentence that describes the fiber chart on the Trends screen to VoiceOver. The values are the average and the target, each with its unit, the number of days at or over the target, and the number of days in the range (always 28, 91 or 364, so \"days\" is always plural). For example \"Fiber averaged 26 g per day; target 30 g; 5 of 28 days reached it.\""
+    },
+    "Fiber per day" : {
+      "comment" : "Heading of the card on the Trends screen with the chart of grams of fiber per day."
+    },
+    "Fiber target" : {
+      "comment" : "Title of the sheet that sets the daily fiber target, opened from the Target button on the Trends screen."
+    },
+    "Grams" : {
+      "comment" : "Name of the vertical axis of the fiber chart on the Trends screen, for accessibility."
     },
     "Green" : {
       "comment" : "Colour option in Entry details."
@@ -121,6 +169,12 @@
     },
     "How long it took" : {
       "comment" : "Label of the duration menu in Entry details."
+    },
+    "If a food app writes dietary fiber to Apple Health, Kakokite can show grams per day here. It only reads fiber and never writes anything." : {
+      "comment" : "Text of the card on the Trends screen shown while Apple Health is not connected."
+    },
+    "Kakokite found no dietary fiber in Apple Health. Check that a food app writes fiber to Apple Health, and that Kakokite may read it in Settings > Health > Data Access & Devices." : {
+      "comment" : "Text of the No fiber found card on the Trends screen. \"Settings > Health > Data Access & Devices\" is the path in the iPhone's Settings app."
     },
     "Keep editing" : {
       "comment" : "Button that closes the \"Discard changes?\" question and goes back to Entry details."
@@ -167,6 +221,9 @@
     "Moderate urgency" : {
       "comment" : "Part of an entry's details line on the Log screen."
     },
+    "Movements by type" : {
+      "comment" : "Heading of the card on the Trends screen with the chart of every movement by day and type."
+    },
     "Mushy with ragged edges" : {
       "comment" : "Description of type 6."
     },
@@ -176,11 +233,29 @@
     "No" : {
       "comment" : "Blood option in Entry details: no blood."
     },
+    "no average type" : {
+      "comment" : "Part of the spoken form of a week's row in the weekly averages on the Trends screen, for a week without any movement."
+    },
     "No entries yet" : {
       "comment" : "Title of the message on the History screen when nothing has been logged."
     },
+    "No fiber found" : {
+      "comment" : "Heading of the card on the Trends screen shown when Apple Health is connected but has no dietary fiber, or reading it is not allowed."
+    },
+    "No fiber recorded in %@; target %@." : {
+      "comment" : "Sentence that describes the fiber chart on the Trends screen to VoiceOver when no day in the range has a value. The values are the range and the target with its unit, for example \"No fiber recorded in 4 weeks; target 30 g.\""
+    },
+    "no fiber value" : {
+      "comment" : "Part of the spoken form of a week's row in the weekly averages on the Trends screen, for a week in which no day has a fiber value."
+    },
     "No movement" : {
       "comment" : "Count beside a day's heading on the History screen when the day has no entry."
+    },
+    "No movements in %@." : {
+      "comment" : "Sentence that describes the movements chart on the Trends screen to VoiceOver when the range has no movement. The value is the range, for example \"No movements in 4 weeks.\""
+    },
+    "No trends yet" : {
+      "comment" : "Title of the message on the Trends screen when nothing has been logged."
     },
     "None" : {
       "comment" : "Urgency or pain option in Entry details: there was none."
@@ -206,6 +281,12 @@
     "Pale" : {
       "comment" : "Colour option in Entry details."
     },
+    "Per day" : {
+      "comment" : "Column heading in the weekly averages table on the Trends screen: movements per day. Also the label of that value in a week's block at large text sizes."
+    },
+    "Range" : {
+      "comment" : "Accessibility label of the control on the Trends screen that chooses 4 weeks, 3 months or 1 year."
+    },
     "Red" : {
       "comment" : "Colour option in Entry details."
     },
@@ -214,6 +295,9 @@
     },
     "Save" : {
       "comment" : "Button that saves the changes in Entry details, or adds the entry in New entry."
+    },
+    "See fiber next to your movements" : {
+      "comment" : "Heading of the card on the Trends screen shown while Apple Health is not connected."
     },
     "Separate hard lumps" : {
       "comment" : "Description of type 1."
@@ -248,6 +332,12 @@
     "System follows your iPhone's setting." : {
       "comment" : "Footer under the Appearance choice in Settings, explaining the System option."
     },
+    "Target" : {
+      "comment" : "Name of the dashed target line in the fiber chart on the Trends screen, for accessibility."
+    },
+    "Target %@" : {
+      "comment" : "Button beside the Fiber per day heading on the Trends screen that opens the Fiber target sheet. The value is the target with its unit, for example \"Target 30 g\"."
+    },
     "That couldn't be saved. Try again." : {
       "comment" : "Alert shown when logging a movement, undoing one, or saving, adding or deleting an entry fails."
     },
@@ -257,8 +347,14 @@
     "Today" : {
       "comment" : "Heading above today's entries on the Log screen and on the History screen."
     },
+    "Trends" : {
+      "comment" : "Title of the Trends screen, and the name of its tab in the tab bar."
+    },
+    "Trends appear here once you log a movement." : {
+      "comment" : "Text of the message on the Trends screen when nothing has been logged."
+    },
     "Type" : {
-      "comment" : "Heading above the seven type buttons in Entry details, and the label of the type menu shown instead at large text sizes."
+      "comment" : "Heading above the seven type buttons in Entry details, and the label of the type menu shown instead at large text sizes. Also the name of the vertical axis of the movements chart on the Trends screen, for accessibility."
     },
     "Type 1" : {
       "comment" : "Name of stool type 1."
@@ -290,6 +386,15 @@
     "Watery, no solid pieces" : {
       "comment" : "Description of type 7."
     },
+    "Week of" : {
+      "comment" : "Column heading in the weekly averages table on the Trends screen: the first day of the week."
+    },
+    "Week of %@" : {
+      "comment" : "A week named by its first day. Heading of a week's block in the weekly averages at large text sizes, for example \"Week of 16 Nov\", and the start of the spoken form of a week's row, for example \"Week of 16 November\"."
+    },
+    "Weekly averages" : {
+      "comment" : "Heading of the card on the Trends screen with the table of weekly averages."
+    },
     "Yellow" : {
       "comment" : "Colour option in Entry details."
     },
@@ -304,6 +409,12 @@
     },
     "Your log couldn't be opened." : {
       "comment" : "Shown full screen when the stored log can't be opened at launch."
+    },
+    "Your own daily target, in grams." : {
+      "comment" : "Footer under the stepper in the Fiber target sheet."
+    },
+    "–" : {
+      "comment" : "Shown in the weekly averages table on the Trends screen in place of a value that is missing: an average type for a week without movements, or fiber for a week without values."
     }
   },
   "version" : "1.0"
