@@ -1,6 +1,12 @@
 import Foundation
 import SwiftData
 
+/// Why a change to the log was refused.
+nonisolated enum LogError: Error, Equatable {
+    /// The entry's time would be later than now.
+    case dateInFuture
+}
+
 /// Records movements, removes them again, and reads a day's entries.
 @MainActor struct LogService {
     let context: ModelContext
@@ -16,6 +22,19 @@ import SwiftData
             throw error
         }
         return entry
+    }
+
+    /// Writes the draft to the entry and saves. A date later than `now` is
+    /// refused with `LogError.dateInFuture`, and nothing changes.
+    func update(_ entry: Entry, with draft: EntryDraft, now: Date = .now) throws {
+        guard draft.date <= now else { throw LogError.dateInFuture }
+        draft.apply(to: entry)
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
     }
 
     /// Deletes that entry and saves.

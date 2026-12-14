@@ -17,6 +17,8 @@ struct LogView: View {
     @State private var showsSaveError = false
     @State private var hasAppeared = false
     @State private var showsSettings = false
+    /// The entry the details sheet is open for.
+    @State private var editTarget: EntrySheet.Target?
 
     /// How long the confirmation stays on screen.
     private static let confirmationDuration: Duration = .seconds(6)
@@ -51,6 +53,11 @@ struct LogView: View {
         }
         .sheet(isPresented: $showsSettings) {
             SettingsView()
+        }
+        .sheet(item: $editTarget) { target in
+            // A changed time can move an entry to another day, and a
+            // deleted one disappears.
+            EntrySheet(target: target, onChange: reloadToday)
         }
         .safeAreaInset(edge: .bottom) {
             if let justLogged {
@@ -144,9 +151,7 @@ struct LogView: View {
 
     private var todaySection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Today")
-                .font(.title2.bold())
-                .accessibilityAddTraits(.isHeader)
+            todayHeading
 
             if todayEntries.isEmpty {
                 Text("Nothing logged today")
@@ -169,29 +174,80 @@ struct LogView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func entryRow(_ entry: Entry) -> some View {
-        HStack(spacing: 12) {
-            typeImage(entry.stoolType, size: rowImageSize)
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: 2) {
-                    entryTitle(entry)
-                    entryTime(entry)
+    /// "Today", with the number of movements beside it when there are any.
+    private var todayHeading: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+        return layout {
+            Text("Today")
+                .font(.title2.bold())
+                .accessibilityAddTraits(.isHeader)
+            if !todayEntries.isEmpty {
+                if !dynamicTypeSize.isAccessibilitySize {
+                    Spacer(minLength: 8)
                 }
-            } else {
-                entryTitle(entry)
-                Spacer(minLength: 8)
-                entryTime(entry)
+                Text("\(todayEntries.count) movements")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
-        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-        .accessibilityElement(children: .combine)
+    }
+
+    /// A row that opens the entry's details.
+    private func entryRow(_ entry: Entry) -> some View {
+        let details = EntryDraft.summaryLine(of: EntryDraft(entry: entry))
+        return Button {
+            openDetails(for: entry)
+        } label: {
+            HStack(spacing: 12) {
+                typeImage(entry.stoolType, size: rowImageSize)
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 2) {
+                        entryTitle(entry)
+                        entryTime(entry)
+                        entryDetails(details)
+                    }
+                    Spacer(minLength: 8)
+                } else {
+                    VStack(alignment: .leading, spacing: 2) {
+                        entryTitle(entry)
+                        entryDetails(details)
+                    }
+                    Spacer(minLength: 8)
+                    entryTime(entry)
+                }
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .multilineTextAlignment(.leading)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(RowButtonStyle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(Self.accessibilityLabel(for: entry)))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint(Text("Opens entry details"))
+    }
+
+    /// Which details are filled in; nothing when none are.
+    @ViewBuilder private func entryDetails(_ details: String?) -> some View {
+        if let details {
+            Text(details)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
     }
 
     private func entryTitle(_ entry: Entry) -> some View {
         Text(entry.stoolType.title)
             .font(.headline)
+            .foregroundStyle(.primary)
     }
 
     private func entryTime(_ entry: Entry) -> some View {
@@ -213,13 +269,15 @@ struct LogView: View {
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button {
+                openDetails(for: entry)
+            } label: {
+                confirmationButtonLabel("Add details")
+            }
+            .buttonStyle(.plain)
+            Button {
                 undo(entry)
             } label: {
-                Text("Undo")
-                    .font(.subheadline.bold())
-                    .underline()
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(Rectangle())
+                confirmationButtonLabel("Undo")
             }
             .buttonStyle(.plain)
         }
@@ -231,7 +289,24 @@ struct LogView: View {
         .padding(.bottom, 8)
     }
 
+    private func confirmationButtonLabel(_ title: LocalizedStringResource) -> some View {
+        Text(title)
+            .font(.subheadline.bold())
+            .underline()
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
+    }
+
     // MARK: Actions
+
+    /// Opens the details sheet. The confirmation for that entry goes away:
+    /// its Undo would otherwise outlive a delete in the sheet.
+    private func openDetails(for entry: Entry) {
+        if justLogged?.id == entry.id {
+            justLogged = nil
+        }
+        editTarget = EntrySheet.Target(entry: entry)
+    }
 
     private func log(_ type: StoolType) {
         do {
@@ -268,6 +343,13 @@ struct LogView: View {
         entry.date.formatted(date: .omitted, time: .shortened)
     }
 
+    /// Type, time and details, in that order, as one list.
+    private static func accessibilityLabel(for entry: Entry) -> String {
+        var parts = [String(localized: entry.stoolType.title), time(of: entry)]
+        parts += EntryDraft.summary(of: EntryDraft(entry: entry)).map { String(localized: $0) }
+        return parts.formatted(.list(type: .and, width: .narrow))
+    }
+
     private static func confirmationText(for entry: Entry) -> String {
         String(localized: "Logged type \(entry.stoolType.rawValue) at \(time(of: entry))")
     }
@@ -282,6 +364,14 @@ private struct CardButtonStyle: ButtonStyle {
                 in: RoundedRectangle(cornerRadius: 16)
             )
             .contentShape(RoundedRectangle(cornerRadius: 16))
+            .opacity(configuration.isPressed ? 0.5 : 1)
+    }
+}
+
+/// A list row that dims while pressed.
+private struct RowButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
             .opacity(configuration.isPressed ? 0.5 : 1)
     }
 }

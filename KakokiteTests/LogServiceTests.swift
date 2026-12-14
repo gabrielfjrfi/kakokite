@@ -92,4 +92,77 @@ import Testing
         #expect(entry.date == date)
         #expect(entry.stoolType == .type6)
     }
+
+    @Test func updateSavesEveryField() throws {
+        let (service, container) = try makeService()
+        let entry = try service.log(.type3, at: Date(timeIntervalSince1970: 1_800_000_000))
+        let newDate = Date(timeIntervalSince1970: 1_799_990_000)
+        let draft = EntryDraft(
+            date: newDate,
+            stoolType: .type5,
+            urgency: .mild,
+            pain: .severe,
+            blood: true,
+            colour: .green,
+            size: .large,
+            durationMinutes: 15,
+            note: "  With a note  "
+        )
+
+        try service.update(entry, with: draft, now: Date(timeIntervalSince1970: 1_800_000_100))
+
+        #expect(!container.mainContext.hasChanges)
+        let entries = try container.mainContext.fetch(FetchDescriptor<Entry>())
+        #expect(entries.count == 1)
+        let saved = try #require(entries.first)
+        #expect(saved.date == newDate)
+        #expect(saved.stoolType == .type5)
+        #expect(saved.urgencyRaw == "mild")
+        #expect(saved.painRaw == "severe")
+        #expect(saved.blood == true)
+        #expect(saved.colourRaw == "green")
+        #expect(saved.sizeRaw == "large")
+        #expect(saved.durationMinutes == 15)
+        #expect(saved.note == "With a note")
+    }
+
+    @Test func updateRefusesAFutureDateAndChangesNothing() throws {
+        let (service, container) = try makeService()
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        let entry = try service.log(.type3, at: date)
+        var draft = EntryDraft(entry: entry)
+        draft.date = Date(timeIntervalSince1970: 1_800_000_101)
+        draft.stoolType = .type7
+        draft.pain = .mild
+        draft.note = "Not saved"
+
+        #expect(throws: LogError.dateInFuture) {
+            try service.update(entry, with: draft, now: Date(timeIntervalSince1970: 1_800_000_100))
+        }
+
+        #expect(!container.mainContext.hasChanges)
+        let saved = try #require(try container.mainContext.fetch(FetchDescriptor<Entry>()).first)
+        #expect(saved.date == date)
+        #expect(saved.stoolType == .type3)
+        #expect(saved.painRaw == nil)
+        #expect(saved.note == nil)
+    }
+
+    @Test func updateMovingAnEntryToYesterdayRemovesItFromToday() throws {
+        let (service, container) = try makeService()
+        defer { withExtendedLifetime(container) {} }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "Europe/Madrid"))
+        let today = try #require(calendar.date(from: DateComponents(year: 2026, month: 6, day: 15, hour: 12)))
+        let yesterday = try #require(calendar.date(from: DateComponents(year: 2026, month: 6, day: 14, hour: 22)))
+        let moved = try service.log(.type1, at: today.addingTimeInterval(-3600))
+        try service.log(.type2, at: today.addingTimeInterval(-7200))
+
+        var draft = EntryDraft(entry: moved)
+        draft.date = yesterday
+        try service.update(moved, with: draft, now: today)
+
+        #expect(try service.entries(onDayOf: today, calendar: calendar).map(\.stoolType) == [.type2])
+        #expect(try service.entries(onDayOf: yesterday, calendar: calendar).map(\.stoolType) == [.type1])
+    }
 }

@@ -1,20 +1,123 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ · %@" : {
+      "comment" : "Line under the type buttons in Entry details: the selected type's title, then its description. For example \"Type 2 · Lumpy and sausage-shaped\"."
+    },
     "%@, %@" : {
-      "comment" : "Accessibility label of a type button on the Log screen: the type's title, then its description. For example \"Type 4, Smooth and soft\"."
+      "comment" : "Accessibility label of a type button, on the Log screen and in Entry details, and an option of the Type menu in Entry details: the type's title, then its description. For example \"Type 4, Smooth and soft\"."
+    },
+    "%lld min" : {
+      "comment" : "A duration in minutes, in the duration menu of Entry details and in an entry's details line. For example \"5 min\".",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld min"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld movements" : {
+      "comment" : "Number of movements logged today, beside the Today heading on the Log screen. For example \"2 movements\".",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld movement"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld movements"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Add details" : {
+      "comment" : "Button in the confirmation that opens Entry details for the movement just logged."
     },
     "Appearance" : {
       "comment" : "Label of the choice in Settings for how the app looks: System, Light or Dark."
     },
+    "Black" : {
+      "comment" : "Colour option in Entry details."
+    },
+    "Blood" : {
+      "comment" : "Heading of the blood choice (No or Yes) in Entry details, and the part of an entry's details line that says blood was seen."
+    },
+    "Brown" : {
+      "comment" : "Colour option in Entry details."
+    },
+    "Cancel" : {
+      "comment" : "Button that closes Entry details without saving, and that closes the \"Delete this entry?\" question without deleting."
+    },
+    "Colour" : {
+      "comment" : "Label of the colour menu in Entry details."
+    },
     "Dark" : {
       "comment" : "Appearance option: the app is always dark."
+    },
+    "Dark brown" : {
+      "comment" : "Colour option in Entry details."
+    },
+    "Delete" : {
+      "comment" : "Button that confirms deleting an entry."
+    },
+    "Delete entry" : {
+      "comment" : "Button at the bottom of Entry details that deletes the entry, after asking."
+    },
+    "Delete this entry?" : {
+      "comment" : "Question asked before an entry is deleted."
+    },
+    "Discard" : {
+      "comment" : "Button that closes Entry details and throws away the changes."
+    },
+    "Discard changes?" : {
+      "comment" : "Question asked when Cancel is tapped in Entry details after something was changed."
     },
     "Done" : {
       "comment" : "Button that closes the Settings sheet."
     },
+    "Entry details" : {
+      "comment" : "Title of the sheet where an entry's time, type and details are edited."
+    },
+    "Green" : {
+      "comment" : "Colour option in Entry details."
+    },
+    "How long it took" : {
+      "comment" : "Label of the duration menu in Entry details."
+    },
+    "Keep editing" : {
+      "comment" : "Button that closes the \"Discard changes?\" question and goes back to Entry details."
+    },
+    "Large" : {
+      "comment" : "Size option in Entry details."
+    },
     "Light" : {
       "comment" : "Appearance option: the app is always light."
+    },
+    "Light brown" : {
+      "comment" : "Colour option in Entry details."
     },
     "Log" : {
       "comment" : "Title of the Log screen."
@@ -28,8 +131,41 @@
     "Lumpy and sausage-shaped" : {
       "comment" : "Description of type 2."
     },
+    "Medium" : {
+      "comment" : "Size option in Entry details."
+    },
+    "Mild" : {
+      "comment" : "Urgency or pain option in Entry details."
+    },
+    "Mild pain" : {
+      "comment" : "Part of an entry's details line on the Log screen."
+    },
+    "Mild urgency" : {
+      "comment" : "Part of an entry's details line on the Log screen."
+    },
+    "Moderate" : {
+      "comment" : "Urgency or pain option in Entry details."
+    },
+    "Moderate pain" : {
+      "comment" : "Part of an entry's details line on the Log screen."
+    },
+    "Moderate urgency" : {
+      "comment" : "Part of an entry's details line on the Log screen."
+    },
     "Mushy with ragged edges" : {
       "comment" : "Description of type 6."
+    },
+    "No" : {
+      "comment" : "Blood option in Entry details: no blood."
+    },
+    "None" : {
+      "comment" : "Urgency or pain option in Entry details: there was none."
+    },
+    "Not set" : {
+      "comment" : "First option of the colour, size and duration menus in Entry details: no value chosen."
+    },
+    "Note" : {
+      "comment" : "Placeholder of the note field in Entry details, and the part of an entry's details line that says the entry has a note."
     },
     "Nothing logged today" : {
       "comment" : "Shown on the Log screen under \"Today\" when no movement has been logged today."
@@ -37,14 +173,44 @@
     "OK" : {
       "comment" : "Button that dismisses an error alert."
     },
+    "Opens entry details" : {
+      "comment" : "Accessibility hint of an entry row on the Log screen."
+    },
+    "Pain" : {
+      "comment" : "Heading of the pain choice in Entry details."
+    },
+    "Pale" : {
+      "comment" : "Colour option in Entry details."
+    },
+    "Red" : {
+      "comment" : "Colour option in Entry details."
+    },
     "Sausage-shaped with cracks" : {
       "comment" : "Description of type 3."
+    },
+    "Save" : {
+      "comment" : "Button that saves the changes in Entry details."
     },
     "Separate hard lumps" : {
       "comment" : "Description of type 1."
     },
     "Settings" : {
       "comment" : "Title of the Settings sheet, and the accessibility label of the gear button on the Log screen that opens it."
+    },
+    "Severe" : {
+      "comment" : "Urgency or pain option in Entry details."
+    },
+    "Severe pain" : {
+      "comment" : "Part of an entry's details line on the Log screen."
+    },
+    "Severe urgency" : {
+      "comment" : "Part of an entry's details line on the Log screen."
+    },
+    "Size" : {
+      "comment" : "Label of the size menu in Entry details."
+    },
+    "Small" : {
+      "comment" : "Size option in Entry details."
     },
     "Smooth and soft" : {
       "comment" : "Description of type 4."
@@ -59,10 +225,16 @@
       "comment" : "Footer under the Appearance choice in Settings, explaining the System option."
     },
     "That couldn't be saved. Try again." : {
-      "comment" : "Alert shown when logging a movement or undoing one fails."
+      "comment" : "Alert shown when logging a movement, undoing one, or saving or deleting an entry fails."
+    },
+    "Time" : {
+      "comment" : "Label of the date and time picker in Entry details."
     },
     "Today" : {
       "comment" : "Heading above today's entries on the Log screen."
+    },
+    "Type" : {
+      "comment" : "Heading above the seven type buttons in Entry details, and the label of the type menu shown instead at large text sizes."
     },
     "Type 1" : {
       "comment" : "Name of stool type 1."
@@ -88,8 +260,17 @@
     "Undo" : {
       "comment" : "Button in the confirmation that removes the movement just logged."
     },
+    "Urgency" : {
+      "comment" : "Heading of the urgency choice in Entry details."
+    },
     "Watery, no solid pieces" : {
       "comment" : "Description of type 7."
+    },
+    "Yellow" : {
+      "comment" : "Colour option in Entry details."
+    },
+    "Yes" : {
+      "comment" : "Blood option in Entry details: there was blood."
     },
     "Your entries have not been deleted. Try restarting your iPhone." : {
       "comment" : "Second line of the message shown when the log couldn't be opened."
