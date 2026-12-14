@@ -6,8 +6,7 @@ Plans cite states by ID in their acceptance criteria (e.g. "shows S2-empty").
 ## Navigation
 Three tabs: **Log** (S1), **History** (S2) and **Trends** (S4). The entry
 sheet (S3) opens from an entry on Log or History. The report screen (S5)
-opens from Trends. Settings (S6) opens from a gear button on Log. Until
-Trends exists (M3), the tab bar has only Log and History.
+opens from Trends. Settings (S6) opens from a gear button on Log.
 
 ## Screens
 
@@ -59,7 +58,10 @@ Purpose: movements and fiber side by side.
 | Content | S4-content | Per day: number of movements, their types, and grams of fiber against the target. Weekly averages of movements, type and fiber. A range picker (4 weeks, 3 months, 1 year) | `-FixtureData` |
 
 Actions: Connect asks for read access to dietary fiber. The fiber target is
-set here (grams per day). Create report opens S5.
+set here (grams per day, 5 to 80, 30 until changed) by tapping it. Create
+report opens S5 (the button arrives with the report, M4). A range is whole
+weeks counted back from today. Until the app can read Apple Health (plan
+010), the real app shows the movement trends with no fiber card at all.
 
 ### S5 — Report
 Purpose: make something to hand to a doctor.

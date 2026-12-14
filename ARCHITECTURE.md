@@ -75,8 +75,8 @@ a fake `FiberSource`, never Apple Health:
 - `-FixtureNoHealth`: entries as `-FixtureData`, Apple Health not connected.
 - `-FixtureNoFiber`: entries as `-FixtureData`, connected but no fiber data.
 
-`-StartOnHistory` (also Debug-only) can be added to any of them to open the
-app on the History tab.
+`-StartOnHistory` or `-StartOnTrends` (also Debug-only) can be added to any
+of them to open the app on that tab.
 
 Each screen state in `SCREENS.md` names the argument that reaches it.
 
