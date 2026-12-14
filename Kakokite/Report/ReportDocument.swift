@@ -39,7 +39,7 @@ nonisolated struct ReportDocument: Equatable, Sendable {
     /// "Created 14 December 2026".
     let createdLine: String
     let sections: [Section]
-    /// "Recorded by the patient with Kakokite. Not a medical assessment."
+    /// "Recorded with Kakokite. Not a medical assessment."
     let footerNote: String
 
     private let locale: Locale
@@ -75,7 +75,7 @@ nonisolated struct ReportDocument: Equatable, Sendable {
         periodLine = period
         createdLine = String(localized: "Created \(format.day(created))", locale: locale)
         footerNote = String(
-            localized: "Recorded by the patient with Kakokite. Not a medical assessment.",
+            localized: "Recorded with Kakokite. Not a medical assessment.",
             locale: locale
         )
 

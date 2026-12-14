@@ -2,8 +2,8 @@
 
 ## What this app is
 Kakokite is a private log of bowel movements for one person: log the type in
-one tap, add details, see fiber intake from Apple Health alongside, and make
-a report for a doctor. iPhone only, iOS 26+. Details live in `PRODUCT.md`;
+one tap, add details, see fiber intake from Apple Health alongside, and
+create and share a report. iPhone only, iOS 26+. Details live in `PRODUCT.md`;
 screens and states in `SCREENS.md`.
 
 ## Layers

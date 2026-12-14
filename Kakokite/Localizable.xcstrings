@@ -113,7 +113,7 @@
     "4 weeks" : {
       "comment" : "A range on the Trends screen: an option of the range control, and the range named inside the sentences that describe the charts to VoiceOver (\"38 movements in 4 weeks…\")."
     },
-    "A summary you can hand to a doctor." : {
+    "A summary you can create and share." : {
       "comment" : "Caption under the title of the Report screen."
     },
     "Add details" : {
@@ -434,7 +434,7 @@
     "Range" : {
       "comment" : "Accessibility label of the control on the Trends screen that chooses 4 weeks, 3 months or 1 year."
     },
-    "Recorded by the patient with Kakokite. Not a medical assessment." : {
+    "Recorded with Kakokite. Not a medical assessment." : {
       "comment" : "Footer of every page of the report PDF."
     },
     "Red" : {

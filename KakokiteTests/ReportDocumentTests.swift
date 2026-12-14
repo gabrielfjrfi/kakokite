@@ -94,7 +94,7 @@ struct ReportDocumentTests {
         #expect(document.title == "Bowel movement record")
         #expect(document.periodLine == "1 December 2026 to 10 December 2026")
         #expect(document.createdLine == "Created 14 December 2026")
-        #expect(document.footerNote == "Recorded by the patient with Kakokite. Not a medical assessment.")
+        #expect(document.footerNote == "Recorded with Kakokite. Not a medical assessment.")
         #expect(document.pageLabel(page: 1, of: 2) == "Page 1 of 2")
     }
 
