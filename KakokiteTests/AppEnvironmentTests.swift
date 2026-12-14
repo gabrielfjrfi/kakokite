@@ -59,4 +59,43 @@ struct AppEnvironmentTests {
         #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureJustLogged", "-StartOnHistory"]).startsOnHistory == true)
         #expect(AppEnvironment(arguments: ["Kakokite", "-StartOnHistory"]).fixtureMode == .none)
     }
+
+    @Test func noHealthArgument() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureNoHealth"])
+        #expect(environment.fixtureMode == .data)
+        #expect(environment.fixtureFiber == .notConnected)
+        #expect(environment.usesFakeData == true)
+        #expect(environment.startsJustLogged == false)
+    }
+
+    @Test func noFiberArgument() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureNoFiber"])
+        #expect(environment.fixtureMode == .data)
+        #expect(environment.fixtureFiber == .noData)
+        #expect(environment.usesFakeData == true)
+    }
+
+    @Test func otherFixturesHaveMadeUpFiber() {
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureData"]).fixtureFiber == .data)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureJustLogged"]).fixtureFiber == .data)
+        // Empty because there are no entries, not because there is no fiber.
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureEmpty"]).fixtureFiber == .data)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureEmpty", "-FixtureNoHealth"]).fixtureFiber == .data)
+    }
+
+    @Test func realDataHasNoFiberSource() {
+        #expect(AppEnvironment(arguments: ["Kakokite"]).fixtureFiber == nil)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-StartOnTrends"]).fixtureFiber == nil)
+    }
+
+    @Test func startOnTrendsArgument() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureData", "-StartOnTrends"])
+        #expect(environment.startsOnTrends == true)
+        #expect(environment.startsOnHistory == false)
+        #expect(environment.fixtureMode == .data)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureData"]).startsOnTrends == false)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureNoHealth", "-StartOnTrends"]).startsOnTrends == true)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureEmpty", "-StartOnTrends"]).startsOnTrends == true)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-StartOnTrends"]).fixtureMode == .none)
+    }
 }

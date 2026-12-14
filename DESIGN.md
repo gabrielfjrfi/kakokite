@@ -21,10 +21,11 @@ system label colours. Colour sets are in `Kakokite/Assets.xcassets`.
 | Separator (the app's own hairlines) | `#E4DFD9` | `#34302C` | `AppSeparator` |
 | Segment track | `#E9E5E0` | `#2B2825` | `AppTrack` |
 | Selected option background | `#F3E7DC` | `#33271D` | `AccentTint` |
+| Selected segment (raised) | `#FFFFFF` | `#4A443E` | `AppRaised` |
 | Text | primary label | same | `.primary` / `Color(.label)` |
 | Secondary text | secondary label | same | `.secondary` |
 | Accent (toolbar buttons, selected tab, selection, Save and other main buttons, links) | `#9A5B2E` | `#E3A676` | `AccentColor` |
-| Fiber (charts only) | `#2C6E91` | `#7DB8D6` | added with the fiber milestone |
+| Fiber (charts only) | `#2C6E91` | `#7DB8D6` | `Fiber` |
 | Destructive (delete only) | system red | same | `.red` / `role: .destructive` |
 
 **Colour is consistent across the whole app, in Light and Dark Mode.** Every

@@ -435,7 +435,7 @@ struct OptionalSegments<Value: Hashable>: View {
                 .background {
                     if isSelected {
                         shape
-                            .fill(Color(.raisedSegment))
+                            .fill(Color(.appRaised))
                             .shadow(color: .black.opacity(0.12), radius: 2, y: 1)
                     }
                 }
@@ -443,13 +443,6 @@ struct OptionalSegments<Value: Hashable>: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-}
-
-private extension UIColor {
-    /// The raised, selected segment: the system segmented control's colours.
-    static let raisedSegment = UIColor { traits in
-        traits.userInterfaceStyle == .dark ? .systemGray2 : .systemBackground
     }
 }
 

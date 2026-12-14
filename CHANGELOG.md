@@ -6,6 +6,7 @@ release, the section is renamed to the version and becomes the App Store
 "What's new" text.
 
 ## Unreleased
+- Trends: a new tab that plots every movement by day and type and shows weekly averages, for the last 4 weeks, 3 months or year.
 - Colours: warm backgrounds in Light and Dark, and the accent brown on the main buttons, as in the design.
 - History: a tab bar with Log and History; every entry by day with each day's count and "No movement" days; swipe to delete; add a missed entry for an earlier time.
 - Entry details: tap an entry, or Add details after logging, to record urgency, pain, blood, colour, size, how long it took and a note, to correct the time or type, or to delete the entry.
