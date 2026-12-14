@@ -1,0 +1,7 @@
+1. Add entry | button
+2. History | heading
+3. No entries yet | text
+4. Entries appear here once you log a movement. | text
+5. Log | button
+6. History | button selected
+7. Trends | button

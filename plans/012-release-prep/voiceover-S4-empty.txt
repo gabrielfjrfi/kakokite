@@ -1,0 +1,6 @@
+1. Trends | heading
+2. No trends yet | text
+3. Trends appear here once you log a movement. | text
+4. Log | button
+5. History | button
+6. Trends | button selected

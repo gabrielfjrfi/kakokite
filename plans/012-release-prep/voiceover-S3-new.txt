@@ -1,0 +1,32 @@
+1. Cancel | button
+2. Save | button dimmed
+3. New entry | heading
+4. 14 Dec 2026 | button
+5. 19:26 | button
+6. Time | text
+7. Type | text heading
+8. Type 1, Separate hard lumps | button
+9. Type 2, Lumpy and sausage-shaped | button
+10. Type 3, Sausage-shaped with cracks | button
+11. Type 4, Smooth and soft | button
+12. Type 5, Soft blobs with clear edges | button
+13. Type 6, Mushy with ragged edges | button
+14. Type 7, Watery, no solid pieces | button
+15. Choose a type | text
+16. Urgency | text heading
+17. None | button
+18. Mild | button
+19. Moderate | button
+20. Severe | button
+21. Pain | text heading
+22. None | button
+23. Mild | button
+24. Moderate | button
+25. Severe | button
+26. Blood | text heading
+27. No | button
+28. Yes | button
+29. Colour, Not set | button
+30. Size, Not set | button
+31. How long it took, Not set | button
+32. (null) | value: Note |

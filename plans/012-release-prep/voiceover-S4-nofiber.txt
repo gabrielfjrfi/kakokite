@@ -1,0 +1,18 @@
+1. Create report | button
+2. Trends | heading
+3. 4 weeks | button selected
+4. 3 months | button
+5. 1 year | button
+6. Movements by type | text heading
+7. 1.0 per day | text
+8. 29 movements in 4 weeks, 1.0 per day, most often type 4. | image
+9. No fiber found | text heading
+10. Kakokite found no dietary fiber in Apple Health. Check that a food app writes fiber to Apple Health, and that Kakokite may read it in Settings > Health > Data Access & Devices. | text
+11. Weekly averages | text heading
+12. Week of 17 November, 1.0 per day, average type 4.0 | text
+13. Week of 24 November, 1.1 per day, average type 4.0 | text
+14. Week of 1 December, 0.9 per day, average type 3.2 | text
+15. Week of 8 December, 1.1 per day, average type 4.0 | text
+16. Log | button
+17. History | button
+18. Trends | button selected

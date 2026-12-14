@@ -1,0 +1,14 @@
+1. Settings | button
+2. Log | heading
+3. Type 1, Separate hard lumps | hint: Logs a movement now | button
+4. Type 2, Lumpy and sausage-shaped | hint: Logs a movement now | button
+5. Type 3, Sausage-shaped with cracks | hint: Logs a movement now | button
+6. Type 4, Smooth and soft | hint: Logs a movement now | button
+7. Type 5, Soft blobs with clear edges | hint: Logs a movement now | button
+8. Type 6, Mushy with ragged edges | hint: Logs a movement now | button
+9. Type 7, Watery, no solid pieces | hint: Logs a movement now | button
+10. Today | text heading
+11. Nothing logged today | text
+12. Log | button selected
+13. History | button
+14. Trends | button

@@ -1,0 +1,20 @@
+1. Add entry | button
+2. History | heading
+3. Today, 2 movements | heading
+4. Type 4, 18:54 | hint: Opens entry details | button | actions: [Delete]
+5. Type 2, 16:24, Mild urgency, 5 min | hint: Opens entry details | button | actions: [Delete]
+6. Yesterday, No movement | heading
+7. Saturday 12 December, 2 movements | heading
+8. Type 5, 19:30 | hint: Opens entry details | button | actions: [Delete]
+9. Type 3, 08:15 | hint: Opens entry details | button | actions: [Delete]
+10. Friday 11 December, 1 movement | heading
+11. Type 1, 09:05, Severe pain, Blood, 12 min | hint: Opens entry details | button | actions: [Delete]
+12. Thursday 10 December, 1 movement | heading
+13. Type 4, 07:20 | hint: Opens entry details | button | actions: [Delete]
+14. Wednesday 9 December, No movement | heading
+15. Tuesday 8 December, 2 movements | heading
+16. Type 7, 13:10, Severe urgency, 2 min | hint: Opens entry details | button | actions: [Delete]
+17. Log | button
+18. History | button selected
+19. Trends | button
+20. Type 6, 06:50, Note | hint: Opens entry details | button | actions: [Delete]

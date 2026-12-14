@@ -1,0 +1,20 @@
+1. Settings | button
+2. Log | heading
+3. Type 1, Separate hard lumps | hint: Logs a movement now | button
+4. Type 2, Lumpy and sausage-shaped | hint: Logs a movement now | button
+5. Type 3, Sausage-shaped with cracks | hint: Logs a movement now | button
+6. Type 4, Smooth and soft | hint: Logs a movement now | button
+7. Type 5, Soft blobs with clear edges | hint: Logs a movement now | button
+8. Type 6, Mushy with ragged edges | hint: Logs a movement now | button
+9. Type 7, Watery, no solid pieces | hint: Logs a movement now | button
+10. Today | text heading
+11. 3 movements | text
+12. Type 4, 19:29 | hint: Opens entry details | button
+13. Type 4, 18:59 | hint: Opens entry details | button
+14. Type 2, 16:29, Mild urgency, 5 min | hint: Opens entry details | button
+15. Add details | button
+16. Undo | button
+17. Logged type 4 at 19:29 | text
+18. Log | button selected
+19. History | button
+20. Trends | button
