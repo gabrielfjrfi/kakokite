@@ -15,8 +15,9 @@ nonisolated enum KakokiteSchemaV1: VersionedSchema {
         /// 1 to 7; read it through `stoolType`.
         var stoolTypeRaw: Int
 
-        // Optional details, unused until the entry sheet exists (M2). They
-        // are in the first schema version so that M2 needs no migration.
+        // Optional details, filled in on the entry sheet; nil means not
+        // set. The enumerated ones are stored as raw strings: read and
+        // write them through `urgency`, `pain`, `colour` and `size`.
         var urgencyRaw: String?
         var painRaw: String?
         var blood: Bool?
@@ -39,7 +40,34 @@ nonisolated enum KakokiteSchemaV1: VersionedSchema {
         }
 
         /// The stored type, or type 4 if the stored value is out of range.
-        var stoolType: StoolType { StoolType(rawValue: stoolTypeRaw) ?? .type4 }
+        var stoolType: StoolType {
+            get { StoolType(rawValue: stoolTypeRaw) ?? .type4 }
+            set { stoolTypeRaw = newValue.rawValue }
+        }
+
+        /// The stored urgency; nil if unset or the stored value is unknown.
+        var urgency: Severity? {
+            get { urgencyRaw.flatMap(Severity.init(rawValue:)) }
+            set { urgencyRaw = newValue?.rawValue }
+        }
+
+        /// The stored pain; nil if unset or the stored value is unknown.
+        var pain: Severity? {
+            get { painRaw.flatMap(Severity.init(rawValue:)) }
+            set { painRaw = newValue?.rawValue }
+        }
+
+        /// The stored colour; nil if unset or the stored value is unknown.
+        var colour: StoolColour? {
+            get { colourRaw.flatMap(StoolColour.init(rawValue:)) }
+            set { colourRaw = newValue?.rawValue }
+        }
+
+        /// The stored size; nil if unset or the stored value is unknown.
+        var size: StoolSize? {
+            get { sizeRaw.flatMap(StoolSize.init(rawValue:)) }
+            set { sizeRaw = newValue?.rawValue }
+        }
     }
 }
 

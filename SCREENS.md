@@ -21,8 +21,7 @@ Purpose: record a movement in one tap.
 
 Actions: tapping a type button records that type at the current time, with
 no further step. Add details, or tapping an entry, opens S3. Undo removes the
-entry just logged. Until S3 exists (M2), the confirmation offers only Undo
-and entries don't respond to taps.
+entry just logged.
 
 ### S2 — History
 Purpose: review and correct past entries.

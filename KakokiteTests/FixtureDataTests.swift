@@ -25,6 +25,28 @@ import Testing
         #expect(entries.map(\.stoolType) == again.map(\.stoolType))
     }
 
+    @Test func everyDetailIsSetAtLeastOnce() throws {
+        let (now, calendar) = try fixedNoon()
+
+        let entries = FixtureData.entries(now: now, calendar: calendar)
+
+        #expect(entries.contains { $0.urgency != nil })
+        #expect(entries.contains { $0.pain != nil })
+        #expect(entries.contains { $0.blood != nil })
+        #expect(entries.contains { $0.colour != nil })
+        #expect(entries.contains { $0.size != nil })
+        #expect(entries.contains { $0.durationMinutes != nil })
+        #expect(entries.contains { $0.note != nil })
+        // What the plan names: severe pain with blood and 12 minutes, and
+        // today's type 2 entry with mild urgency and 5 minutes.
+        #expect(entries.contains { $0.pain == .severe && $0.blood == true && $0.durationMinutes == 12 })
+        let todaysType2 = try #require(entries.first {
+            calendar.isDate($0.date, inSameDayAs: now) && $0.stoolType == .type2
+        })
+        #expect(todaysType2.urgency == .mild)
+        #expect(todaysType2.durationMinutes == 5)
+    }
+
     @Test func emptyFixtureHasNoEntries() throws {
         let (now, _) = try fixedNoon()
 
