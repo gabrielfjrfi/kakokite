@@ -165,4 +165,69 @@ import Testing
         #expect(try service.entries(onDayOf: today, calendar: calendar).map(\.stoolType) == [.type2])
         #expect(try service.entries(onDayOf: yesterday, calendar: calendar).map(\.stoolType) == [.type1])
     }
+
+    @Test func addSavesEveryFieldOfTheDraft() throws {
+        let (service, container) = try makeService()
+        let date = Date(timeIntervalSince1970: 1_799_990_000)
+        let draft = EntryDraft(
+            date: date,
+            stoolType: .type3,
+            urgency: .moderate,
+            pain: .mild,
+            blood: false,
+            colour: .lightBrown,
+            size: .small,
+            durationMinutes: 10,
+            note: "  Added later  "
+        )
+
+        let added = try service.add(draft, now: Date(timeIntervalSince1970: 1_800_000_000))
+
+        #expect(!container.mainContext.hasChanges)
+        let entries = try container.mainContext.fetch(FetchDescriptor<Entry>())
+        #expect(entries.count == 1)
+        let saved = try #require(entries.first)
+        #expect(saved.id == added.id)
+        #expect(saved.date == date)
+        #expect(saved.stoolType == .type3)
+        #expect(saved.urgencyRaw == "moderate")
+        #expect(saved.painRaw == "mild")
+        #expect(saved.blood == false)
+        #expect(saved.colourRaw == "lightBrown")
+        #expect(saved.sizeRaw == "small")
+        #expect(saved.durationMinutes == 10)
+        #expect(saved.note == "Added later")
+    }
+
+    @Test func addRefusesAFutureDateAndAddsNothing() throws {
+        let (service, container) = try makeService()
+        let draft = EntryDraft(date: Date(timeIntervalSince1970: 1_800_000_101), stoolType: .type4, note: "")
+
+        #expect(throws: LogError.dateInFuture) {
+            try service.add(draft, now: Date(timeIntervalSince1970: 1_800_000_100))
+        }
+
+        #expect(!container.mainContext.hasChanges)
+        #expect(try container.mainContext.fetch(FetchDescriptor<Entry>()).isEmpty)
+    }
+
+    @Test func allEntriesAreNewestFirst() throws {
+        let (service, container) = try makeService()
+        defer { withExtendedLifetime(container) {} }
+        try service.log(.type2, at: Date(timeIntervalSince1970: 1_800_000_000))
+        try service.log(.type5, at: Date(timeIntervalSince1970: 1_790_000_000))
+        try service.add(
+            EntryDraft(date: Date(timeIntervalSince1970: 1_795_000_000), stoolType: .type7, note: ""),
+            now: Date(timeIntervalSince1970: 1_800_000_100)
+        )
+
+        let all = try service.allEntries()
+
+        #expect(all.map(\.stoolType) == [.type2, .type7, .type5])
+        #expect(all.map(\.date) == [
+            Date(timeIntervalSince1970: 1_800_000_000),
+            Date(timeIntervalSince1970: 1_795_000_000),
+            Date(timeIntervalSince1970: 1_790_000_000),
+        ])
+    }
 }
