@@ -7,8 +7,8 @@ Connect. Nothing here is live until the owner enters it.
 - **Name:** Kakokite
 - **Subtitle (30 max):** Private bowel movement log
 - **Category:** Health & Fitness. **Price:** Free.
-- **Keywords (100 max):** stool,poop,bowel,log,tracker,diary,constipation,fiber,ibs,gut,digestion,toilet,doctor,report
-- **Promotional text:** Log in one tap. See fiber alongside. Hand your doctor a clear report.
+- **Keywords (100 max):** stool,poop,bowel,log,tracker,diary,constipation,fiber,ibs,gut,digestion,toilet,report,pdf,csv
+- **Promotional text:** Log in one tap. See fiber alongside. Create a clear report and share it.
 - **Description:**
 
   Kakokite is a private, no-fuss log of your bowel movements.
@@ -27,7 +27,7 @@ Connect. Nothing here is live until the owner enters it.
   it next to your movements against a daily target you set. It only reads
   fiber and never writes to Apple Health.
 
-  A REPORT FOR YOUR DOCTOR
+  CREATE AND SHARE A REPORT
   Pick a period and share a one or two page PDF: how often, which types,
   entries with blood or severe pain or urgency, and fiber by week. A CSV
   of every entry is there too.
