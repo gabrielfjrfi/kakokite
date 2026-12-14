@@ -1,7 +1,7 @@
 # Kakokite support
 
 Kakokite is a private log of bowel movements for iPhone, with fiber from
-Apple Health alongside and a report you can share with a doctor.
+Apple Health alongside and a report you can create and share.
 
 ## Common questions
 
@@ -18,7 +18,7 @@ delete it. On History you can also swipe an entry to delete it.
 **How do I add a movement I forgot to log?**
 On History, tap the plus button and set the time.
 
-**How do I give my record to a doctor?**
+**How do I create and share a report?**
 On Trends, tap Create report, choose the period, then Share PDF. Share CSV
 gives the full list of entries.
 
@@ -28,10 +28,10 @@ backup. The app has no account and no sync.
 
 **Is this medical advice?**
 No. Kakokite records what you enter and shows it back. It does not diagnose
-or interpret. Talk to a doctor about anything that worries you.
+or interpret, and it is not a substitute for professional advice.
 
 ## Privacy
 See the [privacy policy](privacy.md).
 
 ## Contact
-<!-- OWNER: support email to be added before this page is published. -->
+Email [gabrielfjrfi@gmail.com](mailto:gabrielfjrfi@gmail.com).

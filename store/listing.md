@@ -7,8 +7,8 @@ Connect. Nothing here is live until the owner enters it.
 - **Name:** Kakokite
 - **Subtitle (30 max):** Private bowel movement log
 - **Category:** Health & Fitness. **Price:** Free.
-- **Keywords (100 max):** stool,poop,bowel,log,tracker,diary,constipation,fiber,ibs,gut,digestion,toilet,doctor,report
-- **Promotional text:** Log in one tap. See fiber alongside. Hand your doctor a clear report.
+- **Keywords (100 max):** stool,poop,bowel,log,tracker,diary,constipation,fiber,ibs,gut,digestion,toilet,report,pdf,csv
+- **Promotional text:** Log in one tap. See fiber alongside. Create a clear report and share it.
 - **Description:**
 
   Kakokite is a private, no-fuss log of your bowel movements.
@@ -27,7 +27,7 @@ Connect. Nothing here is live until the owner enters it.
   it next to your movements against a daily target you set. It only reads
   fiber and never writes to Apple Health.
 
-  A REPORT FOR YOUR DOCTOR
+  CREATE AND SHARE A REPORT
   Pick a period and share a one or two page PDF: how often, which types,
   entries with blood or severe pain or urgency, and fiber by week. A CSV
   of every entry is there too.
@@ -39,8 +39,9 @@ Connect. Nothing here is live until the owner enters it.
   Kakokite is a record-keeping tool. It does not diagnose, treat or give
   medical advice.
 - **What's new (1.0):** First release.
-- **Support URL / Privacy policy URL:** the published `docs/index.md` and
-  `docs/privacy.md` (owner decides where they are hosted).
+- **Support URL:** https://gabrielfjrfi.github.io/kakokite/
+- **Privacy policy URL:** https://gabrielfjrfi.github.io/kakokite/privacy
+  (GitHub Pages from `docs/` on `main`).
 - **Screenshots:** `store/screenshots/`, 1320 x 2868, from the fake-data
   mode.
 
@@ -76,7 +77,7 @@ user's entries. It is not stored by the app, not sent anywhere, and not
 used for advertising. The app contains no third-party SDKs.
 
 ## Open before submission (owner)
-- Where the support and privacy pages are hosted, and the support email.
+- GitHub Pages switched on for `docs/` on `main` (Settings, Pages).
 - Stool-scale licensing question answered (see the pull request for
   plan 012).
 - Apple team rename done, so Xcode Cloud can upload to TestFlight; then a
