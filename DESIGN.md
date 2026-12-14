@@ -11,15 +11,19 @@ accent. The seven type icons and the app icon are the playful part. Wording
 stays plain and matter-of-fact (see `SCREENS.md`).
 
 ## Colour
-Use semantic system colours for everything except the accent and fiber.
+The backgrounds are warm, not the system greys. Text uses the semantic
+system label colours. Colour sets are in `Kakokite/Assets.xcassets`.
 
 | Role | Light | Dark | In code |
 |---|---|---|---|
-| Background | system grouped background | same | `Color(.systemGroupedBackground)` |
-| Surface (cards, type buttons, sheets) | secondary grouped background | same | `Color(.secondarySystemGroupedBackground)` |
-| Text | primary label | same | `.primary` |
+| Background (screens, sheets) | `#F6F4F1` | `#121110` | `AppBackground` |
+| Surface (cards, rows, type buttons) | `#FFFFFF` | `#1E1C1A` | `AppSurface` |
+| Separator (the app's own hairlines) | `#E4DFD9` | `#34302C` | `AppSeparator` |
+| Segment track | `#E9E5E0` | `#2B2825` | `AppTrack` |
+| Selected option background | `#F3E7DC` | `#33271D` | `AccentTint` |
+| Text | primary label | same | `.primary` / `Color(.label)` |
 | Secondary text | secondary label | same | `.secondary` |
-| Accent (links, selection, main buttons) | `#9A5B2E` | `#E3A676` | `AccentColor` in the asset catalog |
+| Accent (toolbar buttons, selected tab, selection, Save and other main buttons, links) | `#9A5B2E` | `#E3A676` | `AccentColor` |
 | Fiber (charts only) | `#2C6E91` | `#7DB8D6` | added with the fiber milestone |
 | Destructive (delete only) | system red | same | `.red` / `role: .destructive` |
 
