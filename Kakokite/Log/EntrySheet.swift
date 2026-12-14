@@ -157,6 +157,8 @@ struct EntrySheet: View {
                     }
                     TextField("Note", text: $draft.note, axis: .vertical)
                         .lineLimit(1...8)
+                        // The placeholder is gone once there is text.
+                        .accessibilityLabel(Text("Note"))
                         .onChange(of: draft.note) { _, note in
                             if note.count > EntryDraft.noteLimit {
                                 draft.note = String(note.prefix(EntryDraft.noteLimit))
@@ -316,6 +318,8 @@ struct EntrySheet: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: typeImageSize, height: typeImageSize)
+                    // Decorative: the button's label names the type.
+                    .accessibilityHidden(true)
                 Text(type.rawValue, format: .number)
                     .font(.subheadline)
                     .fontWeight(isSelected ? .bold : .regular)

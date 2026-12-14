@@ -69,6 +69,15 @@ struct ReportView: View {
     /// Whether fiber can be offered at all for the period.
     private var canIncludeFiber: Bool { current?.fiber != nil }
 
+    /// Whether the Include fiber toggle is on screen. `includeFiber` keeps
+    /// its value while it is not.
+    private var showsFiberOption: Bool {
+        ReportOptions.showsFiberOption(
+            fiberReadable: canIncludeFiber,
+            movementCount: current?.entries.count ?? 0
+        )
+    }
+
     private var summary: ReportSummary? {
         current.map { loaded in
             ReportSummary(
@@ -92,7 +101,7 @@ struct ReportView: View {
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 4)
                 periodCard
-                if canIncludeFiber {
+                if showsFiberOption {
                     card {
                         Toggle("Include fiber", isOn: $includeFiber)
                             .tint(.accentColor)
@@ -319,6 +328,15 @@ private extension ReportEntry {
             durationMinutes: entry.durationMinutes,
             note: entry.note
         )
+    }
+}
+
+/// What the Report screen offers for a period.
+nonisolated enum ReportOptions {
+    /// Include fiber is offered when fiber can be read for the period and
+    /// the period has movements: in `S5-empty` it would change nothing.
+    static func showsFiberOption(fiberReadable: Bool, movementCount: Int) -> Bool {
+        fiberReadable && movementCount > 0
     }
 }
 

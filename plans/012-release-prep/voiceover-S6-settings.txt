@@ -1,0 +1,7 @@
+1. Done | button
+2. Settings | heading
+3. Appearance | text heading
+4. System | button selected
+5. Light | button
+6. Dark | button
+7. System follows your iPhone's setting. | text

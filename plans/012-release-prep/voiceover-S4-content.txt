@@ -1,0 +1,19 @@
+1. Create report | button
+2. Trends | heading
+3. 4 weeks | button selected
+4. 3 months | button
+5. 1 year | button
+6. Movements by type | text heading
+7. 1.0 per day | text
+8. 29 movements in 4 weeks, 1.0 per day, most often type 4. | image
+9. Target 30 g | hint: Changes your fiber target | button
+10. Fiber per day | text heading
+11. Fiber averaged 23 g per day; target 30 g; 6 of 28 days reached it. | image
+12. Weekly averages | text heading
+13. Week of 17 November, 1.0 per day, average type 4.0, fiber 24 grams | text
+14. Week of 24 November, 1.1 per day, average type 4.0, fiber 21 grams | text
+15. Week of 1 December, 0.9 per day, average type 3.2, fiber 26 grams | text
+16. Week of 8 December, 1.1 per day, average type 4.0, fiber 23 grams | text
+17. Log | button
+18. History | button
+19. Trends | button selected

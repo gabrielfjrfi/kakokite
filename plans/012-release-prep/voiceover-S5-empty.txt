@@ -1,0 +1,13 @@
+1. Trends | button
+2. Report | heading
+3. A summary you can hand to a doctor. | text
+4. Date Picker | value: 14 Sep 2026 | button
+5. From | text
+6. Date Picker | value: 14 Sep 2026 | button
+7. To | text
+8. No movements in this period. | text
+9. Share PDF | button dimmed
+10. Share CSV | button dimmed
+11. Log | button
+12. History | button
+13. Trends | button selected

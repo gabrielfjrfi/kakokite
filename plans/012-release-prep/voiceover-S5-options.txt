@@ -1,0 +1,19 @@
+1. Trends | button
+2. Report | heading
+3. A summary you can hand to a doctor. | text
+4. Date Picker | value: 14 Sep 2026 | button
+5. From | text
+6. Date Picker | value: 14 Dec 2026 | button
+7. To | text
+8. Include fiber | value: 1 | button
+9. 92 days · 92 movements | text heading
+10. The PDF shows | text
+11. The period and how many movements per week | text
+12. How often each type occurred | text
+13. Entries with blood, severe pain or severe urgency | text
+14. Daily fiber against your target | text
+15. Share PDF | button
+16. Share CSV | button
+17. Log | button
+18. History | button
+19. Trends | button selected
