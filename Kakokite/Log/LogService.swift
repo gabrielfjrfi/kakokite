@@ -88,6 +88,13 @@ nonisolated enum LogError: Error, Equatable {
         return try context.fetch(descriptor)
     }
 
+    /// Whether anything has ever been logged: a count of at most one.
+    func hasEntries() throws -> Bool {
+        var descriptor = FetchDescriptor<Entry>()
+        descriptor.fetchLimit = 1
+        return try context.fetchCount(descriptor) > 0
+    }
+
     /// Every entry, newest first.
     func allEntries() throws -> [Entry] {
         try context.fetch(FetchDescriptor<Entry>(sortBy: [SortDescriptor(\.date, order: .reverse)]))

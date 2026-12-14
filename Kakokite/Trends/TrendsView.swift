@@ -161,8 +161,7 @@ struct TrendsView: View {
                         .foregroundStyle(Color(.appSeparator))
                     AxisValueLabel {
                         if let type = value.as(Double.self) {
-                            Text(Int(type), format: .number)
-                                .foregroundStyle(Color(.secondaryLabel))
+                            axisNumber(Int(type))
                         }
                     }
                 }
@@ -181,6 +180,19 @@ struct TrendsView: View {
             .dynamicTypeSize(...Self.largestChartTextSize)
             .spokenAs(summary.movementsSentence())
         }
+    }
+
+    /// A number on a chart's leading axis, in a space two digits wide
+    /// whatever the number: both charts then start at the same place, and
+    /// their days line up.
+    private func axisNumber(_ number: Int) -> some View {
+        Text(verbatim: "00")
+            .hidden()
+            .overlay(alignment: .trailing) {
+                Text(number, format: .number)
+                    .foregroundStyle(Color(.secondaryLabel))
+            }
+            .monospacedDigit()
     }
 
     /// Smaller points the more days there are.
@@ -211,10 +223,15 @@ struct TrendsView: View {
 
     private func fiberCard(_ loaded: Loaded) -> some View {
         let summary = loaded.summary
-        let days = summary.days.compactMap { day in day.fiberGrams.map { (day: day.day, grams: $0) } }
-        let top = max(days.map(\.grams).max() ?? 0, Double(target)) * 1.08
+        // A year of daily bars is too thin to read: one bar per week then,
+        // the week's average over the days that have a value.
+        let isWeekly = summary.range == .year
+        let bars = isWeekly
+            ? FiberBar.weekly(summary.weeks, calendar: loaded.calendar)
+            : FiberBar.daily(summary.days, calendar: loaded.calendar)
+        let top = max(bars.map(\.grams).max() ?? 0, Double(target)) * 1.08
         return card {
-            cardHeader("Fiber per day") {
+            cardHeader(isWeekly ? "Fiber per day, weekly average" : "Fiber per day") {
                 Button {
                     showsTargetSheet = true
                 } label: {
@@ -228,10 +245,14 @@ struct TrendsView: View {
                 .accessibilityHint(Text("Changes your fiber target"))
             }
             Chart {
-                ForEach(days, id: \.day) { day in
-                    BarMark(
-                        x: .value("Day", day.day, unit: .day, calendar: loaded.calendar),
-                        y: .value("Grams", day.grams)
+                ForEach(bars) { bar in
+                    // From nothing up to the value, as wide as the day or
+                    // week less its gap.
+                    RectangleMark(
+                        xStart: .value("Day", bar.start),
+                        xEnd: .value("Day", bar.end),
+                        yStart: .value("Grams", 0.0),
+                        yEnd: .value("Grams", bar.grams)
                     )
                     .foregroundStyle(Color(.fiber))
                 }
@@ -246,8 +267,7 @@ struct TrendsView: View {
                 AxisMarks(position: .leading, values: [0, Double(target)]) { value in
                     AxisValueLabel {
                         if let grams = value.as(Double.self) {
-                            Text(Int(grams), format: .number)
-                                .foregroundStyle(Color(.secondaryLabel))
+                            axisNumber(Int(grams))
                         }
                     }
                 }
@@ -448,7 +468,7 @@ struct TrendsView: View {
 
         let entries = ((try? service.entries(in: interval)) ?? []).map { (date: $0.date, type: $0.stoolType) }
         // Only when the range holds nothing: is there anything older?
-        let hasEntries = !entries.isEmpty || ((try? service.allEntries()) ?? []).isEmpty == false
+        let hasEntries = !entries.isEmpty || ((try? service.hasEntries()) ?? false)
 
         let availability = await fiberSource.availability(for: interval, calendar: calendar)
         guard !Task.isCancelled else { return }
@@ -512,6 +532,42 @@ private struct MovementPoint: Identifiable {
             }
         }
         return points
+    }
+}
+
+/// One bar of the fiber chart: a day, or a week for the 1 year range.
+private struct FiberBar: Identifiable {
+    /// The start of the day, or of the week's first day.
+    let id: Date
+    /// Where the bar starts and ends: a little inside its day or week, so
+    /// that bars stand apart.
+    let start: Date
+    let end: Date
+    let grams: Double
+
+    /// The gap between two bars, as a share of a day.
+    private static let dayGap = 0.2
+    private static let weekGap = 1.5
+
+    /// One bar per day that has a value.
+    static func daily(_ days: [TrendsSummary.Day], calendar: Calendar) -> [FiberBar] {
+        days.compactMap { day in
+            day.fiberGrams.flatMap { bar(from: day.day, days: 1, gap: dayGap, grams: $0, calendar: calendar) }
+        }
+    }
+
+    /// One bar per week that has an average.
+    static func weekly(_ weeks: [TrendsSummary.Week], calendar: Calendar) -> [FiberBar] {
+        weeks.compactMap { week in
+            week.averageFiber.flatMap { bar(from: week.firstDay, days: 7, gap: weekGap, grams: $0, calendar: calendar) }
+        }
+    }
+
+    private static func bar(from first: Date, days: Int, gap: Double, grams: Double, calendar: Calendar) -> FiberBar? {
+        // In calendar days: a day is 23 or 25 hours when the clocks change.
+        guard let next = calendar.date(byAdding: .day, value: days, to: first) else { return nil }
+        let inset = next.timeIntervalSince(first) / Double(days) * gap / 2
+        return FiberBar(id: first, start: first.addingTimeInterval(inset), end: next.addingTimeInterval(-inset), grams: grams)
     }
 }
 

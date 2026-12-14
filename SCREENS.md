@@ -60,8 +60,8 @@ Purpose: movements and fiber side by side.
 Actions: Connect asks for read access to dietary fiber. The fiber target is
 set here (grams per day, 5 to 80, 30 until changed) by tapping it. Create
 report opens S5 (the button arrives with the report, M4). A range is whole
-weeks counted back from today. Until the app can read Apple Health (plan
-010), the real app shows the movement trends with no fiber card at all.
+weeks counted back from today. For the 1 year range the fiber chart shows
+weekly averages instead of daily bars.
 
 ### S5 — Report
 Purpose: make something to hand to a doctor.

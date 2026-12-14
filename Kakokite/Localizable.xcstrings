@@ -155,6 +155,9 @@
     "Fiber per day" : {
       "comment" : "Heading of the card on the Trends screen with the chart of grams of fiber per day."
     },
+    "Fiber per day, weekly average" : {
+      "comment" : "Heading of the fiber card on the Trends screen when the range is 1 year: the chart then has one bar per week, the week's average grams of fiber per day."
+    },
     "Fiber target" : {
       "comment" : "Title of the sheet that sets the daily fiber target, opened from the Target button on the Trends screen."
     },
