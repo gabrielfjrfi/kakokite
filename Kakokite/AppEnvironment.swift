@@ -37,6 +37,11 @@ nonisolated struct AppEnvironment: Equatable, Sendable {
     /// when both are given.
     let startsOnTrends: Bool
 
+    /// `-StartOnReport`: the app opens on the Trends tab with the Report
+    /// screen already pushed. Can be combined with any fixture argument;
+    /// `-StartOnHistory` wins when both are given.
+    let startsOnReport: Bool
+
     /// The fake fiber source's mode; nil for real data, which has no fiber
     /// source yet. `-FixtureNoHealth` and `-FixtureNoFiber` use the entries
     /// of `-FixtureData`; every other fixture argument has made-up fiber.
@@ -49,6 +54,7 @@ nonisolated struct AppEnvironment: Equatable, Sendable {
         #if DEBUG
         startsOnHistory = arguments.contains("-StartOnHistory")
         startsOnTrends = arguments.contains("-StartOnTrends")
+        startsOnReport = arguments.contains("-StartOnReport")
         let noHealth = arguments.contains("-FixtureNoHealth")
         let noFiber = arguments.contains("-FixtureNoFiber")
         if arguments.contains("-FixtureEmpty") {
@@ -80,6 +86,7 @@ nonisolated struct AppEnvironment: Equatable, Sendable {
         #else
         startsOnHistory = false
         startsOnTrends = false
+        startsOnReport = false
         fixtureMode = .none
         startsJustLogged = false
         fixtureFiber = nil

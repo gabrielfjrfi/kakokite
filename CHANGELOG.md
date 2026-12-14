@@ -6,6 +6,7 @@ release, the section is renamed to the version and becomes the App Store
 "What's new" text.
 
 ## Unreleased
+- Doctor report: from Trends, create a report for a period you choose and share it as a PDF summary or as CSV files of your entries and fiber.
 - Fiber alongside: connect Apple Health on Trends to see your dietary fiber per day next to your movements, against a daily target you set. Kakokite only reads fiber and never writes to Apple Health.
 - Trends: a new tab that plots every movement by day and type and shows weekly averages, for the last 4 weeks, 3 months or year.
 - Colours: warm backgrounds in Light and Dark, and the accent brown on the main buttons, as in the design.
