@@ -27,6 +27,14 @@ system label colours. Colour sets are in `Kakokite/Assets.xcassets`.
 | Fiber (charts only) | `#2C6E91` | `#7DB8D6` | added with the fiber milestone |
 | Destructive (delete only) | system red | same | `.red` / `role: .destructive` |
 
+**Colour is consistent across the whole app, in Light and Dark Mode.** Every
+screen, sheet and state uses the colours in this table and nothing else for
+backgrounds, surfaces and controls: no system greys beside them, and no
+screen that looks different from the rest. Each colour has a Light and a
+Dark value, and both are checked in every plan that touches the interface.
+A new screen or control that needs a colour not listed here adds it to this
+table first.
+
 No type is coloured as good or bad. Nothing is told apart by colour alone:
 selection also changes weight or adds an outline.
 
