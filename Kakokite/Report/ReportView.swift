@@ -1,8 +1,8 @@
 import SwiftData
 import SwiftUI
 
-/// The Report screen (S5): pick a period, then share a PDF summary to hand
-/// to a doctor, or the entries as CSV.
+/// The Report screen (S5): pick a period, then create and share a PDF
+/// summary, or the entries as CSV.
 struct ReportView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.fiberSource) private var fiberSource
@@ -96,7 +96,7 @@ struct ReportView: View {
         let canShare = (summary?.movementCount ?? 0) > 0
         return ScrollView {
             VStack(alignment: .leading, spacing: Self.cardGap) {
-                Text("A summary you can hand to a doctor.")
+                Text("A summary you can create and share.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 4)

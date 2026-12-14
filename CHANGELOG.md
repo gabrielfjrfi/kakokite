@@ -6,6 +6,7 @@ release, the section is renamed to the version and becomes the App Store
 "What's new" text.
 
 ## Unreleased
+- Report wording: the Report screen and the PDF footer describe a report you create and share.
 - The app stays in portrait. The report no longer offers Include fiber for a period with no movements. VoiceOver reads the Note field by name.
 - Report: from Trends, create a report for a period you choose and share it as a PDF summary or as CSV files of your entries and fiber.
 - Fiber alongside: connect Apple Health on Trends to see your dietary fiber per day next to your movements, against a daily target you set. Kakokite only reads fiber and never writes to Apple Health.
