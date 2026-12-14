@@ -34,4 +34,4 @@ or interpret. Talk to a doctor about anything that worries you.
 See the [privacy policy](privacy.md).
 
 ## Contact
-<!-- OWNER: support email to be added before this page is published. -->
+Email [gabrielfjrfi@gmail.com](mailto:gabrielfjrfi@gmail.com).
