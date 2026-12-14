@@ -9,6 +9,7 @@ struct TrendsView: View {
     @Environment(\.fiberSource) private var fiberSource
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.appEnvironment) private var appEnvironment
 
     /// The chosen range, as stored (see `TrendsRange`).
     @AppStorage(TrendsRange.storageKey) private var storedRange: String?
@@ -18,6 +19,11 @@ struct TrendsView: View {
     @State private var loaded: Loaded?
     @State private var loadTask: Task<Void, Never>?
     @State private var showsTargetSheet = false
+    /// Whether the Report screen (S5) is pushed.
+    @State private var showsReport = false
+    /// `-StartOnReport` pushes the report once, not every time Trends
+    /// comes back.
+    @State private var hasStartedOnReport = false
 
     @ScaledMetric(relativeTo: .body) private var movementsChartHeight: CGFloat = 160
     @ScaledMetric(relativeTo: .body) private var fiberChartHeight: CGFloat = 120
@@ -71,10 +77,31 @@ struct TrendsView: View {
             }
         }
         .navigationTitle("Trends")
+        .toolbar {
+            // Not in `S4-empty`: there is nothing to report yet.
+            if loaded?.hasEntries == true {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showsReport = true
+                    } label: {
+                        Image(systemName: "doc.text")
+                    }
+                    .tint(.accentColor)
+                    .accessibilityLabel(Text("Create report"))
+                }
+            }
+        }
+        .navigationDestination(isPresented: $showsReport) {
+            ReportView()
+        }
         .sheet(isPresented: $showsTargetSheet) {
             FiberTargetSheet()
         }
         .onAppear {
+            if appEnvironment.startsOnReport, !hasStartedOnReport {
+                hasStartedOnReport = true
+                showsReport = true
+            }
             // Every time the tab is shown: entries may have changed on Log
             // or History.
             reload()

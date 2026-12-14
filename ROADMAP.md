@@ -14,7 +14,7 @@ cuts milestones.
 | M2 | Details and history | The entry sheet with optional details (S3) and History by day (S2) | 006, 007 | Done |
 | D2 | Design colours | The warm background and the accent from the mockups on every screen | 008 | Done |
 | M3 | Fiber alongside | Reading fiber from Apple Health, the fiber target and Trends (S4) | 009, 010 | Done |
-| M4 | Doctor report | PDF and CSV for a date range (S5) | 011 | In progress |
+| M4 | Doctor report | PDF and CSV for a date range (S5) | 011 | Done |
 | M5 | Release prep | Everything in `RELEASE.md` | | Not started |
 
 ## After v1

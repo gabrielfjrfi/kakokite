@@ -19,7 +19,7 @@ import SwiftUI
         self.container = try? AppStore.makeContainer(for: appEnvironment)
         self.fiberSource = appEnvironment.makeFiberSource()
         let firstTab: AppTab = appEnvironment.startsOnHistory ? .history
-            : appEnvironment.startsOnTrends ? .trends
+            : appEnvironment.startsOnTrends || appEnvironment.startsOnReport ? .trends
             : .log
         self._selectedTab = State(initialValue: firstTab)
     }

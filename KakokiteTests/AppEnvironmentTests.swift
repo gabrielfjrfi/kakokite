@@ -98,4 +98,15 @@ struct AppEnvironmentTests {
         #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureEmpty", "-StartOnTrends"]).startsOnTrends == true)
         #expect(AppEnvironment(arguments: ["Kakokite", "-StartOnTrends"]).fixtureMode == .none)
     }
+
+    @Test func startOnReportArgument() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureData", "-StartOnReport"])
+        #expect(environment.startsOnReport == true)
+        #expect(environment.startsOnTrends == false)
+        #expect(environment.fixtureMode == .data)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureData"]).startsOnReport == false)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureNoHealth", "-StartOnReport"]).startsOnReport == true)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureNoHealth", "-StartOnReport"]).fixtureFiber == .notConnected)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-StartOnReport"]).fixtureMode == .none)
+    }
 }
