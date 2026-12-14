@@ -260,4 +260,15 @@ import Testing
         let empty = DateInterval(start: try date(day: 20, hour: 0, minute: 0), end: try date(day: 27, hour: 0, minute: 0))
         #expect(try service.entries(in: empty).isEmpty)
     }
+
+    @Test func hasEntriesIsFalseOnAnEmptyStoreAndTrueAfterOneEntry() throws {
+        let (service, container) = try makeService()
+        defer { withExtendedLifetime(container) {} }
+
+        #expect(try service.hasEntries() == false)
+
+        try service.log(.type4, at: Date(timeIntervalSince1970: 1_800_000_000))
+
+        #expect(try service.hasEntries() == true)
+    }
 }
