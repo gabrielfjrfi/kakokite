@@ -94,5 +94,6 @@ private struct StoreErrorView: View {
             .padding()
         }
         .defaultScrollAnchor(.center)
+        .background(Color(.appBackground))
     }
 }

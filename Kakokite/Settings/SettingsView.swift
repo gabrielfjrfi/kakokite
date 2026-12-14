@@ -32,7 +32,10 @@ struct SettingsView: View {
                 } footer: {
                     Text("System follows your iPhone's setting.")
                 }
+                .listRowBackground(Color(.appSurface))
             }
+            .scrollContentBackground(.hidden)
+            .background(Color(.appBackground))
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

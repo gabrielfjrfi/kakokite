@@ -107,6 +107,7 @@ struct EntrySheet: View {
                 Section {
                     DatePicker("Time", selection: $draft.date, in: ...Date.now)
                 }
+                .listRowBackground(Color(.appSurface))
                 typeSection
                 Section {
                     OptionalSegments(
@@ -162,10 +163,13 @@ struct EntrySheet: View {
                             }
                         }
                 }
+                .listRowBackground(Color(.appSurface))
                 if !isNew {
                     deleteSection
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(Color(.appBackground))
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle(isNew ? Text("New entry") : Text("Entry details"))
             .navigationBarTitleDisplayMode(.inline)
@@ -190,9 +194,22 @@ struct EntrySheet: View {
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
+                    Button {
                         save()
+                    } label: {
+                        // On the accent: near-white on the brown in Light
+                        // Mode, near-black on the light brown in Dark Mode.
+                        // Unavailable, it has no accent behind it and keeps
+                        // the system's dimmed text.
+                        if selectedType == nil {
+                            Text("Save")
+                        } else {
+                            Text("Save")
+                                .foregroundStyle(Color(.appBackground))
+                        }
                     }
+                    .buttonStyle(.glassProminent)
+                    .tint(.accentColor)
                     .disabled(selectedType == nil)
                 }
             }
@@ -222,6 +239,7 @@ struct EntrySheet: View {
                 Button("Cancel", role: .cancel) {}
             }
         }
+        .listRowBackground(Color(.appSurface))
     }
 
     // MARK: Type
@@ -257,6 +275,7 @@ struct EntrySheet: View {
                     Text("Choose a type")
                 }
             }
+            .listRowBackground(Color(.appSurface))
         } else {
             Section {
                 HStack(spacing: 2) {
@@ -272,14 +291,15 @@ struct EntrySheet: View {
                     // The buttons say the same to VoiceOver.
                     Text("\(selectedType.title) · \(selectedType.summary)")
                         .font(.subheadline)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(Color(.label))
                         .accessibilityHidden(true)
                 } else {
                     Text("Choose a type")
                         .font(.subheadline)
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(Color(.label))
                 }
             }
+            .listRowBackground(Color(.appSurface))
         }
     }
 
@@ -304,7 +324,7 @@ struct EntrySheet: View {
             .frame(maxWidth: .infinity, minHeight: 60)
             .background {
                 if isSelected {
-                    shape.fill(Color.accentColor.opacity(0.15))
+                    shape.fill(Color(.accentTint))
                     shape.strokeBorder(Color.accentColor, lineWidth: 2)
                 }
             }
@@ -386,7 +406,7 @@ struct OptionalSegments<Value: Hashable>: View {
         }
         .padding(Self.trackPadding)
         .background(
-            Color(.tertiarySystemFill),
+            Color(.appTrack),
             in: RoundedRectangle(cornerRadius: stacked ? Self.stackedRadius : .infinity, style: .continuous)
         )
         .listRowInsets(EdgeInsets())

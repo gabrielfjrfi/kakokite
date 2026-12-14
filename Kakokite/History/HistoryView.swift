@@ -32,7 +32,7 @@ struct HistoryView: View {
                 } description: {
                     Text("Entries appear here once you log a movement.")
                 }
-                .background(Color(.systemGroupedBackground))
+                .background(Color(.appBackground))
             } else {
                 dayList
             }
@@ -45,6 +45,7 @@ struct HistoryView: View {
                 } label: {
                     Image(systemName: "plus")
                 }
+                .tint(.accentColor)
                 .accessibilityLabel(Text("Add entry"))
             }
         }
@@ -105,6 +106,8 @@ struct HistoryView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .scrollContentBackground(.hidden)
+        .background(Color(.appBackground))
     }
 
     private func row(for entry: Entry) -> some View {
@@ -113,6 +116,7 @@ struct HistoryView: View {
         }
         // The row brings its own padding, the same as on Log.
         .listRowInsets(EdgeInsets())
+        .listRowBackground(Color(.appSurface))
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button("Delete", role: .destructive) {
                 deleteCandidateID = entry.id
