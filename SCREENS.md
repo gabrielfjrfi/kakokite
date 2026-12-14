@@ -64,7 +64,7 @@ weeks counted back from today. For the 1 year range the fiber chart shows
 weekly averages instead of daily bars.
 
 ### S5 — Report
-Purpose: make something to hand to a doctor.
+Purpose: create a report of the record and share it.
 
 | State | ID | What the user sees | How to reach it with fake data |
 |---|---|---|---|
