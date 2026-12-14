@@ -1,9 +1,19 @@
 import SwiftData
 import SwiftUI
 
-/// The entry sheet (S3-edit): correct an entry's time and type, fill in the
-/// optional details, or delete the entry. Nothing is written until Save.
+/// The entry sheet. For an entry (S3-edit): correct its time and type, fill
+/// in the optional details, or delete it. For a new entry (S3-new): the same
+/// form with no type chosen yet, for a movement that wasn't logged at the
+/// time. Nothing is written until Save.
 struct EntrySheet: View {
+
+    /// What a sheet is open for.
+    enum Mode {
+        /// An entry that exists.
+        case edit(Target)
+        /// A missed entry, added afterwards.
+        case new
+    }
 
     /// The entry a sheet is open for, with its values as they were when the
     /// sheet opened. The values are copied once, so the sheet never reads an
@@ -24,12 +34,19 @@ struct EntrySheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    private let entry: Entry
-    private let original: EntryDraft
-    /// Called after the entry was saved or deleted, before the sheet closes.
+    /// The entry being edited; nil for a new entry.
+    private let entry: Entry?
+    /// Called after the entry was saved, added or deleted, before the sheet
+    /// closes.
     private let onChange: () -> Void
 
+    /// The values the sheet opened with. State, so that a new entry's
+    /// starting time stays the same for as long as the sheet is open.
+    @State private var original: EntryDraft
     @State private var draft: EntryDraft
+    /// The type chosen for a new entry; nil until one is. Unused when
+    /// editing, where the draft always has the entry's type.
+    @State private var newEntryType: StoolType?
     @State private var showsDeleteConfirmation = false
     @State private var showsDiscardConfirmation = false
     @State private var showsSaveError = false
@@ -40,13 +57,49 @@ struct EntrySheet: View {
     private static let durationChoices = [1, 2, 3, 5, 10, 15, 20, 30, 45, 60]
 
     init(target: Target, onChange: @escaping () -> Void) {
-        self.entry = target.entry
-        self.original = target.draft
-        self.onChange = onChange
-        self._draft = State(initialValue: target.draft)
+        self.init(mode: .edit(target), onChange: onChange)
     }
 
-    private var hasChanges: Bool { draft != original }
+    init(mode: Mode, onChange: @escaping () -> Void) {
+        let draft: EntryDraft
+        switch mode {
+        case .edit(let target):
+            self.entry = target.entry
+            draft = target.draft
+        case .new:
+            self.entry = nil
+            // The type here is never shown or saved: Save needs a choice.
+            draft = EntryDraft(date: .now, stoolType: .type4, note: "")
+        }
+        self.onChange = onChange
+        self._original = State(initialValue: draft)
+        self._draft = State(initialValue: draft)
+    }
+
+    private var isNew: Bool { entry == nil }
+
+    /// A new entry counts as changed once anything was chosen or typed,
+    /// whichever type that is.
+    private var hasChanges: Bool {
+        draft != original || (isNew && newEntryType != nil)
+    }
+
+    /// The type shown as selected; nil while a new entry has none.
+    private var selectedType: StoolType? {
+        isNew ? newEntryType : draft.stoolType
+    }
+
+    private var typeSelection: Binding<StoolType?> {
+        Binding {
+            selectedType
+        } set: { type in
+            guard let type else { return }
+            draft.stoolType = type
+            if isNew {
+                newEntryType = type
+            }
+        }
+    }
 
     var body: some View {
         NavigationStack {
@@ -109,25 +162,12 @@ struct EntrySheet: View {
                             }
                         }
                 }
-                Section {
-                    Button("Delete entry", role: .destructive) {
-                        showsDeleteConfirmation = true
-                    }
-                    .frame(maxWidth: .infinity)
-                    .confirmationDialog(
-                        "Delete this entry?",
-                        isPresented: $showsDeleteConfirmation,
-                        titleVisibility: .visible
-                    ) {
-                        Button("Delete", role: .destructive) {
-                            delete()
-                        }
-                        Button("Cancel", role: .cancel) {}
-                    }
+                if !isNew {
+                    deleteSection
                 }
             }
             .scrollDismissesKeyboard(.interactively)
-            .navigationTitle("Entry details")
+            .navigationTitle(isNew ? Text("New entry") : Text("Entry details"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -153,6 +193,7 @@ struct EntrySheet: View {
                     Button("Save") {
                         save()
                     }
+                    .disabled(selectedType == nil)
                 }
             }
             .alert("That couldn't be saved. Try again.", isPresented: $showsSaveError) {
@@ -162,6 +203,27 @@ struct EntrySheet: View {
         .interactiveDismissDisabled(hasChanges)
     }
 
+    // MARK: Delete
+
+    private var deleteSection: some View {
+        Section {
+            Button("Delete entry", role: .destructive) {
+                showsDeleteConfirmation = true
+            }
+            .frame(maxWidth: .infinity)
+            .confirmationDialog(
+                "Delete this entry?",
+                isPresented: $showsDeleteConfirmation,
+                titleVisibility: .visible
+            ) {
+                Button("Delete", role: .destructive) {
+                    delete()
+                }
+                Button("Cancel", role: .cancel) {}
+            }
+        }
+    }
+
     // MARK: Type
 
     @ViewBuilder private var typeSection: some View {
@@ -169,17 +231,31 @@ struct EntrySheet: View {
             Section {
                 // The row shows the short title, which fits; the menu and
                 // the line underneath give the description.
-                Picker(selection: $draft.stoolType) {
+                Picker(selection: typeSelection) {
+                    if selectedType == nil {
+                        Text("Choose a type").tag(StoolType?.none)
+                    }
                     ForEach(StoolType.allCases) { type in
-                        Text("\(type.title), \(type.summary)").tag(type)
+                        Text("\(type.title), \(type.summary)").tag(StoolType?.some(type))
                     }
                 } label: {
                     Text("Type")
                 } currentValueLabel: {
-                    Text(draft.stoolType.title)
+                    if let selectedType {
+                        Text(selectedType.title)
+                    } else {
+                        // The row's value is one line that can't wrap or
+                        // shrink, and "Choose a type" doesn't fit in it at
+                        // these sizes. The line underneath says it in full.
+                        Text("Choose")
+                    }
                 }
             } footer: {
-                Text(draft.stoolType.summary)
+                if let selectedType {
+                    Text(selectedType.summary)
+                } else {
+                    Text("Choose a type")
+                }
             }
         } else {
             Section {
@@ -192,11 +268,17 @@ struct EntrySheet: View {
             } header: {
                 Text("Type")
             } footer: {
-                // The buttons say the same to VoiceOver.
-                Text("\(draft.stoolType.title) · \(draft.stoolType.summary)")
-                    .font(.subheadline)
-                    .foregroundStyle(.primary)
-                    .accessibilityHidden(true)
+                if let selectedType {
+                    // The buttons say the same to VoiceOver.
+                    Text("\(selectedType.title) · \(selectedType.summary)")
+                        .font(.subheadline)
+                        .foregroundStyle(.primary)
+                        .accessibilityHidden(true)
+                } else {
+                    Text("Choose a type")
+                        .font(.subheadline)
+                        .foregroundStyle(.primary)
+                }
             }
         }
     }
@@ -204,10 +286,10 @@ struct EntrySheet: View {
     /// One of the seven equal buttons. The selected one has an outline, a
     /// tinted background and a bold number, so it isn't told by colour alone.
     private func typeButton(_ type: StoolType) -> some View {
-        let isSelected = draft.stoolType == type
+        let isSelected = selectedType == type
         let shape = RoundedRectangle(cornerRadius: 12)
         return Button {
-            draft.stoolType = type
+            typeSelection.wrappedValue = type
         } label: {
             VStack(spacing: 2) {
                 Image(type.imageName)
@@ -249,7 +331,13 @@ struct EntrySheet: View {
 
     private func save() {
         do {
-            try LogService(context: modelContext).update(entry, with: draft)
+            let service = LogService(context: modelContext)
+            if let entry {
+                try service.update(entry, with: draft)
+            } else {
+                guard newEntryType != nil else { return }
+                try service.add(draft)
+            }
             onChange()
             dismiss()
         } catch {
@@ -258,6 +346,7 @@ struct EntrySheet: View {
     }
 
     private func delete() {
+        guard let entry else { return }
         do {
             try LogService(context: modelContext).undo(entry)
             onChange()

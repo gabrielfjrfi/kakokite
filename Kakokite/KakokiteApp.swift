@@ -8,19 +8,30 @@ import SwiftUI
     private let container: ModelContainer?
     /// The chosen appearance, as stored (see `Appearance`).
     @AppStorage(Appearance.storageKey) private var storedAppearance: String?
+    @State private var selectedTab: AppTab
 
     init() {
         let appEnvironment = AppEnvironment(arguments: ProcessInfo.processInfo.arguments)
         self.appEnvironment = appEnvironment
         self.container = try? AppStore.makeContainer(for: appEnvironment)
+        self._selectedTab = State(initialValue: appEnvironment.startsOnHistory ? .history : .log)
     }
 
     var body: some Scene {
         WindowGroup {
             Group {
                 if let container {
-                    NavigationStack {
-                        LogView()
+                    TabView(selection: $selectedTab) {
+                        Tab("Log", systemImage: "plus.circle", value: AppTab.log) {
+                            NavigationStack {
+                                LogView()
+                            }
+                        }
+                        Tab("History", systemImage: "list.bullet", value: AppTab.history) {
+                            NavigationStack {
+                                HistoryView()
+                            }
+                        }
                     }
                     .modelContainer(container)
                     .environment(\.appEnvironment, appEnvironment)
@@ -31,6 +42,11 @@ import SwiftUI
             .background(WindowAppearance(colorScheme: Appearance(storedValue: storedAppearance).colorScheme))
         }
     }
+}
+
+/// The tabs of the tab bar. Trends arrives with its screen.
+private enum AppTab: Hashable {
+    case log, history
 }
 
 /// Applies the chosen appearance to the whole window, so everything in it

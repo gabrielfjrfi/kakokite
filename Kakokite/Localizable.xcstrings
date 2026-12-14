@@ -5,7 +5,7 @@
       "comment" : "Line under the type buttons in Entry details: the selected type's title, then its description. For example \"Type 2 · Lumpy and sausage-shaped\"."
     },
     "%@, %@" : {
-      "comment" : "Accessibility label of a type button, on the Log screen and in Entry details, and an option of the Type menu in Entry details: the type's title, then its description. For example \"Type 4, Smooth and soft\"."
+      "comment" : "Accessibility label of a type button, on the Log screen and in Entry details, and an option of the Type menu in Entry details: the type's title, then its description. For example \"Type 4, Smooth and soft\". Also the accessibility label of a day's heading on the History screen: the day, then its count. For example \"Yesterday, No movement\"."
     },
     "%lld min" : {
       "comment" : "A duration in minutes, in the duration menu of Entry details and in an entry's details line. For example \"5 min\".",
@@ -31,7 +31,7 @@
       }
     },
     "%lld movements" : {
-      "comment" : "Number of movements logged today, beside the Today heading on the Log screen. For example \"2 movements\".",
+      "comment" : "Number of movements on a day: beside the Today heading on the Log screen, and beside each day's heading on the History screen. For example \"2 movements\".",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -56,6 +56,9 @@
     "Add details" : {
       "comment" : "Button in the confirmation that opens Entry details for the movement just logged."
     },
+    "Add entry" : {
+      "comment" : "Accessibility label of the plus button on the History screen that opens New entry."
+    },
     "Appearance" : {
       "comment" : "Label of the choice in Settings for how the app looks: System, Light or Dark."
     },
@@ -69,7 +72,13 @@
       "comment" : "Colour option in Entry details."
     },
     "Cancel" : {
-      "comment" : "Button that closes Entry details without saving, and that closes the \"Delete this entry?\" question without deleting."
+      "comment" : "Button that closes Entry details or New entry without saving, and that closes the \"Delete this entry?\" question without deleting."
+    },
+    "Choose" : {
+      "comment" : "Value of the Type menu in New entry at large text sizes while no type is chosen: a short form of \"Choose a type\", which doesn't fit there."
+    },
+    "Choose a type" : {
+      "comment" : "Shown under the seven type buttons in New entry while no type is chosen. At large text sizes, shown under the Type menu and as the menu's first option instead."
     },
     "Colour" : {
       "comment" : "Label of the colour menu in Entry details."
@@ -81,7 +90,7 @@
       "comment" : "Colour option in Entry details."
     },
     "Delete" : {
-      "comment" : "Button that confirms deleting an entry."
+      "comment" : "Button that confirms deleting an entry, and the action shown when an entry is swiped on the History screen."
     },
     "Delete entry" : {
       "comment" : "Button at the bottom of Entry details that deletes the entry, after asking."
@@ -98,11 +107,17 @@
     "Done" : {
       "comment" : "Button that closes the Settings sheet."
     },
+    "Entries appear here once you log a movement." : {
+      "comment" : "Text of the message on the History screen when nothing has been logged."
+    },
     "Entry details" : {
       "comment" : "Title of the sheet where an entry's time, type and details are edited."
     },
     "Green" : {
       "comment" : "Colour option in Entry details."
+    },
+    "History" : {
+      "comment" : "Title of the History screen, and the name of its tab in the tab bar."
     },
     "How long it took" : {
       "comment" : "Label of the duration menu in Entry details."
@@ -120,7 +135,7 @@
       "comment" : "Colour option in Entry details."
     },
     "Log" : {
-      "comment" : "Title of the Log screen."
+      "comment" : "Title of the Log screen, and the name of its tab in the tab bar."
     },
     "Logged type %lld at %@" : {
       "comment" : "Confirmation shown after logging a movement. The first value is the type number (1 to 7), the second is the time, for example \"Logged type 4 at 09:41\"."
@@ -155,8 +170,17 @@
     "Mushy with ragged edges" : {
       "comment" : "Description of type 6."
     },
+    "New entry" : {
+      "comment" : "Title of the sheet where a movement that wasn't logged at the time is added."
+    },
     "No" : {
       "comment" : "Blood option in Entry details: no blood."
+    },
+    "No entries yet" : {
+      "comment" : "Title of the message on the History screen when nothing has been logged."
+    },
+    "No movement" : {
+      "comment" : "Count beside a day's heading on the History screen when the day has no entry."
     },
     "None" : {
       "comment" : "Urgency or pain option in Entry details: there was none."
@@ -174,7 +198,7 @@
       "comment" : "Button that dismisses an error alert."
     },
     "Opens entry details" : {
-      "comment" : "Accessibility hint of an entry row on the Log screen."
+      "comment" : "Accessibility hint of an entry row on the Log and History screens."
     },
     "Pain" : {
       "comment" : "Heading of the pain choice in Entry details."
@@ -189,7 +213,7 @@
       "comment" : "Description of type 3."
     },
     "Save" : {
-      "comment" : "Button that saves the changes in Entry details."
+      "comment" : "Button that saves the changes in Entry details, or adds the entry in New entry."
     },
     "Separate hard lumps" : {
       "comment" : "Description of type 1."
@@ -225,13 +249,13 @@
       "comment" : "Footer under the Appearance choice in Settings, explaining the System option."
     },
     "That couldn't be saved. Try again." : {
-      "comment" : "Alert shown when logging a movement, undoing one, or saving or deleting an entry fails."
+      "comment" : "Alert shown when logging a movement, undoing one, or saving, adding or deleting an entry fails."
     },
     "Time" : {
       "comment" : "Label of the date and time picker in Entry details."
     },
     "Today" : {
-      "comment" : "Heading above today's entries on the Log screen."
+      "comment" : "Heading above today's entries on the Log screen and on the History screen."
     },
     "Type" : {
       "comment" : "Heading above the seven type buttons in Entry details, and the label of the type menu shown instead at large text sizes."
@@ -271,6 +295,9 @@
     },
     "Yes" : {
       "comment" : "Blood option in Entry details: there was blood."
+    },
+    "Yesterday" : {
+      "comment" : "Heading of yesterday's entries on the History screen."
     },
     "Your entries have not been deleted. Try restarting your iPhone." : {
       "comment" : "Second line of the message shown when the log couldn't be opened."

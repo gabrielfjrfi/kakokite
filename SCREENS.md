@@ -6,7 +6,8 @@ Plans cite states by ID in their acceptance criteria (e.g. "shows S2-empty").
 ## Navigation
 Three tabs: **Log** (S1), **History** (S2) and **Trends** (S4). The entry
 sheet (S3) opens from an entry on Log or History. The report screen (S5)
-opens from Trends. Settings (S6) opens from a gear button on Log.
+opens from Trends. Settings (S6) opens from a gear button on Log. Until
+Trends exists (M3), the tab bar has only Log and History.
 
 ## Screens
 
@@ -29,7 +30,7 @@ Purpose: review and correct past entries.
 | State | ID | What the user sees | How to reach it with fake data |
 |---|---|---|---|
 | Empty | S2-empty | A message that entries appear here once logged | `-FixtureEmpty` |
-| Content | S2-content | Entries grouped by day, newest first. Each day's heading shows its count. Days with no entry are shown as "No movement" | `-FixtureData` |
+| Content | S2-content | Entries grouped by day, newest first, from today back to the first entry. Each day's heading (Today, Yesterday, then the date) shows its count. Days with no entry are shown as "No movement" | `-FixtureData` |
 
 Actions: tapping an entry opens S3. Swiping an entry deletes it, after
 confirmation. An Add button opens S3 for an entry at an earlier time.
@@ -40,7 +41,7 @@ Purpose: add details to an entry, correct it, or add a missed one.
 | State | ID | What the user sees | How to reach it with fake data |
 |---|---|---|---|
 | Edit | S3-edit | Time, type, and the optional details: urgency, pain, blood, colour, size, how long it took, note. Save, Cancel and Delete | `-FixtureData`, tap an entry |
-| New | S3-new | The same form with the time set to now and no type chosen; Save is unavailable until a type is chosen | `-FixtureData`, History, tap Add |
+| New | S3-new | The same form titled New entry, with the time set to now and no type chosen; Save is unavailable until a type is chosen; no Delete | `-FixtureData`, History, tap Add |
 
 Actions: every detail is optional and can be left unset. Urgency and pain
 are None, Mild, Moderate or Severe. Blood is Yes or No. Colour and size are

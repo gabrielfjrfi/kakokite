@@ -42,4 +42,21 @@ struct AppEnvironmentTests {
         #expect(environment.fixtureMode == .empty)
         #expect(environment.startsJustLogged == false)
     }
+
+    @Test func startOnHistoryArgument() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureData", "-StartOnHistory"])
+        #expect(environment.startsOnHistory == true)
+        #expect(environment.fixtureMode == .data)
+    }
+
+    @Test func startsOnLogWithoutTheArgument() {
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureData"]).startsOnHistory == false)
+        #expect(AppEnvironment(arguments: ["Kakokite"]).startsOnHistory == false)
+    }
+
+    @Test func startOnHistoryWorksWithEveryFixture() {
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureEmpty", "-StartOnHistory"]).startsOnHistory == true)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureJustLogged", "-StartOnHistory"]).startsOnHistory == true)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-StartOnHistory"]).fixtureMode == .none)
+    }
 }

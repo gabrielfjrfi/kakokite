@@ -18,10 +18,16 @@ nonisolated struct AppEnvironment: Equatable, Sendable {
     /// had just been logged, with the confirmation kept on screen.
     let startsJustLogged: Bool
 
+    /// `-StartOnHistory`: the app opens on the History tab instead of Log.
+    /// Can be combined with any fixture argument.
+    let startsOnHistory: Bool
+
     /// Fixture arguments are honoured in Debug builds only. In Release the
-    /// mode is always `.none`, whatever the arguments.
+    /// mode is always `.none` and the app opens on Log, whatever the
+    /// arguments.
     init(arguments: [String]) {
         #if DEBUG
+        startsOnHistory = arguments.contains("-StartOnHistory")
         if arguments.contains("-FixtureEmpty") {
             fixtureMode = .empty
             startsJustLogged = false
@@ -36,6 +42,7 @@ nonisolated struct AppEnvironment: Equatable, Sendable {
             startsJustLogged = false
         }
         #else
+        startsOnHistory = false
         fixtureMode = .none
         startsJustLogged = false
         #endif

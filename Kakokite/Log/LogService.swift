@@ -7,13 +7,30 @@ nonisolated enum LogError: Error, Equatable {
     case dateInFuture
 }
 
-/// Records movements, removes them again, and reads a day's entries.
+/// Records movements, removes them again, and reads entries back.
 @MainActor struct LogService {
     let context: ModelContext
 
     /// Inserts one entry of the given type and saves.
     @discardableResult func log(_ type: StoolType, at date: Date = .now) throws -> Entry {
         let entry = Entry(date: date, stoolType: type)
+        context.insert(entry)
+        do {
+            try context.save()
+        } catch {
+            context.rollback()
+            throw error
+        }
+        return entry
+    }
+
+    /// Inserts an entry with the draft's values and saves: a movement that
+    /// wasn't logged at the time. A date later than `now` is refused with
+    /// `LogError.dateInFuture`, and nothing is added.
+    @discardableResult func add(_ draft: EntryDraft, now: Date = .now) throws -> Entry {
+        guard draft.date <= now else { throw LogError.dateInFuture }
+        let entry = Entry(date: draft.date, stoolType: draft.stoolType)
+        draft.apply(to: entry)
         context.insert(entry)
         do {
             try context.save()
@@ -57,5 +74,10 @@ nonisolated enum LogError: Error, Equatable {
             sortBy: [SortDescriptor(\.date, order: .reverse)]
         )
         return try context.fetch(descriptor)
+    }
+
+    /// Every entry, newest first.
+    func allEntries() throws -> [Entry] {
+        try context.fetch(FetchDescriptor<Entry>(sortBy: [SortDescriptor(\.date, order: .reverse)]))
     }
 }

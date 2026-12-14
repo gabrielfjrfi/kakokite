@@ -27,7 +27,6 @@ struct LogView: View {
     private static let cardRadius: CGFloat = 16
 
     @ScaledMetric private var buttonImageSize: CGFloat = 40
-    @ScaledMetric private var rowImageSize: CGFloat = 30
 
     private var service: LogService { LogService(context: modelContext) }
 
@@ -78,9 +77,15 @@ struct LogView: View {
             }
         }
         .onAppear {
+            // Every time the tab is shown: an entry may have been added,
+            // changed or deleted on History.
+            reloadToday()
+            // The confirmation's entry may have been deleted there too.
+            if let shown = justLogged, !todayEntries.contains(where: { $0 === shown }) {
+                justLogged = nil
+            }
             guard !hasAppeared else { return }
             hasAppeared = true
-            reloadToday()
             if appEnvironment.startsJustLogged {
                 log(.type4)
             }
@@ -159,7 +164,9 @@ struct LogView: View {
             } else {
                 VStack(spacing: 0) {
                     ForEach(todayEntries) { entry in
-                        entryRow(entry)
+                        EntryRow(entry: entry) {
+                            openDetails(for: entry)
+                        }
                         if entry.id != todayEntries.last?.id {
                             Divider()
                         }
@@ -192,68 +199,6 @@ struct LogView: View {
                     .foregroundStyle(.secondary)
             }
         }
-    }
-
-    /// A row that opens the entry's details.
-    private func entryRow(_ entry: Entry) -> some View {
-        let details = EntryDraft.summaryLine(of: EntryDraft(entry: entry))
-        return Button {
-            openDetails(for: entry)
-        } label: {
-            HStack(spacing: 12) {
-                typeImage(entry.stoolType, size: rowImageSize)
-                if dynamicTypeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: 2) {
-                        entryTitle(entry)
-                        entryTime(entry)
-                        entryDetails(details)
-                    }
-                    Spacer(minLength: 8)
-                } else {
-                    VStack(alignment: .leading, spacing: 2) {
-                        entryTitle(entry)
-                        entryDetails(details)
-                    }
-                    Spacer(minLength: 8)
-                    entryTime(entry)
-                }
-                Image(systemName: "chevron.right")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
-            .multilineTextAlignment(.leading)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(RowButtonStyle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(Self.accessibilityLabel(for: entry)))
-        .accessibilityAddTraits(.isButton)
-        .accessibilityHint(Text("Opens entry details"))
-    }
-
-    /// Which details are filled in; nothing when none are.
-    @ViewBuilder private func entryDetails(_ details: String?) -> some View {
-        if let details {
-            Text(details)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        }
-    }
-
-    private func entryTitle(_ entry: Entry) -> some View {
-        Text(entry.stoolType.title)
-            .font(.headline)
-            .foregroundStyle(.primary)
-    }
-
-    private func entryTime(_ entry: Entry) -> some View {
-        Text(Self.time(of: entry))
-            .font(.subheadline.monospacedDigit())
-            .foregroundStyle(.secondary)
     }
 
     // MARK: Confirmation
@@ -338,20 +283,8 @@ struct LogView: View {
 
     // MARK: Formatting
 
-    /// The time in the short style, following the device's 12 or 24 hour setting.
-    private static func time(of entry: Entry) -> String {
-        entry.date.formatted(date: .omitted, time: .shortened)
-    }
-
-    /// Type, time and details, in that order, as one list.
-    private static func accessibilityLabel(for entry: Entry) -> String {
-        var parts = [String(localized: entry.stoolType.title), time(of: entry)]
-        parts += EntryDraft.summary(of: EntryDraft(entry: entry)).map { String(localized: $0) }
-        return parts.formatted(.list(type: .and, width: .narrow))
-    }
-
     private static func confirmationText(for entry: Entry) -> String {
-        String(localized: "Logged type \(entry.stoolType.rawValue) at \(time(of: entry))")
+        String(localized: "Logged type \(entry.stoolType.rawValue) at \(EntryRow.time(of: entry))")
     }
 }
 
@@ -364,14 +297,6 @@ private struct CardButtonStyle: ButtonStyle {
                 in: RoundedRectangle(cornerRadius: 16)
             )
             .contentShape(RoundedRectangle(cornerRadius: 16))
-            .opacity(configuration.isPressed ? 0.5 : 1)
-    }
-}
-
-/// A list row that dims while pressed.
-private struct RowButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
             .opacity(configuration.isPressed ? 0.5 : 1)
     }
 }
