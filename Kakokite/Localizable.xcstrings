@@ -59,7 +59,7 @@
       }
     },
     "%lld min" : {
-      "comment" : "A duration in minutes, in the duration menu of Entry details and in an entry's details line. For example \"5 min\".",
+      "comment" : "A duration in minutes, above the duration slider of Entry details and in an entry's details line. For example \"5 min\".",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -74,6 +74,29 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld min"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld minutes" : {
+      "comment" : "The duration slider's value in Entry details, for VoiceOver. For example \"5 minutes\".",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minute"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld minutes"
                 }
               }
             }
@@ -162,7 +185,7 @@
       "comment" : "Shown under the seven type buttons in New entry while no type is chosen. At large text sizes, shown under the Type menu and as the menu's first option instead."
     },
     "Colour" : {
-      "comment" : "Label of the colour menu in Entry details."
+      "comment" : "Header of the colour swatches in Entry details, and their label for VoiceOver."
     },
     "Connect Apple Health" : {
       "comment" : "Button on the Trends screen that asks for read access to dietary fiber in Apple Health."
@@ -264,7 +287,7 @@
       "comment" : "Title of the History screen, and the name of its tab in the tab bar."
     },
     "How long it took" : {
-      "comment" : "Label of the duration menu in Entry details."
+      "comment" : "Header of the duration slider in Entry details, and its label for VoiceOver."
     },
     "How often each type occurred" : {
       "comment" : "Item in the list of what the PDF shows, on the Report screen."
@@ -383,7 +406,7 @@
       "comment" : "Urgency or pain option in Entry details: there was none."
     },
     "Not set" : {
-      "comment" : "First option of the colour, size and duration menus in Entry details: no value chosen."
+      "comment" : "Value shown for the colour and the duration in Entry details when none is chosen."
     },
     "Note" : {
       "comment" : "Placeholder of the note field in Entry details, and the part of an entry's details line that says the entry has a note."
@@ -477,7 +500,7 @@
       "comment" : "Main button on the Report screen. Opens the system share sheet with the report as a PDF."
     },
     "Size" : {
-      "comment" : "Label of the size menu in Entry details."
+      "comment" : "Header of the size choices in Entry details, and their label for VoiceOver."
     },
     "Small" : {
       "comment" : "Size option in Entry details."
