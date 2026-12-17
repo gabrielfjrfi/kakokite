@@ -45,7 +45,7 @@ Purpose: add details to an entry, correct it, or add a missed one.
 Actions: every detail is optional and can be left unset. Urgency and pain
 are None, Mild, Moderate or Severe. Size (Small, Medium or Large) comes
 first, above urgency, and is chosen the same way. Blood is Yes or No. Colour
-is picked from a short list. How long it took is set on a slider that stops
+is one tap on a row of round swatches (tap again to clear). How long it took is set on a slider that stops
 at Not set, 1, 2, 3, 5, 10, 15, 20, 30, 45 and 60 minutes. The time can't be in the
 future. Delete asks first.
 
