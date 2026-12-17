@@ -43,8 +43,10 @@ Purpose: add details to an entry, correct it, or add a missed one.
 | New | S3-new | The same form titled New entry, with the time set to now and no type chosen; Save is unavailable until a type is chosen; no Delete | `-FixtureData`, History, tap Add |
 
 Actions: every detail is optional and can be left unset. Urgency and pain
-are None, Mild, Moderate or Severe. Blood is Yes or No. Colour and size are
-picked from short lists. Duration is in minutes. The time can't be in the
+are None, Mild, Moderate or Severe. Size (Small, Medium or Large) comes
+first, above urgency, and is chosen the same way. Blood is Yes or No. Colour
+is one tap on a row of round swatches (tap again to clear). How long it took is set on a slider that stops
+at Not set, 1, 2, 3, 5, 10, 15, 20, 30, 45 and 60 minutes. The time can't be in the
 future. Delete asks first.
 
 ### S4 — Trends

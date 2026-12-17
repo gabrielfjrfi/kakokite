@@ -6,6 +6,7 @@ release, the section is renamed to the version and becomes the App Store
 "What's new" text.
 
 ## Unreleased
+- Entry details: size is now first and chosen with one tap like urgency and pain, how long it took is a slider, and colour is a row of swatches you tap once (tap again to clear).
 - Report wording: the Report screen and the PDF footer describe a report you create and share.
 - The app stays in portrait. The report no longer offers Include fiber for a period with no movements. VoiceOver reads the Note field by name.
 - Report: from Trends, create a report for a period you choose and share it as a PDF summary or as CSV files of your entries and fiber.

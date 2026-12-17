@@ -53,9 +53,6 @@ struct EntrySheet: View {
 
     @ScaledMetric private var typeImageSize: CGFloat = 30
 
-    /// The durations on offer, in minutes.
-    private static let durationChoices = [1, 2, 3, 5, 10, 15, 20, 30, 45, 60]
-
     init(target: Target, onChange: @escaping () -> Void) {
         self.init(mode: .edit(target), onChange: onChange)
     }
@@ -111,6 +108,15 @@ struct EntrySheet: View {
                 typeSection
                 Section {
                     OptionalSegments(
+                        label: "Size",
+                        options: StoolSize.allCases.map { ($0, $0.title) },
+                        selection: $draft.size
+                    )
+                } header: {
+                    Text("Size")
+                }
+                Section {
+                    OptionalSegments(
                         label: "Urgency",
                         options: Severity.allCases.map { ($0, $0.title) },
                         selection: $draft.urgency
@@ -136,25 +142,9 @@ struct EntrySheet: View {
                 } header: {
                     Text("Blood")
                 }
+                durationSection
+                colourSection
                 Section {
-                    Picker("Colour", selection: $draft.colour) {
-                        Text("Not set").tag(StoolColour?.none)
-                        ForEach(StoolColour.allCases) { colour in
-                            Text(colour.title).tag(StoolColour?.some(colour))
-                        }
-                    }
-                    Picker("Size", selection: $draft.size) {
-                        Text("Not set").tag(StoolSize?.none)
-                        ForEach(StoolSize.allCases) { size in
-                            Text(size.title).tag(StoolSize?.some(size))
-                        }
-                    }
-                    Picker("How long it took", selection: $draft.durationMinutes) {
-                        Text("Not set").tag(Int?.none)
-                        ForEach(durationOptions, id: \.self) { minutes in
-                            Text("\(minutes) min").tag(Int?.some(minutes))
-                        }
-                    }
                     TextField("Note", text: $draft.note, axis: .vertical)
                         .lineLimit(1...8)
                         // The placeholder is gone once there is text.
@@ -341,14 +331,133 @@ struct EntrySheet: View {
 
     // MARK: Duration
 
-    /// The durations on offer, plus the entry's own if it is another value.
-    private var durationOptions: [Int] {
-        var options = Self.durationChoices
-        if let minutes = original.durationMinutes, !options.contains(minutes) {
-            options.append(minutes)
-            options.sort()
+    private var durationSection: some View {
+        // The stops come from the value the sheet opened with, so they stay
+        // the same while the slider moves.
+        let stops = DurationStops(existing: original.durationMinutes)
+        let index = stops.index(of: draft.durationMinutes)
+        return Section {
+            Slider(
+                value: Binding {
+                    Double(index)
+                } set: { value in
+                    draft.durationMinutes = stops.minutes(at: Int(value.rounded()))
+                },
+                in: 0...Double(stops.count - 1),
+                step: 1
+            )
+            .tint(.accentColor)
+            // One element that moves a stop at a time and says the duration
+            // rather than the slider's position.
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("How long it took"))
+            .accessibilityValue(durationSpokenValue)
+            .accessibilityAdjustableAction { direction in
+                switch direction {
+                case .increment:
+                    draft.durationMinutes = stops.minutes(at: min(index + 1, stops.count - 1))
+                case .decrement:
+                    draft.durationMinutes = stops.minutes(at: max(index - 1, 0))
+                @unknown default:
+                    break
+                }
+            }
+        } header: {
+            valueHeader(Text("How long it took"), value: durationValue)
         }
-        return options
+        .listRowBackground(Color(.appSurface))
+    }
+
+    private var durationValue: Text {
+        if let minutes = draft.durationMinutes {
+            Text("\(minutes) min")
+        } else {
+            Text("Not set")
+        }
+    }
+
+    private var durationSpokenValue: Text {
+        if let minutes = draft.durationMinutes {
+            Text("\(minutes) minutes")
+        } else {
+            Text("Not set")
+        }
+    }
+
+    /// A section header with the section's current value at the other end of
+    /// the line, or underneath at accessibility text sizes. VoiceOver gets
+    /// the value from the control itself.
+    private func valueHeader(_ title: Text, value: Text) -> some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+        return layout {
+            title
+                .frame(maxWidth: .infinity, alignment: .leading)
+            value
+                .fontWeight(.regular)
+                // Not `.secondary`, which in a header fades the header's
+                // own secondary colour a second time.
+                .foregroundStyle(Color(.secondaryLabel))
+                .accessibilityHidden(true)
+        }
+    }
+
+    // MARK: Colour
+
+    private var colourSection: some View {
+        Section {
+            HStack(spacing: 0) {
+                ForEach(StoolColour.allCases) { colour in
+                    swatch(colour)
+                }
+            }
+            .listRowInsets(EdgeInsets(top: 8, leading: 8, bottom: 8, trailing: 8))
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel(Text("Colour"))
+        } header: {
+            valueHeader(Text("Colour"), value: draft.colour.map { Text($0.title) } ?? Text("Not set"))
+        }
+        .listRowBackground(Color(.appSurface))
+    }
+
+    /// One of the eight equal swatches. The selected one has a ring and a
+    /// checkmark, so it isn't told by colour alone; tapping it again clears
+    /// the colour.
+    private func swatch(_ colour: StoolColour) -> some View {
+        let isSelected = draft.colour == colour
+        let ringWidth: CGFloat = 3
+        let ringGap: CGFloat = 2
+        return Button {
+            draft.colour = isSelected ? nil : colour
+        } label: {
+            Circle()
+                .fill(colour.swatch)
+                .strokeBorder(Color(.swatchOutline), lineWidth: 1)
+                .overlay {
+                    if isSelected {
+                        // Sized for the swatch, which doesn't grow with text.
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(colour.isLightSwatch ? Color.black : Color.white)
+                    }
+                }
+                .padding(ringWidth + ringGap)
+                .overlay {
+                    if isSelected {
+                        Circle()
+                            .strokeBorder(Color.accentColor, lineWidth: ringWidth)
+                    }
+                }
+                .aspectRatio(1, contentMode: .fit)
+                // At most 36 pt of colour inside the ring.
+                .frame(maxWidth: 36 + 2 * (ringWidth + ringGap))
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(colour.title))
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     // MARK: Actions
@@ -377,6 +486,30 @@ struct EntrySheet: View {
             dismiss()
         } catch {
             showsSaveError = true
+        }
+    }
+}
+
+private extension StoolColour {
+    /// The swatch's fill, the same in Light and Dark Mode.
+    var swatch: Color {
+        switch self {
+        case .brown: Color(.stoolBrown)
+        case .lightBrown: Color(.stoolLightBrown)
+        case .darkBrown: Color(.stoolDarkBrown)
+        case .yellow: Color(.stoolYellow)
+        case .green: Color(.stoolGreen)
+        case .black: Color(.stoolBlack)
+        case .red: Color(.stoolRed)
+        case .pale: Color(.stoolPale)
+        }
+    }
+
+    /// Whether a checkmark on the swatch has to be black to show.
+    var isLightSwatch: Bool {
+        switch self {
+        case .yellow, .lightBrown, .pale: true
+        case .brown, .darkBrown, .green, .black, .red: false
         }
     }
 }

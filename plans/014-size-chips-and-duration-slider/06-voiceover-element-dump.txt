@@ -1,0 +1,27 @@
+Entry details, -FixtureData, iPhone 17e (iOS 27.2). Excerpts.
+
+1. Xcode's UI hierarchy (shows the spoken value; frames in points)
+   Other, {{16.0, 437.3}, {358.0, 61.0}}, label: 'How long it took', value: 5 minutes
+    Slider, {{36.0, 452.3}, {318.0, 31.0}}, value: 40%
+   (The inner Slider is the system view behind the element; it is ignored
+   for accessibility and doesn't appear in the tree below.)
+
+2. Accessibility tree, after tapping Green (shows the traits; frames in pixels of a 725x1568 screenshot)
+   Slider 30,812,665,114 (Adjustable) "How long it took"
+   Heading 30,958,665,75 (StaticText,Header) "Colour"
+   Group 45,1048,635,82 "Colour"
+    Button 45,1048,79,82 "Brown"
+    Button 124,1048,80,82 "Light brown"
+    Button 204,1048,79,82 "Dark brown"
+    Button 283,1048,79,82 "Yellow"
+    Button 363,1048,79,82 (Selected) "Green"
+    Button 442,1048,80,82 "Black"
+    Button 522,1048,79,82 "Red"
+    Button 601,1048,79,82 "Pale"
+
+3. Spoken value after each VoiceOver adjustment, from a throwaway test on
+   iPhone 18 Pro (iOS 27.2) with an entry of 12 minutes: 7 x up, then 13 x down
+   12 minutes, 15 minutes, 20 minutes, 30 minutes, 45 minutes, 60 minutes,
+   60 minutes, 60 minutes, 45 minutes, 30 minutes, 20 minutes, 15 minutes,
+   12 minutes, 10 minutes, 5 minutes, 3 minutes, 2 minutes, 1 minute,
+   Not set, Not set, Not set

@@ -27,6 +27,8 @@ system label colours. Colour sets are in `Kakokite/Assets.xcassets`.
 | Accent (toolbar buttons, selected tab, selection, Save and other main buttons, links) | `#9A5B2E` | `#E3A676` | `AccentColor` |
 | Fiber (charts only) | `#2C6E91` | `#7DB8D6` | `Fiber` |
 | Destructive (delete only) | system red | same | `.red` / `role: .destructive` |
+| Swatch outline (1 pt ring on every colour swatch, so black and pale show) | `#C9C1B8` | `#7A726A` | `SwatchOutline` |
+| Stool colour swatches (Entry details only; same in both modes, with the swatch outline) | Brown `#7A4A23`, Light brown `#B07C4F`, Dark brown `#4A2C17`, Yellow `#D9B53A`, Green `#5E7D3A`, Black `#1C1A18`, Red `#A8322D`, Pale `#E3DCCB` | same | `StoolBrown` … `StoolPale` |
 
 **Colour is consistent across the whole app, in Light and Dark Mode.** Every
 screen, sheet and state uses the colours in this table and nothing else for
