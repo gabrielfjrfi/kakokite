@@ -19,6 +19,13 @@ cuts milestones.
 
 ## After v1
 Ideas parked for later. Nothing here is planned until it moves into the table.
-- Reminders, iCloud sync.
+- Reminders.
+- Login and sync: sign in with Apple or with email only, no other providers,
+  and entries synced between the owner's devices. Replaces the earlier iCloud
+  sync idea. Before this is planned the owner decides where the data lives
+  (which may cost money), whether signing in is optional, and what the privacy
+  promise becomes; it reverses "No account, no server, no iCloud sync" and
+  "everything stays on the device" in `PRODUCT.md`, so that file,
+  `ARCHITECTURE.md` and the App Store privacy answers change in the same plan.
 - Other Apple Health data alongside (water, exercise, sleep).
 - Widget or Lock Screen button for one-tap logging; Apple Watch.
