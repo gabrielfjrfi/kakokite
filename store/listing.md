@@ -33,8 +33,9 @@ Connect. Nothing here is live until the owner enters it.
   of every entry is there too.
 
   PRIVATE BY DESIGN
-  No account, no server, no ads, no analytics. Everything stays on your
-  iPhone.
+  No account, no server, no ads, no analytics. Your entries stay on your
+  iPhone, or in your own iCloud if you turn on sync. Nobody else can read
+  them, including us.
 
   Kakokite is a record-keeping tool. It does not diagnose, treat or give
   medical advice.
@@ -48,8 +49,9 @@ Connect. Nothing here is live until the owner enters it.
 ## App privacy ("nutrition label")
 - Data collection: **No, we do not collect data from this app.** (Apple
   counts data as collected only when it leaves the device for the developer
-  or a third party. Entries stay on the device; fiber is read from Apple
-  Health on the device and not stored or sent.)
+  or a third party. Entries stay on the device or, with iCloud sync on, in
+  the user's own iCloud private database, which the developer cannot read;
+  fiber is read from Apple Health on the device and not stored or sent.)
 - Tracking: No.
 
 ## Age rating questionnaire
@@ -61,10 +63,13 @@ Connect. Nothing here is live until the owner enters it.
 
 ## Export compliance
 `ITSAppUsesNonExemptEncryption` is `NO` in the build (the app makes no
-network connections).
+network connections of its own; iCloud sync uses only Apple's system
+encryption, which is exempt).
 
 ## App Review notes
-Kakokite needs no account or sign-in. To review:
+Kakokite needs no account or sign-in. On first launch it asks whether to
+sync with iCloud; either answer works, and "Use on this iPhone only" needs
+no iCloud account. To review:
 1. Tap any of the seven type buttons on Log to record an entry.
 2. Tap the entry to add details. History lists entries by day.
 3. Trends, Connect Apple Health: the app asks to read Dietary Fiber only

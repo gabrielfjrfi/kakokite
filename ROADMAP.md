@@ -15,24 +15,11 @@ cuts milestones.
 | D2 | Design colours | The warm background and the accent from the mockups on every screen | 008 | Done |
 | M3 | Fiber alongside | Reading fiber from Apple Health, the fiber target and Trends (S4) | 009, 010 | Done |
 | M4 | Doctor report | PDF and CSV for a date range (S5) | 011 | Done |
+| Y1 | Optional iCloud sync | The first-launch choice (S7), the sync setting (S6) and entries synced through the owner's own iCloud | 015 | In progress |
 | M5 | Release prep | Everything in `RELEASE.md` | 012, 013, 014 | In progress |
 
 ## After v1
 Ideas parked for later. Nothing here is planned until it moves into the table.
 - Reminders.
-- Login and sync: Sign in with Apple only (no email, no other providers), and
-  entries synced between the owner's devices through their own iCloud
-  (CloudKit private database). No server of ours and no running cost; we
-  cannot read the data. Replaces the earlier iCloud sync idea.
-  Trade-offs accepted: iPhone and other Apple devices only (no Android or web,
-  ever, without a rewrite of sync), sync needs an iCloud account with free
-  space, and it adds the iCloud entitlement to the app.
-  Before this is planned the owner decides: whether syncing is optional (the
-  app should keep working with no account), and whether a Sign in with Apple
-  step is shown at all, since CloudKit already uses the iPhone's iCloud
-  account. It softens "No account, no server, no iCloud sync" and "everything
-  stays on the device" in `PRODUCT.md` to "on your devices and your iCloud",
-  so that file and `ARCHITECTURE.md` change in the same plan; the App Store
-  privacy answers are rechecked then and most likely stay "no data collected".
 - Other Apple Health data alongside (water, exercise, sleep).
 - Widget or Lock Screen button for one-tap logging; Apple Watch.

@@ -6,7 +6,8 @@ Plans cite states by ID in their acceptance criteria (e.g. "shows S2-empty").
 ## Navigation
 Three tabs: **Log** (S1), **History** (S2) and **Trends** (S4). The entry
 sheet (S3) opens from an entry on Log or History. The report screen (S5)
-opens from Trends. Settings (S6) opens from a gear button on Log.
+opens from Trends. Settings (S6) opens from a gear button on Log. The sync
+choice (S7) covers the app the first time it opens.
 
 ## Screens
 
@@ -18,6 +19,7 @@ Purpose: record a movement in one tap.
 | Nothing today | S1-empty | Seven type buttons (number, short description, icon) and a line saying nothing is logged today | `-FixtureEmpty` |
 | Logged today | S1-content | The seven type buttons, then today's entries, newest first: time, type, and which details are filled in | `-FixtureData` |
 | Just logged | S1-logged | As S1-content, with the new entry on top and a short confirmation offering Add details and Undo | `-FixtureJustLogged` (or `-FixtureData`, tap a type) |
+| Sync on, not signed in | S1-noaccount | A notice above the type buttons that iCloud sync is on but this iPhone isn't signed in to iCloud, and that signing in brings the entries back | `-FixtureSyncOn -FixtureSyncNoAccount` |
 
 Actions: tapping a type button records that type at the current time, with
 no further step. Add details, or tapping an entry, opens S3. Undo removes the
@@ -83,14 +85,32 @@ read. Nothing in the report interprets the data. Files are temporary and
 removed when the share sheet closes.
 
 ### S6 — Settings
-Purpose: choose how the app looks.
+Purpose: choose whether entries sync with iCloud, and how the app looks.
 
 | State | ID | What the user sees | How to reach it with fake data |
 |---|---|---|---|
-| Settings | S6-settings | A sheet titled Settings with one choice, Appearance: System, Light or Dark, and Done | `-FixtureData`, Log, tap the gear |
+| Settings | S6-settings | A sheet titled Settings with iCloud sync (a switch, off, and a line saying entries are kept on this iPhone only), then Appearance: System, Light or Dark, and Done | `-FixtureData -StartOnSettings` (or Log, tap the gear) |
+| Sync on | S6-syncon | The switch on, and a line saying entries are kept in the user's iCloud and appear on their other iPhones, and what turning it off does | `-FixtureSyncOn -StartOnSettings` |
+| Sync on, not signed in | S6-noaccount | The switch on, and a line saying this iPhone isn't signed in to iCloud and to sign in to see and sync entries | `-FixtureSyncOn -FixtureSyncNoAccount -StartOnSettings` |
 
-Actions: choosing an appearance changes the whole app at once and is
-remembered. System follows the iPhone's setting and is the default.
+Actions: turning sync on copies the entries on this iPhone into iCloud and
+merges them with what is already there; nothing is removed. Turning it off
+keeps the entries on this iPhone and leaves the copy in iCloud. Turning it
+on without an iCloud account explains that the iPhone must be signed in, and
+the switch stays off. Choosing an appearance changes the whole app at once
+and is remembered. System follows the iPhone's setting and is the default.
+
+### S7 — Sync choice
+Purpose: ask once, on first launch, whether to sync with iCloud.
+
+| State | ID | What the user sees | How to reach it with fake data |
+|---|---|---|---|
+| Choice | S7-choice | A full screen with a title, a short explanation (entries kept in the user's own iCloud, nobody else can read them, changeable in Settings) and two buttons: Sync with iCloud and Use on this iPhone only | `-FixtureSyncChoice` |
+| Not signed in | S7-noaccount | After Sync with iCloud on an iPhone without iCloud: a message that the iPhone isn't signed in to iCloud and that sync can be turned on later in Settings | `-FixtureSyncChoice -FixtureSyncNoAccount`, tap Sync with iCloud |
+
+Actions: either button closes the screen for good; it can't be dismissed
+without choosing. Someone who already has entries from an earlier version
+sees it once too, and keeps their entries whichever they choose.
 
 ## Design rules
 The look of the app (colour, type, spacing, the seven type icons, the app
