@@ -8,9 +8,10 @@ import SwiftData
 /// argument. It needs a device or simulator that is signed in to iCloud.
 ///
 /// This is Apple's recipe from "Syncing model data across a person's
-/// devices": Core Data with CloudKit opens the iCloud store, creates the
-/// record types, and closes the store again before SwiftData opens it. The
-/// device store is never touched.
+/// devices": Core Data with CloudKit opens a store, creates the record
+/// types, and closes the store again. The step uses a throwaway store in a
+/// new temporary folder, which it deletes afterwards, and never opens the
+/// app's stores.
 nonisolated enum CloudSchemaSetup {
     static let argument = "-InitCloudKitSchema"
 
@@ -22,11 +23,19 @@ nonisolated enum CloudSchemaSetup {
     static func runIfRequested(arguments: [String], environment: AppEnvironment) {
         guard arguments.contains(argument), !environment.usesFakeData else { return }
         let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "Kakokite", category: "CloudSchemaSetup")
+        // A new folder each run, so nothing the app uses is in it.
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("CloudSchemaSetup-\(UUID().uuidString)", isDirectory: true)
+        // Only this folder is ever deleted, whether the setup works or not.
+        defer { try? FileManager.default.removeItem(at: folder) }
         do {
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             // The pool makes sure the Core Data container is gone before
-            // SwiftData opens the same file.
+            // the folder is deleted and SwiftData opens the app's stores.
             try autoreleasepool {
-                let description = NSPersistentStoreDescription(url: AppStore.syncedStoreURL)
+                let description = NSPersistentStoreDescription(
+                    url: folder.appendingPathComponent("CloudSchemaSetup.store")
+                )
                 description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(
                     containerIdentifier: AppStore.cloudContainerIdentifier
                 )
