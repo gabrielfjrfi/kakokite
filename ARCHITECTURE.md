@@ -45,10 +45,18 @@ syncs the iCloud store with CloudKit.
 ## iCloud sync
 - Optional, chosen on first launch (S7) and in Settings (S6). Two store
   files: the device store, always opened with `cloudKitDatabase: .none`, and
-  `Synced.store`, mirrored to the private database of the CloudKit container
-  `iCloud.com.gabrielfernandez.kakokite`. The private database belongs to
-  the user's iCloud account; we cannot read it. No Sign in with Apple and no
-  server.
+  the iCloud store, mirrored to the private database of the CloudKit
+  container `iCloud.com.gabrielfernandez.kakokite`. The private database
+  belongs to the user's iCloud account; we cannot read it. No Sign in with
+  Apple and no server.
+- The iCloud store is `iCloud-Development.store` in a Debug build and
+  `iCloud.store` in a TestFlight or App Store build: Debug syncs with
+  CloudKit's Development environment and the others with Production, and a
+  store file tied to one must not be opened by the other. The earlier name,
+  `Synced.store`, is never opened, moved or deleted.
+- When the stored choice is iCloud but this build's iCloud store file is
+  missing, the choice is cleared at launch: the app opens the device store
+  and asks the sync question again (S7) instead of showing an empty log.
 - Never open the device store with the default configuration: with the
   iCloud entitlement the default would sync it without the user asking.
 - Turning sync on merges the device store into the iCloud store by entry

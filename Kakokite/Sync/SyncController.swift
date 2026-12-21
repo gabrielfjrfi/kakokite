@@ -130,8 +130,16 @@ extension AppEnvironment {
             }
         }
         #endif
+        // A choice of iCloud without this build's iCloud store file (first
+        // launch of a build that names the file differently, for one) is
+        // forgotten: the device store opens and S7 asks again.
+        let choiceStore = UserDefaultsSyncChoiceStore()
+        SyncChoice.resolve(
+            choiceStore,
+            syncedStoreExists: FileManager.default.fileExists(atPath: AppStore.syncedStoreURL.path)
+        )
         return try SyncController(
-            choiceStore: UserDefaultsSyncChoiceStore(),
+            choiceStore: choiceStore,
             account: CloudKitAccount(),
             makeStore: { try AppStore.makeContainer($0) }
         )

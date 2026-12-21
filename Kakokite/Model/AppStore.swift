@@ -21,9 +21,29 @@ nonisolated enum AppStore {
     /// Where the device store is: the default SwiftData location.
     static var deviceStoreURL: URL { ModelConfiguration().url }
 
-    /// Where the iCloud store is: `Synced.store`, beside the device store.
+    /// The file name of the iCloud store. A Debug build syncs with
+    /// CloudKit's Development environment, a TestFlight or App Store build
+    /// with Production, and a store file records what was sent and received
+    /// without saying for which environment. Each kind of build therefore
+    /// has its own file, so one never opens a file tied to the other's
+    /// environment.
+    ///
+    /// The earlier name, `Synced.store`, is not used any more: a file with
+    /// that name may be tied to either environment, so the app never opens,
+    /// moves or deletes it.
+    static func syncedStoreFileName(isDebugBuild: Bool) -> String {
+        isDebugBuild ? "iCloud-Development.store" : "iCloud.store"
+    }
+
+    /// Where the iCloud store is: beside the device store, under the name
+    /// for this kind of build.
     static var syncedStoreURL: URL {
-        deviceStoreURL.deletingLastPathComponent().appending(path: "Synced.store")
+        #if DEBUG
+        let name = syncedStoreFileName(isDebugBuild: true)
+        #else
+        let name = syncedStoreFileName(isDebugBuild: false)
+        #endif
+        return deviceStoreURL.deletingLastPathComponent().appending(path: name)
     }
 
     /// The container for this launch: an in-memory store when a fixture
