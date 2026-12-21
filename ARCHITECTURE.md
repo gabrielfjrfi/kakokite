@@ -61,8 +61,9 @@ syncs the iCloud store with CloudKit.
 - The CloudKit schema is created in the development environment with the
   Debug-only `-InitCloudKitSchema` argument and must be deployed to
   production in CloudKit Console before a TestFlight or App Store build can
-  sync (`RELEASE.md`). Production fields can never be removed, so a model
-  change after that only adds.
+  sync (`RELEASE.md`). It uses a throwaway store and never opens the app's
+  stores. Production fields can never be removed, so a model change after
+  that only adds.
 - Entitlements: iCloud (CloudKit), push (`aps-environment`, for CloudKit's
   silent change notifications; the app shows no notifications) and the
   remote-notification background mode.
