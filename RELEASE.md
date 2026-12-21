@@ -14,6 +14,16 @@ Store submission; starred items again before every release.
 - [ ] * Version (`MARKETING_VERSION`) set for this release; build numbers are
       managed by Xcode Cloud.
 
+## iCloud
+- [ ] CloudKit schema created in development (run a Debug build once with
+      `-InitCloudKitSchema` on a device signed in to iCloud) and deployed to
+      production in CloudKit Console. Cannot be undone: fields can never be
+      removed afterwards.
+- [ ] * If the stored model changed: schema deployed to production again
+      before the build goes out.
+- [ ] Sync checked on a TestFlight build: turn sync on, delete the app,
+      reinstall, turn sync on again, and the entries come back.
+
 ## Privacy and legal
 - [ ] `PrivacyInfo.xcprivacy` lists every required-reason API used and any
       data collected.

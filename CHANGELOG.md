@@ -6,6 +6,7 @@ release, the section is renamed to the version and becomes the App Store
 "What's new" text.
 
 ## Unreleased
+- iCloud sync (optional): the first time the app opens, choose Sync with iCloud or Use on this iPhone only, and change it any time in Settings. With sync on, your entries are kept in your own iCloud and appear on your other iPhones.
 - Entry details: size is now first and chosen with one tap like urgency and pain, how long it took is a slider, and colour is a row of swatches you tap once (tap again to clear).
 - Report wording: the Report screen and the PDF footer describe a report you create and share.
 - The app stays in portrait. The report no longer offers Include fiber for a period with no movements. VoiceOver reads the Note field by name.

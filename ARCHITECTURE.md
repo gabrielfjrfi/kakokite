@@ -15,27 +15,57 @@ screens and states in `SCREENS.md`.
   entries, HealthKit behind a protocol.
 
 ## Data flow
-Launch opens the SwiftData store, or an in-memory store filled with fake
+Launch opens one of two SwiftData stores, the device store or the iCloud
+store, by the user's sync choice, or an in-memory store filled with fake
 data when a fixture launch argument is set. Tapping a type on Log inserts an
 entry at the current time. The entry sheet updates one entry. Trends asks
 `FiberSource` for daily fiber totals over the chosen range and combines them
 with entries in a pure summary function. The report screen feeds the same
 summary to the PDF and CSV writers and hands the file to the share sheet.
-The app makes no network requests.
+The app makes no network requests of its own; with sync on, the system
+syncs the iCloud store with CloudKit.
 
 ## Persistence and migration
 - One model, `Entry`: `id` (UUID), `date`, `stoolType` (1 to 7, required),
   and optional `urgency`, `pain` (none, mild, moderate, severe), `blood`
   (Bool), `colour`, `size`, `durationMinutes`, `note`. Stored with SwiftData
   in Application Support. Enumerated values are stored as stable raw strings.
+- Version 2 of the schema exists for CloudKit: no unique constraint on
+  `id`, and a default for every required property. Nothing may rely on the
+  store enforcing unique ids.
 - The schema is versioned (`VersionedSchema` with a `SchemaMigrationPlan`)
   from the first version. Every model change adds a version, a migration and
   a test that loads a store in the previous format.
 - Never delete user data on a failed migration; keep the old store and show
   an error.
 - UserDefaults is for preferences only (the appearance, the fiber target, the
-  Trends range).
+  Trends range, the sync choice).
 - Fiber is never stored: it is read from Apple Health each time.
+
+## iCloud sync
+- Optional, chosen on first launch (S7) and in Settings (S6). Two store
+  files: the device store, always opened with `cloudKitDatabase: .none`, and
+  `Synced.store`, mirrored to the private database of the CloudKit container
+  `iCloud.com.gabrielfernandez.kakokite`. The private database belongs to
+  the user's iCloud account; we cannot read it. No Sign in with Apple and no
+  server.
+- Never open the device store with the default configuration: with the
+  iCloud entitlement the default would sync it without the user asking.
+- Turning sync on merges the device store into the iCloud store by entry
+  id; turning it off merges back. A merge never deletes, and no store file
+  is deleted when switching. `SyncController` owns the current container.
+- iCloud availability comes from `CloudAccount` (a protocol; fakes back the
+  fixture arguments). When the iPhone signs out of iCloud the system removes
+  the local copy of the iCloud store until it signs in again; the app says
+  so (S1-noaccount, S6-noaccount).
+- The CloudKit schema is created in the development environment with the
+  Debug-only `-InitCloudKitSchema` argument and must be deployed to
+  production in CloudKit Console before a TestFlight or App Store build can
+  sync (`RELEASE.md`). Production fields can never be removed, so a model
+  change after that only adds.
+- Entitlements: iCloud (CloudKit), push (`aps-environment`, for CloudKit's
+  silent change notifications; the app shows no notifications) and the
+  remote-notification background mode.
 
 ## Apple Health
 - `FiberSource` protocol: authorization state and daily fiber totals for a
@@ -49,8 +79,9 @@ The app makes no network requests.
   change, so that plan says so explicitly.
 
 ## Security and privacy
-- The store has file protection and holds health data: never logged, never
-  put in an error message, never sent anywhere.
+- The stores have file protection and hold health data: never logged, never
+  put in an error message, never sent anywhere except, with sync on, to the
+  user's own iCloud.
 - Reports are written to a temporary file only when the user shares one, and
   removed afterwards.
 - The app has no tokens, keys or backend. If that changes, tokens go in the
@@ -75,8 +106,13 @@ a fake `FiberSource`, never Apple Health:
 - `-FixtureNoHealth`: entries as `-FixtureData`, Apple Health not connected.
 - `-FixtureNoFiber`: entries as `-FixtureData`, connected but no fiber data.
 
-`-StartOnHistory`, `-StartOnTrends` or `-StartOnReport` (also Debug-only) can be added to any
-of them to open the app on that tab.
+- `-FixtureSyncChoice`: the sync choice has not been made, so S7 shows.
+- `-FixtureSyncOn`: sync is on. `-FixtureSyncNoAccount`: the fake iCloud
+  account is not available. Without these, fixtures run with sync off and
+  never touch iCloud, real preferences or a store file.
+
+`-StartOnHistory`, `-StartOnTrends`, `-StartOnReport` or `-StartOnSettings` (also Debug-only) can be added to any
+of them to open the app on that tab or sheet.
 
 Each screen state in `SCREENS.md` names the argument that reaches it.
 
@@ -93,11 +129,13 @@ Bundle ID and team are set by the owner in the Xcode project.
 `MARKETING_VERSION` is set by hand per release; build numbers come from Xcode
 Cloud. Privacy policy and support URLs are served from `docs/` on GitHub
 Pages; the privacy policy is required because the app uses Apple Health.
-`PrivacyInfo.xcprivacy` declares no tracking and no collected data. App
-Review needs no account; the app works from first launch. The full list is
+`PrivacyInfo.xcprivacy` declares no tracking and no collected data (entries
+synced to the user's own iCloud are not readable by us, so they are not
+collected). App Review needs no account; the app works from first launch. The full list is
 `RELEASE.md`.
 
 ## Deliberately out of scope for v1
-No account, server or sync. No reminders. No writing to Apple Health and no
+No account of ours, no Sign in with Apple and no server; sync is iCloud
+only. No reminders. No writing to Apple Health and no
 Health data other than fiber. No food logging. No medical advice. No iPad,
 Watch or widgets. No core package.

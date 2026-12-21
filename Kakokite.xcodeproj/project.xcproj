@@ -11,7 +11,21 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Kakokite", "target-membership": [ "Kakokite" ] },
+    {
+      "kind": "folder",
+      "path": "Kakokite",
+      "target-membership": [
+        "Kakokite",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Kakokite",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    },
     { "kind": "folder", "path": "KakokiteTests", "target-membership": [ "KakokiteTests" ] },
     {
       "kind": "group",
@@ -42,6 +56,7 @@
         "DEVELOPMENT_TEAM": "YL2729T2LZ",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Kakokite/Info.plist",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_NSHealthShareUsageDescription": "Kakokite reads your dietary fiber from Apple Health to show it next to your movements. It never writes to Apple Health.",
         "INFOPLIST_KEY_NSHealthUpdateUsageDescription": "Kakokite does not write to Apple Health. It only reads your dietary fiber.",

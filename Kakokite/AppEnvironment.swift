@@ -47,9 +47,29 @@ nonisolated struct AppEnvironment: Equatable, Sendable {
     /// of `-FixtureData`; every other fixture argument has made-up fiber.
     let fixtureFiber: FixtureFiberMode?
 
+    /// The fake sync choice a fixture launch starts with: `.deviceOnly`
+    /// unless `-FixtureSyncOn` (`.iCloud`) or `-FixtureSyncChoice` (nil:
+    /// not asked yet, so the sync choice screen shows) is given.
+    /// `-FixtureSyncChoice` wins when both are given. Not used with real
+    /// data.
+    let fixtureSyncChoice: SyncChoice?
+
+    /// Whether the fake iCloud account of a fixture launch is available:
+    /// true unless `-FixtureSyncNoAccount` is given. Not used with real
+    /// data.
+    let fixtureAccountAvailable: Bool
+
+    /// `-StartOnSettings`: the app opens on Log with the Settings sheet
+    /// open.
+    let startsOnSettings: Bool
+
     /// Fixture arguments are honoured in Debug builds only. In Release the
     /// mode is always `.none` and the app opens on Log, whatever the
     /// arguments.
+    ///
+    /// `-FixtureSyncChoice`, `-FixtureSyncOn`, `-FixtureSyncNoAccount` and
+    /// `-StartOnSettings` each mean `-FixtureData` when no other fixture
+    /// argument is given.
     init(arguments: [String]) {
         #if DEBUG
         startsOnHistory = arguments.contains("-StartOnHistory")
@@ -57,13 +77,18 @@ nonisolated struct AppEnvironment: Equatable, Sendable {
         startsOnReport = arguments.contains("-StartOnReport")
         let noHealth = arguments.contains("-FixtureNoHealth")
         let noFiber = arguments.contains("-FixtureNoFiber")
+        let syncNotAsked = arguments.contains("-FixtureSyncChoice")
+        let syncOn = arguments.contains("-FixtureSyncOn")
+        let syncNoAccount = arguments.contains("-FixtureSyncNoAccount")
+        startsOnSettings = arguments.contains("-StartOnSettings")
+        let impliesData = syncNotAsked || syncOn || syncNoAccount || startsOnSettings
         if arguments.contains("-FixtureEmpty") {
             fixtureMode = .empty
             startsJustLogged = false
         } else if arguments.contains("-FixtureJustLogged") {
             fixtureMode = .data
             startsJustLogged = true
-        } else if arguments.contains("-FixtureData") || noHealth || noFiber {
+        } else if arguments.contains("-FixtureData") || noHealth || noFiber || impliesData {
             fixtureMode = .data
             startsJustLogged = false
         } else {
@@ -83,6 +108,8 @@ nonisolated struct AppEnvironment: Equatable, Sendable {
         } else {
             fixtureFiber = .data
         }
+        fixtureSyncChoice = syncNotAsked ? nil : syncOn ? .iCloud : .deviceOnly
+        fixtureAccountAvailable = !syncNoAccount
         #else
         startsOnHistory = false
         startsOnTrends = false
@@ -90,6 +117,9 @@ nonisolated struct AppEnvironment: Equatable, Sendable {
         fixtureMode = .none
         startsJustLogged = false
         fixtureFiber = nil
+        fixtureSyncChoice = .deviceOnly
+        fixtureAccountAvailable = true
+        startsOnSettings = false
         #endif
     }
 

@@ -7,6 +7,8 @@ struct LogView: View {
     @Environment(\.appEnvironment) private var appEnvironment
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.showsSettings) private var showsSettings
+    @Environment(SyncController.self) private var sync
 
     /// Today's entries, newest first.
     @State private var todayEntries: [Entry] = []
@@ -16,7 +18,6 @@ struct LogView: View {
     @State private var logCount = 0
     @State private var showsSaveError = false
     @State private var hasAppeared = false
-    @State private var showsSettings = false
     /// The entry the details sheet is open for.
     @State private var editTarget: EntrySheet.Target?
 
@@ -33,6 +34,9 @@ struct LogView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
+                if sync.choice == .iCloud && !sync.accountAvailable {
+                    noAccountNotice
+                }
                 typeButtons
                 todaySection
             }
@@ -43,16 +47,13 @@ struct LogView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
-                    showsSettings = true
+                    showsSettings.wrappedValue = true
                 } label: {
                     Image(systemName: "gearshape")
                 }
                 .tint(.accentColor)
                 .accessibilityLabel(Text("Settings"))
             }
-        }
-        .sheet(isPresented: $showsSettings) {
-            SettingsView()
         }
         .sheet(item: $editTarget) { target in
             // A changed time can move an entry to another day, and a
@@ -97,6 +98,32 @@ struct LogView: View {
                 reloadToday()
             }
         }
+    }
+
+    // MARK: Sync notice
+
+    /// Sync is on but this iPhone isn't signed in to iCloud (S1-noaccount).
+    private var noAccountNotice: some View {
+        // The symbol sits above the text at accessibility sizes, so the
+        // text keeps the full width.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 10))
+        return layout {
+            Image(systemName: "icloud.slash")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .accessibilityHidden(true)
+            Text("iCloud sync is on, but this iPhone isn't signed in to iCloud. Sign in to iCloud in the Settings app to see your entries.")
+                .font(.subheadline)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            Color(.appSurface),
+            in: RoundedRectangle(cornerRadius: Self.cardRadius)
+        )
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: Type buttons
@@ -348,4 +375,5 @@ private struct EqualCardGrid: Layout {
         LogView()
     }
     .modelContainer(try! AppStore.makeContainer(for: AppEnvironment(arguments: ["Kakokite", "-FixtureData"])))
+    .environment(try! AppEnvironment(arguments: ["Kakokite", "-FixtureData"]).makeSyncController())
 }

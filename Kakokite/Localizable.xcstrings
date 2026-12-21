@@ -298,11 +298,17 @@
     "Include fiber" : {
       "comment" : "Label of the switch on the Report screen that adds fiber from Apple Health to the PDF and a fiber file to the CSV."
     },
+    "Kakokite can keep your entries in your own iCloud, so they appear on your other iPhones and come back if you replace this one. Nobody else can read them, including us. You can change this later in Settings." : {
+      "comment" : "Explanation on the sync choice screen, under the title."
+    },
     "Kakokite found no dietary fiber in Apple Health. Check that a food app writes fiber to Apple Health, and that Kakokite may read it in Settings > Health > Data Access & Devices." : {
       "comment" : "Text of the No fiber found card on the Trends screen. \"Settings > Health > Data Access & Devices\" is the path in the iPhone's Settings app."
     },
     "Keep editing" : {
       "comment" : "Button that closes the \"Discard changes?\" question and goes back to Entry details."
+    },
+    "Keep your log in iCloud?" : {
+      "comment" : "Title of the sync choice screen, shown once when the app first opens."
     },
     "Large" : {
       "comment" : "Size option in Entry details."
@@ -499,6 +505,9 @@
     "Share PDF" : {
       "comment" : "Main button on the Report screen. Opens the system share sheet with the report as a PDF."
     },
+    "Sign in to iCloud in the Settings app, then turn on iCloud sync in Kakokite's settings. Until then your entries stay on this iPhone." : {
+      "comment" : "Message of the alert shown when iCloud sync is turned on, on an iPhone that has no iCloud account. \"The Settings app\" is the iPhone's own Settings; \"Kakokite's settings\" is the Settings sheet in this app."
+    },
     "Size" : {
       "comment" : "Header of the size choices in Entry details, and their label for VoiceOver."
     },
@@ -513,6 +522,9 @@
     },
     "Summary" : {
       "comment" : "Heading of the first section of the report PDF."
+    },
+    "Sync with iCloud" : {
+      "comment" : "The main button on the sync choice screen, which turns iCloud sync on. Also the label of the switch in Settings under iCloud sync."
     },
     "System" : {
       "comment" : "Appearance option: the app follows the iPhone's light or dark setting."
@@ -540,6 +552,12 @@
     },
     "The report couldn't be created. Try again." : {
       "comment" : "Alert on the Report screen when the PDF or a CSV file couldn't be made or written."
+    },
+    "This iPhone isn't signed in to iCloud" : {
+      "comment" : "Title of the alert shown when iCloud sync is turned on, on the sync choice screen or in Settings, on an iPhone that has no iCloud account."
+    },
+    "This iPhone isn't signed in to iCloud. Sign in to iCloud in the Settings app to see and sync your entries." : {
+      "comment" : "Line under the Sync with iCloud switch in Settings when sync is on but the iPhone is not signed in to iCloud."
     },
     "Time" : {
       "comment" : "Label of the date and time picker in Entry details. Also a column title in the Entries to note table of the report PDF."
@@ -589,6 +607,9 @@
     "Urgency" : {
       "comment" : "Heading of the urgency choice in Entry details."
     },
+    "Use on this iPhone only" : {
+      "comment" : "The second button on the sync choice screen: entries stay on this iPhone and are not synced."
+    },
     "Watery, no solid pieces" : {
       "comment" : "Description of type 7."
     },
@@ -610,6 +631,15 @@
     "Yesterday" : {
       "comment" : "Heading of yesterday's entries on the History screen."
     },
+    "Your entries are kept in your iCloud and appear on your other iPhones signed in to the same Apple Account. Turning this off keeps your entries on this iPhone and leaves the copy in iCloud." : {
+      "comment" : "Line under the Sync with iCloud switch in Settings when sync is on and the iPhone is signed in to iCloud."
+    },
+    "Your entries are kept on this iPhone only." : {
+      "comment" : "Line under the Sync with iCloud switch in Settings when sync is off."
+    },
+    "Your entries are unchanged. Try again later in Settings." : {
+      "comment" : "Message of the alert shown when turning iCloud sync on failed for a reason other than a missing iCloud account."
+    },
     "Your entries have not been deleted. Try restarting your iPhone." : {
       "comment" : "Second line of the message shown when the log couldn't be opened."
     },
@@ -624,6 +654,15 @@
     },
     "fiber %@" : {
       "comment" : "Part of the spoken form of a week's row in the weekly averages on the Trends screen. The value is the average with its unit spelled out, for example \"fiber 27 grams\"."
+    },
+    "iCloud sync" : {
+      "comment" : "Header of the section in Settings that holds the Sync with iCloud switch."
+    },
+    "iCloud sync couldn't be turned on" : {
+      "comment" : "Title of the alert shown when turning iCloud sync on failed for a reason other than a missing iCloud account."
+    },
+    "iCloud sync is on, but this iPhone isn't signed in to iCloud. Sign in to iCloud in the Settings app to see your entries." : {
+      "comment" : "Notice above the type buttons on the Log screen when iCloud sync is on but the iPhone is not signed in to iCloud."
     },
     "no average type" : {
       "comment" : "Part of the spoken form of a week's row in the weekly averages on the Trends screen, for a week without any movement."

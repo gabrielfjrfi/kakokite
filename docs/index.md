@@ -23,8 +23,10 @@ On Trends, tap Create report, choose the period, then Share PDF. Share CSV
 gives the full list of entries.
 
 **Is my data backed up?**
-Your entries live only on your iPhone and are part of your normal iPhone
-backup. The app has no account and no sync.
+Your entries live on your iPhone and are part of your normal iPhone
+backup. If you turn on iCloud sync (Settings, the gear on Log), they are
+also kept in your own iCloud and appear on your other iPhones signed in to
+the same Apple Account. The app has no account of its own.
 
 **Is this medical advice?**
 No. Kakokite records what you enter and shows it back. It does not diagnose

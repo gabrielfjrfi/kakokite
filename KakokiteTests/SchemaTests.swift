@@ -4,9 +4,13 @@ import Testing
 
 struct SchemaTests {
 
-    @Test func schemaVersionIsOne() {
+    @Test func schemaVersionIsTwo() {
         #expect(KakokiteSchemaV1.versionIdentifier == Schema.Version(1, 0, 0))
-        #expect(KakokiteMigrationPlan.schemas.map { ObjectIdentifier($0) } == [ObjectIdentifier(KakokiteSchemaV1.self)])
-        #expect(KakokiteMigrationPlan.stages.isEmpty)
+        #expect(KakokiteSchemaV2.versionIdentifier == Schema.Version(2, 0, 0))
+        #expect(KakokiteMigrationPlan.schemas.map { ObjectIdentifier($0) } == [
+            ObjectIdentifier(KakokiteSchemaV1.self),
+            ObjectIdentifier(KakokiteSchemaV2.self),
+        ])
+        #expect(KakokiteMigrationPlan.stages.count == 1)
     }
 }

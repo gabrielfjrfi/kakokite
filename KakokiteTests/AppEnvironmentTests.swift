@@ -109,4 +109,98 @@ struct AppEnvironmentTests {
         #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureNoHealth", "-StartOnReport"]).fixtureFiber == .notConnected)
         #expect(AppEnvironment(arguments: ["Kakokite", "-StartOnReport"]).fixtureMode == .none)
     }
+
+    @Test func fixturesStartWithSyncOffAndAnAccount() {
+        for arguments in [["Kakokite", "-FixtureData"], ["Kakokite", "-FixtureEmpty"], ["Kakokite", "-FixtureJustLogged"]] {
+            let environment = AppEnvironment(arguments: arguments)
+            #expect(environment.fixtureSyncChoice == .deviceOnly)
+            #expect(environment.fixtureAccountAvailable == true)
+            #expect(environment.startsOnSettings == false)
+        }
+    }
+
+    @Test func fixtureSyncChoiceArgument() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureSyncChoice"])
+        #expect(environment.fixtureSyncChoice == nil)
+        #expect(environment.fixtureAccountAvailable == true)
+        #expect(environment.fixtureMode == .data)
+        #expect(environment.usesFakeData == true)
+        #expect(environment.fixtureFiber == .data)
+        #expect(environment.startsOnSettings == false)
+    }
+
+    @Test func fixtureSyncOnArgument() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureSyncOn"])
+        #expect(environment.fixtureSyncChoice == .iCloud)
+        #expect(environment.fixtureAccountAvailable == true)
+        #expect(environment.fixtureMode == .data)
+        #expect(environment.usesFakeData == true)
+    }
+
+    @Test func fixtureSyncNoAccountArgument() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureSyncNoAccount"])
+        #expect(environment.fixtureSyncChoice == .deviceOnly)
+        #expect(environment.fixtureAccountAvailable == false)
+        #expect(environment.fixtureMode == .data)
+        #expect(environment.usesFakeData == true)
+    }
+
+    @Test func startOnSettingsArgument() {
+        let environment = AppEnvironment(arguments: ["Kakokite", "-StartOnSettings"])
+        #expect(environment.startsOnSettings == true)
+        #expect(environment.fixtureMode == .data)
+        #expect(environment.usesFakeData == true)
+        #expect(environment.fixtureSyncChoice == .deviceOnly)
+        #expect(environment.fixtureAccountAvailable == true)
+        #expect(environment.startsOnHistory == false)
+        #expect(AppEnvironment(arguments: ["Kakokite", "-FixtureData"]).startsOnSettings == false)
+    }
+
+    @Test func syncArgumentsCombine() {
+        let onNoAccount = AppEnvironment(arguments: ["Kakokite", "-FixtureSyncOn", "-FixtureSyncNoAccount", "-StartOnSettings"])
+        #expect(onNoAccount.fixtureSyncChoice == .iCloud)
+        #expect(onNoAccount.fixtureAccountAvailable == false)
+        #expect(onNoAccount.startsOnSettings == true)
+        #expect(onNoAccount.fixtureMode == .data)
+
+        let choiceNoAccount = AppEnvironment(arguments: ["Kakokite", "-FixtureSyncChoice", "-FixtureSyncNoAccount"])
+        #expect(choiceNoAccount.fixtureSyncChoice == nil)
+        #expect(choiceNoAccount.fixtureAccountAvailable == false)
+        #expect(choiceNoAccount.fixtureMode == .data)
+
+        // Not asked yet wins over already on.
+        let both = AppEnvironment(arguments: ["Kakokite", "-FixtureSyncChoice", "-FixtureSyncOn"])
+        #expect(both.fixtureSyncChoice == nil)
+    }
+
+    @Test func syncArgumentsKeepTheOtherFixture() {
+        let empty = AppEnvironment(arguments: ["Kakokite", "-FixtureEmpty", "-FixtureSyncChoice", "-StartOnSettings"])
+        #expect(empty.fixtureMode == .empty)
+        #expect(empty.fixtureSyncChoice == nil)
+        #expect(empty.startsOnSettings == true)
+
+        let justLogged = AppEnvironment(arguments: ["Kakokite", "-FixtureJustLogged", "-FixtureSyncOn"])
+        #expect(justLogged.fixtureMode == .data)
+        #expect(justLogged.startsJustLogged == true)
+        #expect(justLogged.fixtureSyncChoice == .iCloud)
+
+        let noHealth = AppEnvironment(arguments: ["Kakokite", "-FixtureNoHealth", "-FixtureSyncNoAccount"])
+        #expect(noHealth.fixtureFiber == .notConnected)
+        #expect(noHealth.fixtureAccountAvailable == false)
+
+        let history = AppEnvironment(arguments: ["Kakokite", "-FixtureSyncOn", "-StartOnHistory"])
+        #expect(history.startsOnHistory == true)
+        #expect(history.fixtureSyncChoice == .iCloud)
+    }
+
+    @Test func realDataIgnoresTheFixtureSyncValues() {
+        // What a launch without arguments gets, and what Release gets
+        // whatever the arguments: real data, no Settings sheet.
+        let environment = AppEnvironment(arguments: ["Kakokite"])
+        #expect(environment.fixtureMode == .none)
+        #expect(environment.usesFakeData == false)
+        #expect(environment.startsOnSettings == false)
+        #expect(environment.fixtureSyncChoice == .deviceOnly)
+        #expect(environment.fixtureAccountAvailable == true)
+    }
 }

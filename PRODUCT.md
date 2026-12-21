@@ -35,9 +35,16 @@ share with a doctor, including people asked to keep a stool diary.
    share sheet.
 5. **Appearance** (A1): the app can follow the system or be set to always
    light or always dark.
+6. **Optional iCloud sync** (Y1): on first launch the user chooses "Sync
+   with iCloud" or "Use on this iPhone only", and can change it in Settings.
+   With sync on, entries are kept in the user's own iCloud and appear on
+   their other iPhones signed in to the same Apple Account. An iPhone that
+   isn't signed in to iCloud uses the app without sync.
 
 ## Non-goals
-No account, no server, no iCloud sync, no reminders. Apple Health is read
+No account of ours, no Sign in with Apple, no server, no reminders. Sync is
+through iCloud only, so nothing syncs to Android, the web or an iPhone that
+isn't signed in to iCloud. Apple Health is read
 only, and only dietary fiber. No food or medication tracking. No medical
 advice or interpretation of the data. iPhone only; no iPad, Watch or
 widgets.
@@ -47,8 +54,9 @@ I log every movement for a month without it feeling like a chore, and I can
 hand a doctor a report that answers "how often, what kind, how much fiber?"
 
 ## Constraints
-- Health data is sensitive: everything stays on the device, nothing is sent
-  anywhere, no analytics.
+- Health data is sensitive: entries stay on the device, or on the user's
+  devices and in their own iCloud if they turn sync on. Nothing is sent to
+  us or anyone else, we cannot read it, and there are no analytics.
 - No data sources, accounts or running costs beyond the Apple Developer
   Program.
 - The Bristol scale's seven types are used with our own wording and our own
