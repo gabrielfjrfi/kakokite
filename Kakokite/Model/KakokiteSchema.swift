@@ -1,7 +1,8 @@
 import Foundation
 import SwiftData
 
-/// Version 1 of the stored data: one model, `Entry`.
+/// Version 1 of the stored data: one model, `Entry`. Kept as it was, so a
+/// store written by it can be migrated.
 nonisolated enum KakokiteSchemaV1: VersionedSchema {
     static let versionIdentifier = Schema.Version(1, 0, 0)
 
@@ -25,6 +26,48 @@ nonisolated enum KakokiteSchemaV1: VersionedSchema {
         var sizeRaw: String?
         var durationMinutes: Int?
         var note: String?
+
+        init(id: UUID = UUID(), date: Date, stoolType: StoolType) {
+            self.id = id
+            self.date = date
+            self.stoolTypeRaw = stoolType.rawValue
+            self.urgencyRaw = nil
+            self.painRaw = nil
+            self.blood = nil
+            self.colourRaw = nil
+            self.sizeRaw = nil
+            self.durationMinutes = nil
+            self.note = nil
+        }
+    }
+}
+
+/// Version 2 of the stored data, for CloudKit: the same `Entry`, with no
+/// unique constraint on `id` and a default for every required property.
+/// Nothing may rely on the store keeping ids unique.
+nonisolated enum KakokiteSchemaV2: VersionedSchema {
+    static let versionIdentifier = Schema.Version(2, 0, 0)
+
+    static var models: [any PersistentModel.Type] { [Entry.self] }
+
+    /// One bowel movement.
+    @Model final class Entry {
+        var id: UUID = UUID()
+        /// When it happened.
+        var date: Date = Date.now
+        /// 1 to 7; read it through `stoolType`.
+        var stoolTypeRaw: Int = 4
+
+        // Optional details, filled in on the entry sheet; nil means not
+        // set. The enumerated ones are stored as raw strings: read and
+        // write them through `urgency`, `pain`, `colour` and `size`.
+        var urgencyRaw: String? = nil
+        var painRaw: String? = nil
+        var blood: Bool? = nil
+        var colourRaw: String? = nil
+        var sizeRaw: String? = nil
+        var durationMinutes: Int? = nil
+        var note: String? = nil
 
         init(id: UUID = UUID(), date: Date, stoolType: StoolType) {
             self.id = id
@@ -71,11 +114,15 @@ nonisolated enum KakokiteSchemaV1: VersionedSchema {
     }
 }
 
-/// How the stored data moves from one schema version to the next. There is
-/// only one version so far, so there are no stages.
+/// How the stored data moves from one schema version to the next.
 nonisolated enum KakokiteMigrationPlan: SchemaMigrationPlan {
-    static var schemas: [any VersionedSchema.Type] { [KakokiteSchemaV1.self] }
-    static var stages: [MigrationStage] { [] }
+    static var schemas: [any VersionedSchema.Type] {
+        [KakokiteSchemaV1.self, KakokiteSchemaV2.self]
+    }
+
+    static var stages: [MigrationStage] {
+        [.lightweight(fromVersion: KakokiteSchemaV1.self, toVersion: KakokiteSchemaV2.self)]
+    }
 }
 
-typealias Entry = KakokiteSchemaV1.Entry
+typealias Entry = KakokiteSchemaV2.Entry
