@@ -15,7 +15,7 @@ cuts milestones.
 | D2 | Design colours | The warm background and the accent from the mockups on every screen | 008 | Done |
 | M3 | Fiber alongside | Reading fiber from Apple Health, the fiber target and Trends (S4) | 009, 010 | Done |
 | M4 | Doctor report | PDF and CSV for a date range (S5) | 011 | Done |
-| Y1 | Optional iCloud sync | The first-launch choice (S7), the sync setting (S6) and entries synced through the owner's own iCloud | 015 | In progress |
+| Y1 | Optional iCloud sync | The first-launch choice (S7), the sync setting (S6) and entries synced through the owner's own iCloud | 015, 016, 017 | Done |
 | M5 | Release prep | Everything in `RELEASE.md` | 012, 013, 014 | In progress |
 
 ## After v1
