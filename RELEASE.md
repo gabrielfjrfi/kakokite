@@ -15,14 +15,17 @@ Store submission; starred items again before every release.
       managed by Xcode Cloud.
 
 ## iCloud
-- [ ] CloudKit schema created in development (run a Debug build once with
+- [x] CloudKit schema created in development (a Debug build run once with
       `-InitCloudKitSchema` on a device signed in to iCloud) and deployed to
-      production in CloudKit Console. Cannot be undone: fields can never be
-      removed afterwards.
+      production in CloudKit Console. Fields can never be removed afterwards.
 - [ ] * If the stored model changed: schema deployed to production again
       before the build goes out.
-- [ ] Sync checked on a TestFlight build: turn sync on, delete the app,
-      reinstall, turn sync on again, and the entries come back.
+- [x] Upload checked on a TestFlight build: with sync on, the number of
+      records in the production private database matches the app.
+- [ ] Download checked: entries appear on another iPhone, or after a
+      reinstall, signed in to the same Apple Account. Never use an iPhone
+      that holds the only copy of real entries, and never delete the app to
+      test this before the record count above matches.
 
 ## Privacy and legal
 - [ ] `PrivacyInfo.xcprivacy` lists every required-reason API used and any
