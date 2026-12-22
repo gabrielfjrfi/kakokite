@@ -18,6 +18,16 @@ nonisolated enum SyncChoice: String, Sendable {
         guard let storedValue, let choice = SyncChoice(rawValue: storedValue) else { return nil }
         self = choice
     }
+
+    /// Forgets a choice of iCloud when the iCloud store file is missing, so
+    /// the app opens the device store and asks the sync question again
+    /// instead of showing a new, empty iCloud store. Every other
+    /// combination changes nothing.
+    static func resolve(_ store: any SyncChoiceStore, syncedStoreExists: Bool) {
+        if store.load() == .iCloud && !syncedStoreExists {
+            store.clear()
+        }
+    }
 }
 
 /// Reads and writes the sync choice, so that fixtures and tests never touch
@@ -26,6 +36,8 @@ nonisolated protocol SyncChoiceStore: Sendable {
     /// The stored choice; nil when the user has not been asked yet.
     func load() -> SyncChoice?
     func save(_ choice: SyncChoice)
+    /// Forgets the choice. After it, `load()` returns nil.
+    func clear()
 }
 
 /// The choice in UserDefaults, under `SyncChoice.storageKey`.
@@ -44,6 +56,10 @@ nonisolated struct UserDefaultsSyncChoiceStore: SyncChoiceStore {
     func save(_ choice: SyncChoice) {
         defaults.set(choice.rawValue, forKey: SyncChoice.storageKey)
     }
+
+    func clear() {
+        defaults.removeObject(forKey: SyncChoice.storageKey)
+    }
 }
 
 /// The choice in memory only, for fixtures and tests.
@@ -60,5 +76,9 @@ nonisolated final class InMemorySyncChoiceStore: SyncChoiceStore {
 
     func save(_ choice: SyncChoice) {
         self.choice.withLock { $0 = choice }
+    }
+
+    func clear() {
+        choice.withLock { $0 = nil }
     }
 }

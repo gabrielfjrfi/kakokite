@@ -46,4 +46,73 @@ struct SyncChoiceTests {
         #expect(SyncChoice(storedValue: "deviceOnly") == .deviceOnly)
         #expect(SyncChoice(storedValue: "iCloud") == .iCloud)
     }
+
+    @Test func resolveClearsICloudChoiceWithoutStore() throws {
+        try withDefaults { defaults in
+            let store = UserDefaultsSyncChoiceStore(defaults: defaults)
+            store.save(.iCloud)
+            SyncChoice.resolve(store, syncedStoreExists: false)
+            #expect(store.load() == nil)
+            #expect(defaults.object(forKey: SyncChoice.storageKey) == nil)
+        }
+
+        let memory = InMemorySyncChoiceStore(.iCloud)
+        SyncChoice.resolve(memory, syncedStoreExists: false)
+        #expect(memory.load() == nil)
+    }
+
+    @Test func resolveKeepsICloudChoiceWithStore() throws {
+        try withDefaults { defaults in
+            let store = UserDefaultsSyncChoiceStore(defaults: defaults)
+            store.save(.iCloud)
+            SyncChoice.resolve(store, syncedStoreExists: true)
+            #expect(store.load() == .iCloud)
+        }
+
+        let memory = InMemorySyncChoiceStore(.iCloud)
+        SyncChoice.resolve(memory, syncedStoreExists: true)
+        #expect(memory.load() == .iCloud)
+    }
+
+    @Test func resolveKeepsDeviceOnlyAndUnasked() throws {
+        for syncedStoreExists in [false, true] {
+            try withDefaults { defaults in
+                let store = UserDefaultsSyncChoiceStore(defaults: defaults)
+                SyncChoice.resolve(store, syncedStoreExists: syncedStoreExists)
+                #expect(store.load() == nil)
+
+                store.save(.deviceOnly)
+                SyncChoice.resolve(store, syncedStoreExists: syncedStoreExists)
+                #expect(store.load() == .deviceOnly)
+            }
+
+            let unasked = InMemorySyncChoiceStore()
+            SyncChoice.resolve(unasked, syncedStoreExists: syncedStoreExists)
+            #expect(unasked.load() == nil)
+
+            let deviceOnly = InMemorySyncChoiceStore(.deviceOnly)
+            SyncChoice.resolve(deviceOnly, syncedStoreExists: syncedStoreExists)
+            #expect(deviceOnly.load() == .deviceOnly)
+        }
+    }
+
+    @Test func clearedChoiceReadsAsNotAsked() throws {
+        try withDefaults { defaults in
+            let store = UserDefaultsSyncChoiceStore(defaults: defaults)
+            store.save(.iCloud)
+            store.clear()
+            #expect(store.load() == nil)
+            #expect(defaults.object(forKey: SyncChoice.storageKey) == nil)
+
+            store.clear()
+            #expect(store.load() == nil)
+
+            store.save(.deviceOnly)
+            #expect(store.load() == .deviceOnly)
+        }
+
+        let memory = InMemorySyncChoiceStore(.deviceOnly)
+        memory.clear()
+        #expect(memory.load() == nil)
+    }
 }
