@@ -92,9 +92,9 @@ Mac isn't available").
   from the Mac.
 - **Review builds.** Any TestFlight build can be picked for App Store review.
   Nothing is submitted automatically; a submission needs the owner.
-- **No required check on GitHub.** `main` is still protected (changes come
-  through pull requests), but no rule waits for Xcode Cloud, since the tests
-  run on the Mac.
+- **No required check on GitHub.** `main`'s rule still refuses force pushes
+  and deletions, for administrators too, but no longer waits for an Xcode
+  Cloud check, since the tests run on the Mac.
 
 ### Backup: Xcode Cloud
 

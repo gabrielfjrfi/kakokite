@@ -7,13 +7,39 @@
       "Bash(xcrun simctl *)",
       "Bash(swift build *)",
       "Bash(swift test *)",
-      "Bash(git status *)",
-      "Bash(git diff *)",
-      "Bash(git log *)"
+      "Bash(scripts/test.sh)",
+      "Bash(scripts/test.sh *)",
+      "Bash(./scripts/test.sh)",
+      "Bash(./scripts/test.sh *)",
+      "Bash(date *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(scripts/mac-git.sh *)",
+      "Bash(./scripts/mac-git.sh *)",
+      "Bash(scripts/testflight.sh*)",
+      "Bash(./scripts/testflight.sh*)"
     ],
     "deny": [
+      "mcp__xcode__RunAllTests",
+      "mcp__xcode__RunSomeTests",
+      "Bash(git commit*)",
+      "Bash(git push*)",
+      "Bash(git add*)",
+      "Bash(git checkout*)",
+      "Bash(git switch*)",
+      "Bash(git reset*)",
+      "Bash(git stash*)",
       "Read(./.env)",
-      "Read(./.env.*)"
+      "Read(./.env.*)",
+      "Edit(scripts/mac-git.sh)",
+      "Write(scripts/mac-git.sh)",
+      "Edit(scripts/mac-lock.sh)",
+      "Write(scripts/mac-lock.sh)",
+      "Edit(scripts/testflight.sh)",
+      "Write(scripts/testflight.sh)",
+      "Edit(.claude/settings.json)",
+      "Write(.claude/settings.json)"
     ]
   }
 }
