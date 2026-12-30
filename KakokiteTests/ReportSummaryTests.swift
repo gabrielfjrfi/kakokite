@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Kakokite
 
-struct ReportSummaryTests {
+@Suite(.simulatorOnly) struct ReportSummaryTests {
 
     private func madrid() throws -> Calendar {
         var calendar = Calendar(identifier: .gregorian)

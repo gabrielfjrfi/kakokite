@@ -1,7 +1,7 @@
 import Testing
 @testable import Kakokite
 
-struct DurationStopsTests {
+@Suite(.simulatorOnly) struct DurationStopsTests {
 
     @Test func firstStopIsNotSet() {
         let stops = DurationStops(existing: nil)

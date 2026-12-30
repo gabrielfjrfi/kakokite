@@ -3,7 +3,7 @@ import SwiftData
 import Testing
 @testable import Kakokite
 
-@MainActor struct SyncControllerTests {
+@Suite(.simulatorOnly) @MainActor struct SyncControllerTests {
 
     private struct StoreUnavailable: Error {}
 

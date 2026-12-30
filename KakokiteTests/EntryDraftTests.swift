@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Kakokite
 
-@MainActor struct EntryDraftTests {
+@Suite(.simulatorOnly) @MainActor struct EntryDraftTests {
 
     private let date = Date(timeIntervalSince1970: 1_800_000_000)
 

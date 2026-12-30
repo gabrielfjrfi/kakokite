@@ -2,7 +2,7 @@ import Testing
 @testable import Kakokite
 
 /// What the Report screen offers for a period.
-struct ReportOptionsTests {
+@Suite(.simulatorOnly) struct ReportOptionsTests {
 
     @Test func fiberOptionHiddenWithoutMovements() {
         #expect(!ReportOptions.showsFiberOption(fiberReadable: true, movementCount: 0))

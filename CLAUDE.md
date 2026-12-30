@@ -11,8 +11,8 @@ screen and state) and `ROADMAP.md` (milestones). How it looks is in
 [`plans/README.md`](plans/README.md) and follow its rules: implement only the
 plan you were given, verify with the build, tests and simulator checks, never commit or push, and
 write your report to `plans/NNN-name.response.md` as well as in the chat.
-Use Xcode's MCP tools (`mcp__xcode__*`) for building, testing and previews
-when you have them; `plans/README.md` ("Tools on the Mac") says how.
+Use Xcode's MCP tools (`mcp__xcode__*`) for building and previews when you
+have them, and `scripts/test.sh` for tests; `plans/README.md` ("Tools on the Mac") says how.
 
 ## Always
 - Swift 6 strict concurrency; SwiftUI; iPhone only, iOS 26+.
@@ -29,15 +29,35 @@ when you have them; `plans/README.md` ("Tools on the Mac") says how.
   hold at the largest accessibility text size.
 - Stored data has a schema version. A change to a stored model ships with a
   migration and a test that loads data in the previous format.
+- Before starting, check `git status`: if anything is left over that the plan
+  didn't create, stop and say so.
+- Show your work: post a short numbered list of the plan's steps at the
+  start, then one line per finished step ("✓ 3/7 Settings screen — next:
+  tests"). Start long runs in the background and check their log every
+  15–60 s, posting one line per check; never a fixed sleep of minutes.
+- Tests and the Release build (`scripts/test.sh release`) run only through
+  `scripts/test.sh`, on the simulator it names, never on a device. While
+  working, build once and run only the suites you touch; at the end of the
+  plan, the whole unit plan once on the finished code. If the script says it
+  is waiting for another app, wait: one app at a time uses this Mac.
+- Every test suite is marked `@Suite(.simulatorOnly)`
+  (`KakokiteTests/SimulatorGuard.swift`), so it fails at once on a real
+  iPhone.
+- Tests never read repo files through `#filePath` or absolute paths: Xcode
+  Cloud runs them without the source. Test data goes in the test bundle as
+  resources.
 
 ## Never
-- Commit, push, create or switch branches, or change signing, bundle IDs or
-  entitlements unless the plan says so.
-- Change `MARKETING_VERSION` or `CURRENT_PROJECT_VERSION`; Xcode Cloud manages
-  build numbers.
+- Commit, push, add, stash, reset, create or switch branches (the only git
+  writes are `scripts/mac-git.sh` commands the coordinator gives you), or
+  change signing, bundle IDs or entitlements unless the plan says so.
+- Use Xcode's `RunAllTests` or `RunSomeTests`: they run on whatever
+  destination is active, which can be the owner's phone.
+- Change `MARKETING_VERSION` or `CURRENT_PROJECT_VERSION`; build numbers are
+  set at upload (`scripts/testflight.sh`, which only the coordinator runs).
 - Add a third-party dependency (including analytics or crash-reporting SDKs)
   unless the plan says so.
 - Edit `plans/*.md` other than your own response file, or edit fixtures to
   make tests pass.
-- Edit `PRODUCT.md`, `SCREENS.md`, `ROADMAP.md`, `RELEASE.md` or
-  `CHANGELOG.md` unless the plan says so.
+- Edit `PRODUCT.md`, `SCREENS.md`, `ROADMAP.md`, `DESIGN.md`, `RELEASE.md`
+  or `CHANGELOG.md` unless the plan says so.

@@ -7,12 +7,14 @@ Store submission; starred items again before every release.
 
 ## App Store Connect
 - [ ] App record created with the final bundle ID and name.
-- [x] Xcode Cloud workflows running (see "Builds and TestFlight" below):
-      pull requests are tested; app changes on `main` are archived and sent
-      to TestFlight with an automatic build number.
+- [ ] * The whole unit plan passes on the release commit (`scripts/test.sh` on
+      the Mac).
+- [x] TestFlight builds upload from the Mac (`scripts/testflight.sh`), and both
+      Xcode Cloud backup workflows have worked once (see "Builds and
+      TestFlight" below).
 - [ ] Internal TestFlight testing on my own phone for at least a week.
-- [ ] * Version (`MARKETING_VERSION`) set for this release; build numbers are
-      managed by Xcode Cloud.
+- [ ] * Version (`MARKETING_VERSION`) set for this release; build numbers
+      are set at upload, never committed (`plans/README.md`).
 
 ## iCloud
 - [x] CloudKit schema created in development (a Debug build run once with
@@ -67,32 +69,43 @@ Store submission; starred items again before every release.
 
 ## Builds and TestFlight
 
-Xcode Cloud does both jobs. The workflows live in App Store Connect (Xcode
-Cloud > Kakokite > Workflows), not in the repo. The app is iPhone only, so
-each workflow has one iOS action.
+Tests and TestFlight uploads run on the owner's Mac. Xcode Cloud is the
+backup for when the Mac isn't available: its 25 free hours a month are shared
+by all the owner's apps, so no pull request and no merge starts it. How and
+when to use each is in `plans/README.md` ("TestFlight builds" and "When the
+Mac isn't available").
+
+- **Tests.** `scripts/test.sh` on the iPhone 18 Pro simulator. A pull request
+  is green when the whole unit plan and `scripts/test.sh release` pass on the
+  Mac on the exact code in the pull request.
+- **Upload.** `scripts/testflight.sh`, run by the Remote Control session on a
+  clean, current `main`. It archives the Release build, stops if the app names
+  the Mac's home folder, uploads with the Apple account signed in to Xcode,
+  and deletes the archive. `--no-upload` is a dry run. The build reaches the
+  internal TestFlight groups once App Store Connect has processed it.
+- **Build numbers.** Mac builds are `N.M`: N is the number in
+  `scripts/cloud-build-number`, the last build that Xcode Cloud uploaded, and
+  M is a clock that always grows. Xcode Cloud's own counter (Xcode Cloud >
+  Settings > Build Number) must stay above N. It can be raised, never
+  lowered. After a cloud upload, put its build number in
+  `scripts/cloud-build-number` through a pull request before the next upload
+  from the Mac.
+- **Review builds.** Any TestFlight build can be picked for App Store review.
+  Nothing is submitted automatically; a submission needs the owner.
+- **No required check on GitHub.** `main` is still protected (changes come
+  through pull requests), but no rule waits for Xcode Cloud, since the tests
+  run on the Mac.
+
+### Backup: Xcode Cloud
+
+The workflows live in App Store Connect (Xcode Cloud > Kakokite > Workflows),
+not in the repo. The app is iPhone only, so each has one iOS action.
 
 | Workflow | Starts when | Does |
 |---|---|---|
-| Pull Requests | A pull request into `main` is opened or updated (any file) | Test - iOS: scheme `Kakokite`, which runs `KakokiteTests` on a simulator |
-| TestFlight | A change on `main` touches `Kakokite/` or `Kakokite.xcodeproj/`, or a manual start | Archive - iOS, prepared for App Store Connect, then sent to the internal TestFlight groups Family and Me |
+| Pull Requests | A push to a branch beginning with `cloud-check/`, or a manual start | Test - iOS: scheme `Kakokite`, which runs `KakokiteTests` on a simulator |
+| TestFlight | A push to a branch beginning with `cloud-upload/`, or a manual start | Archive - iOS, prepared for App Store Connect, then sent to the internal TestFlight groups Family and Me |
 
-- **Required check.** `main` is protected on GitHub: the check
-  `Kakokite | Pull Requests | Test - iOS` must pass before a pull request can
-  merge. Renaming the workflow or its action changes the check's name, so
-  update the branch protection rule at the same time.
-- **Docs don't build.** A change that touches only docs, plans, `store/` or
-  tests doesn't start a TestFlight build. If a new folder starts to affect
-  the app (a shared package, `ci_scripts/`), add it to the TestFlight
-  workflow's Files and Folders rules.
-- **Review builds.** Archives are prepared for App Store Connect, so any
-  TestFlight build can also be picked for App Store review. Nothing is
-  submitted automatically.
-- **Build numbers.** Xcode Cloud numbers builds from its own counter, shared
-  by both workflows, and ignores `CURRENT_PROJECT_VERSION`. Pull request runs
-  use numbers too, so TestFlight numbers have gaps. The counter (Xcode Cloud >
-  Settings > Build Number) must stay above the highest build ever uploaded.
-  It can be raised, never lowered. After an upload from the Mac with a higher
-  number, raise it.
 - **Signing.** Xcode Cloud signs with the team's "Distribution Managed (Xcode
   Cloud)" certificates. The uploads that failed in December 2026 with
   "Invalid Signature" (ITMS-90035) were caused by an accent in the team name.
@@ -100,23 +113,5 @@ each workflow has one iOS action.
   2026-12-30. Older certificates still carry the accent: if a build fails to
   sign again, look at those first, and never revoke one without the owner's
   word.
-
-### Backup: upload from the Mac
-
-Use this only if Xcode Cloud can't upload. On a clean `main`, writing only to
-the gitignored `build/` folder:
-
-```sh
-xcodebuild -project Kakokite.xcodeproj -scheme Kakokite -configuration Release \
-  -destination 'generic/platform=iOS' \
-  -archivePath build/Kakokite.xcarchive -allowProvisioningUpdates archive
-xcodebuild -exportArchive -archivePath build/Kakokite.xcarchive \
-  -exportOptionsPlist build/ExportOptions.plist \
-  -exportPath build/export -allowProvisioningUpdates
-```
-
-`build/ExportOptions.plist` (on the Mac, not in the repo) has `method`
-`app-store-connect`, `destination` `upload`, `signingStyle` `automatic`, the
-team ID, `manageAppVersionAndBuildNumber` true and `uploadSymbols` true. It
-uses the Apple account signed in to Xcode. Builds 1 to 4 were uploaded this
-way. Afterwards, raise the Xcode Cloud build number above the one uploaded.
+- **History.** Builds 1 to 4 were uploaded from the Mac by hand, build 44 by
+  Xcode Cloud on 2026-12-30. From then on, Mac builds are numbered `N.M`.

@@ -3,7 +3,7 @@ import Testing
 import UIKit
 @testable import Kakokite
 
-struct StoolTypeTests {
+@Suite(.simulatorOnly) struct StoolTypeTests {
 
     @Test func rawValuesAreOneToSeven() {
         #expect(StoolType.allCases.map(\.rawValue) == [1, 2, 3, 4, 5, 6, 7])

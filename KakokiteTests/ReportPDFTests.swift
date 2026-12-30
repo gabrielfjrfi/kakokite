@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import Kakokite
 
-@MainActor struct ReportPDFTests {
+@Suite(.simulatorOnly) @MainActor struct ReportPDFTests {
 
     private func summary(entries: [ReportEntry] = []) throws -> ReportSummary {
         var calendar = Calendar(identifier: .gregorian)

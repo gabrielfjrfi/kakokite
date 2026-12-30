@@ -4,7 +4,7 @@ import Testing
 
 /// What Apple Health's answers mean for Trends. No test here, or anywhere,
 /// calls HealthKit.
-struct FiberAvailabilityTests {
+@Suite(.simulatorOnly) struct FiberAvailabilityTests {
 
     private let day = Date(timeIntervalSince1970: 1_800_000_000)
 
