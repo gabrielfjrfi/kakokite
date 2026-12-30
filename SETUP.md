@@ -47,13 +47,19 @@ While a plan runs, keep the Mac awake and the Claude desktop app open.
    Workflow; 25 free compute hours a month with the developer program). This
    also creates the App Store Connect app record if it doesn't exist. Two
    workflows:
-   - **Pull requests:** start on every pull request to `main`; actions: test
-     `<Scheme>` on an iPhone simulator, and build Release.
-   - **Release:** start on every change to `main`; actions: test, then
-     archive for iOS with TestFlight (internal testing) as the post-action.
-   In the app's Xcode Cloud settings, let Xcode Cloud manage build numbers.
-   Then, in the GitHub repo's branch protection for `main`, require the
-   pull-request check to pass before merging.
+   - **Pull Requests:** starts on every pull request into `main`; one test
+     action per platform the app supports, with scheme `<Scheme>`.
+   - **TestFlight:** starts when a change on `main` touches the folders that
+     affect the app (the app folder, the `.xcodeproj`, shared packages), not
+     docs; one archive action per platform, prepared for App Store Connect,
+     with TestFlight Internal Testing as the post-action for your internal
+     group(s). Add a Manual Start condition too.
+   Xcode Cloud manages build numbers from its own counter: before the first
+   build, set it (Xcode Cloud > Settings > Build Number) above the highest
+   build already uploaded. Then, in the GitHub repo's branch protection for
+   `main`, require the check `<App> | Pull Requests | Test - iOS`.
+   The Apple Developer team name must not contain accents or other non-ASCII
+   letters, or cloud uploads fail with "Invalid Signature" (ITMS-90035).
 
 ## Project instructions (paste into the Claude project)
 

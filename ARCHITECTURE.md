@@ -129,9 +129,9 @@ Each screen state in `SCREENS.md` names the argument that reaches it.
 - App: the `KakokiteTests` target covers view models, summaries, report and
   CSV contents, formatting and migrations.
 - UI: checked by screenshots on a simulator per plan.
-- Xcode Cloud: every pull request builds Debug and Release and runs all
-  tests; every merge to `main` archives and uploads to TestFlight. A pull
-  request is not merged while Xcode Cloud is failing.
+- Xcode Cloud: every pull request runs all tests, and GitHub won't merge it
+  until they pass. A merge to `main` that changes the app is archived and
+  sent to TestFlight. Details are in `RELEASE.md` ("Builds and TestFlight").
 
 ## Release
 Bundle ID and team are set by the owner in the Xcode project.
