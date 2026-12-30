@@ -11,15 +11,16 @@
 #   scripts/mac-git.sh sync <branch> [.sync/<file>.bundle]
 #   scripts/mac-git.sh start <plan/branch>
 #   scripts/mac-git.sh commit <branch> <.sync/message-file> <path>...
-#   scripts/mac-git.sh push <plan/branch>
+#   scripts/mac-git.sh push <branch>
 #   scripts/mac-git.sh clean
 #
 # Bundles and message files travel through .sync/ at the repo root
 # (git-ignored): the thread writes them there with device_commit_files and
-# reads results back with device_stage_files. Pushes only a plan/... branch,
-# never main and never with force; never rewrites history, never discards
-# uncommitted work. Commits use the Mac's own git
-# identity (the owner's user.name and user.email).
+# reads results back with device_stage_files. Works on main and on plan/...
+# and claude/... branches (cloud threads can push only claude/...). Pushes only
+# those two kinds, never main and never with force; never rewrites history,
+# never discards uncommitted work. Commits use the Mac's own git identity (the
+# owner's user.name and user.email).
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
@@ -38,7 +39,7 @@ origin_reachable() {
 
 valid_branch() {
   case "$1" in
-    main|plan/*) git check-ref-format --branch "$1" >/dev/null 2>&1 ;;
+    main|plan/*|claude/*) git check-ref-format --branch "$1" >/dev/null 2>&1 ;;
     *) return 1 ;;
   esac
 }
@@ -60,7 +61,7 @@ cmd_status() {
 
 cmd_sync() {
   local branch="${1:-}" bundle="${2:-}"
-  valid_branch "$branch" || die "sync: branch must be main or plan/..., got '$branch'"
+  valid_branch "$branch" || die "sync: branch must be main, plan/... or claude/..., got '$branch'"
   [ -z "$(dirty)" ] || { dirty; die "sync: working tree not clean; nothing changed"; }
 
   if [ -n "$bundle" ]; then
@@ -99,7 +100,7 @@ cmd_commit() {
   local branch="${1:-}" msg="${2:-}"
   shift 2 || die "commit: usage: commit <branch> <$SYNC/message-file> <path>..."
   [ "$#" -gt 0 ] || die "commit: name the paths to commit"
-  case "$branch" in plan/*) ;; *) die "commit: only plan/... branches, got '$branch'" ;; esac
+  case "$branch" in plan/*|claude/*) ;; *) die "commit: only plan/... or claude/... branches, got '$branch'" ;; esac
   [ "$(git branch --show-current)" = "$branch" ] || die "commit: not on $branch"
   in_sync_dir "$msg" || die "commit: message file must be under $SYNC/"
 
@@ -122,7 +123,7 @@ cmd_commit() {
 
 cmd_push() {
   local branch="${1:-}"
-  case "$branch" in plan/*) valid_branch "$branch" || die "push: bad branch name '$branch'" ;; *) die "push: only plan/... branches, got '$branch'" ;; esac
+  case "$branch" in plan/*|claude/*) valid_branch "$branch" || die "push: bad branch name '$branch'" ;; *) die "push: only plan/... or claude/... branches, got '$branch'" ;; esac
   [ "$(git branch --show-current)" = "$branch" ] || die "push: not on $branch"
   git push -q -u origin "$branch:refs/heads/$branch" || die "push: origin refused $branch (not reachable, or it moved: never forced); use $SYNC/out.bundle"
   echo "pushed $branch at $(git rev-parse --short HEAD)"
@@ -141,5 +142,5 @@ case "${1:-}" in
   commit) shift; cmd_commit "$@" ;;
   push)   shift; cmd_push "$@" ;;
   clean)  cmd_clean ;;
-  *) sed -n '2,22p' "$0"; exit 2 ;;
+  *) sed -n '2,24p' "$0"; exit 2 ;;
 esac

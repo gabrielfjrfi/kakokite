@@ -4,8 +4,10 @@ Changes are planned in one place and implemented in another. Every plan and
 every implementation report lives in this folder, so the history of *why* the
 code looks the way it does stays next to the code.
 
-**Process version: 2026-12-30.2** (from `gabrielfjrfi/ios-app-template`). The
-hub project rolls out changes; update this line when you apply one.
+**Process version: 2026-12-30.4** (from `gabrielfjrfi/ios-app-template`). The
+hub project rolls out changes; update this line when you apply one, and end by
+running `scripts/mac-git.sh sync main` on the Mac: under these settings a
+session there can't switch branches any other way.
 
 ## This app
 
@@ -40,9 +42,10 @@ this section and the rest disagree, this section wins.
 - **Real entries.** The owner's iPhone holds real entries. Never delete the
   app there, and never run a Debug build on it without the owner's word.
 - **Branches.** Cloud threads can only push to their own `claude/...` branch,
-  so that is the pull request's branch on GitHub. On the Mac the same commits
-  sit on `plan/NNN-short-name`, brought over and back with bundles in
-  `.sync/` ("Git on the Mac").
+  so that is the pull request's branch on GitHub. Since process version
+  2026-12-30.4 the Mac works on that same `claude/...` branch
+  (`scripts/mac-git.sh sync claude/...`); bundles in `.sync/` are only for when
+  the Mac can't reach GitHub ("Git on the Mac").
 
 ## Required and optional
 
@@ -73,7 +76,7 @@ this loop.
 1. **Plan.** In its cloud clone, the coordinator starts a branch
    `plan/NNN-short-name` from an up-to-date `main`, writes
    `plans/NNN-short-name.md` (three-digit number, kebab-case name), commits
-   and pushes it. A lite plan (below) is the default. Before taking a number it checks open `plan/*` branches,
+   and pushes it. A lite plan (below) is the default. Before taking a number it checks open `plan/*` and `claude/*` branches,
    since parallel threads may hold some.
 2. **Implement.** The coordinator starts the coding agent on the Mac: a
    Claude Code session through Remote Control, in the app's folder, whose
@@ -324,11 +327,14 @@ to run an unapproved script that writes to git.
 | Command | What it does |
 |---|---|
 | `scripts/mac-git.sh status` | Branch, head, clean or not, whether origin is reachable, files in `.sync/`. |
-| `scripts/mac-git.sh sync <branch> [.sync/x.bundle]` | Clean tree only: fetches `main` or `plan/...` from origin, or from the bundle, switches to it and fast-forwards. Deletes the bundle. |
+| `scripts/mac-git.sh sync <branch> [.sync/x.bundle]` | Clean tree only: fetches `main`, `plan/...` or `claude/...` from origin, or from the bundle, switches to it and fast-forwards. Deletes the bundle. |
 | `scripts/mac-git.sh start <plan/branch>` | Plan 001 only: on `main`, with the new Xcode project still untracked, creates the plan branch and carries the untracked files over. Refuses if tracked files changed or the branch exists. |
-| `scripts/mac-git.sh commit <plan/branch> .sync/msg.txt <path>...` | Commits those paths as the owner and writes `.sync/out.bundle` of the new commits. |
-| `scripts/mac-git.sh push <plan/branch>` | Pushes the current plan branch to origin, right after `commit`. Never `main`, never forced. If the Mac can't reach GitHub, use the bundle instead. |
+| `scripts/mac-git.sh commit <branch> .sync/msg.txt <path>...` | Commits those paths as the owner and writes `.sync/out.bundle` of the new commits. |
+| `scripts/mac-git.sh push <branch>` | Pushes the current `plan/...` or `claude/...` branch to origin, right after `commit`. Never `main`, never forced. If the Mac can't reach GitHub, use the bundle instead. |
 | `scripts/mac-git.sh clean` | Empties `.sync/`. |
+
+A plan's branch is `plan/NNN-name`. A cloud thread that can push only
+`claude/...` branches uses its own instead; the script treats both the same.
 
 `.sync/` is git-ignored. The thread makes bundles in its cloud clone with
 `git bundle create .sync/x.bundle <base>..<local-branch>` (a local branch
@@ -368,13 +374,17 @@ server change, that is deployed first.
   `.sync/main.bundle` if origin isn't reachable) in the background, check its
   output every 60 s, and report its last lines. If it fails, stop and report
   its output."
+- If the Mac session refuses the upload, its permission check wants the owner's
+  own words: ask them once to type "Upload it", and don't work around it. See
+  `SETUP.md`, "Once per Mac", step 4.
 - It syncs a clean `main`, archives the Release build for each of the app's
   platforms, uploads it with the Apple account signed in to Xcode, and deletes
   the archive. `--no-upload` is a dry run; `--only macOS` retries one platform.
 - **One app at a time.** The owner's apps share one Mac, and two apps' tests at
   once use up its memory. `scripts/test.sh` and `scripts/testflight.sh` wait for
   each other across all the apps (`scripts/mac-lock.sh`), so run heavy work only
-  through them. "Waiting for ..." is normal; exit 75 means it gave up after an
+  through them. Jobs run in the order they
+  arrived. "Waiting for ..." is normal; exit 75 means it gave up after an
   hour, so try again later.
 - **Build numbers** are `N.M`: N is the last build that Xcode Cloud uploaded
   (`scripts/cloud-build-number`), and M is a clock that always grows. Every Mac
@@ -404,6 +414,10 @@ apps together, so nothing starts it on its own: no pull request, no merge.
   it) in `scripts/cloud-build-number` through a pull request, before the next
   upload from the Mac. If this is forgotten, App Store Connect refuses the next Mac upload as too low; nothing
   else breaks.
+- **Reading the result:** an archive action stays "in progress" until Apple has
+  processed the build, which can take 40 minutes. The upload itself is done
+  long before. Actual use is in App Store Connect > Users and Access > Xcode
+  Cloud.
 - **If the hours are used up,** Xcode Cloud doesn't build. Wait for the Mac;
   never buy hours without the owner's word.
 
