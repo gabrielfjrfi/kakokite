@@ -92,6 +92,11 @@ fi
 logs="${TMPDIR:-/tmp}/$SCHEME-tests"
 mkdir -p "$logs"
 log="$logs/$(date +%Y%m%d-%H%M%S)-${where// /-}-${plan:-default}-$label-$$.log"
+results=""   # xcodebuild's own record of a test run
+if [[ "${action[0]}" == "test-without-building" ]]; then
+    results="${log%.log}.xcresult"
+    action+=(-resultBundlePath "$results")
+fi
 echo "log: $log"
 echo "destination: $where, test plan ${plan:-(scheme default)}"
 
@@ -104,5 +109,20 @@ status=0
 # Swift Testing's and XCTest's totals (empty "Executed 0 tests" lines left
 # out), or the build's result.
 grep -E "Test run with|Executed [0-9]+ tests?|\*\* (BUILD|TEST)[A-Z -]* (SUCCEEDED|FAILED) \*\*|\.swift:[0-9]+:[0-9]+: error:" "$log" | grep -v "Executed 0 tests" | tail -5 || true
+
+# A test run's totals and failures, from its result bundle: some Xcode versions
+# print no totals in the log. The bundle is kept only if something went wrong.
+if [[ -d "$results" ]]; then
+    totals="$(xcrun xcresulttool get test-results summary --path "$results" 2>/dev/null | perl -MJSON::PP -0777 -ne '
+        binmode STDOUT, ":utf8";
+        my $s = decode_json($_);
+        printf "tests: %d ran, %d passed, %d failed, %d skipped, %d expected failures\n",
+            map { $s->{$_} // 0 } qw(totalTestCount passedTests failedTests skippedTests expectedFailures);
+        my $f = $s->{testFailures} // [];
+        print "failed: $_->{targetName}: $_->{testName}: $_->{failureText}\n" for ref $f eq "ARRAY" ? @$f : $f;
+    ' 2>/dev/null)" || totals=""
+    echo "${totals:-tests: could not read the totals}"
+    if [[ "$status" -eq 0 && -n "$totals" ]]; then rm -rf "$results"; else echo "results: $results"; fi
+fi
 echo "exit: $status"
 exit "$status"
