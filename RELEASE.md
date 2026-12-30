@@ -7,9 +7,9 @@ Store submission; starred items again before every release.
 
 ## App Store Connect
 - [ ] App record created with the final bundle ID and name.
-- [ ] Xcode Cloud workflows running (see `SETUP.md`): pull requests build and
-      test; `main` archives and uploads to TestFlight with an automatic build
-      number.
+- [x] Xcode Cloud workflows running (see "Builds and TestFlight" below):
+      pull requests are tested; app changes on `main` are archived and sent
+      to TestFlight with an automatic build number.
 - [ ] Internal TestFlight testing on my own phone for at least a week.
 - [ ] * Version (`MARKETING_VERSION`) set for this release; build numbers are
       managed by Xcode Cloud.
@@ -64,3 +64,59 @@ Store submission; starred items again before every release.
 ## After release
 - [ ] * Tag the release commit `v<version>` and push the tag.
 - [ ] Watch Organizer crashes and TestFlight / App Store feedback for a week.
+
+## Builds and TestFlight
+
+Xcode Cloud does both jobs. The workflows live in App Store Connect (Xcode
+Cloud > Kakokite > Workflows), not in the repo. The app is iPhone only, so
+each workflow has one iOS action.
+
+| Workflow | Starts when | Does |
+|---|---|---|
+| Pull Requests | A pull request into `main` is opened or updated (any file) | Test - iOS: scheme `Kakokite`, which runs `KakokiteTests` on a simulator |
+| TestFlight | A change on `main` touches `Kakokite/` or `Kakokite.xcodeproj/`, or a manual start | Archive - iOS, prepared for App Store Connect, then sent to the internal TestFlight groups Family and Me |
+
+- **Required check.** `main` is protected on GitHub: the check
+  `Kakokite | Pull Requests | Test - iOS` must pass before a pull request can
+  merge. Renaming the workflow or its action changes the check's name, so
+  update the branch protection rule at the same time.
+- **Docs don't build.** A change that touches only docs, plans, `store/` or
+  tests doesn't start a TestFlight build. If a new folder starts to affect
+  the app (a shared package, `ci_scripts/`), add it to the TestFlight
+  workflow's Files and Folders rules.
+- **Review builds.** Archives are prepared for App Store Connect, so any
+  TestFlight build can also be picked for App Store review. Nothing is
+  submitted automatically.
+- **Build numbers.** Xcode Cloud numbers builds from its own counter, shared
+  by both workflows, and ignores `CURRENT_PROJECT_VERSION`. Pull request runs
+  use numbers too, so TestFlight numbers have gaps. The counter (Xcode Cloud >
+  Settings > Build Number) must stay above the highest build ever uploaded.
+  It can be raised, never lowered. After an upload from the Mac with a higher
+  number, raise it.
+- **Signing.** Xcode Cloud signs with the team's "Distribution Managed (Xcode
+  Cloud)" certificates. The uploads that failed in December 2026 with
+  "Invalid Signature" (ITMS-90035) were caused by an accent in the team name.
+  Apple renamed the team and the two cloud certificates were replaced on
+  2026-12-30. Older certificates still carry the accent: if a build fails to
+  sign again, look at those first, and never revoke one without the owner's
+  word.
+
+### Backup: upload from the Mac
+
+Use this only if Xcode Cloud can't upload. On a clean `main`, writing only to
+the gitignored `build/` folder:
+
+```sh
+xcodebuild -project Kakokite.xcodeproj -scheme Kakokite -configuration Release \
+  -destination 'generic/platform=iOS' \
+  -archivePath build/Kakokite.xcarchive -allowProvisioningUpdates archive
+xcodebuild -exportArchive -archivePath build/Kakokite.xcarchive \
+  -exportOptionsPlist build/ExportOptions.plist \
+  -exportPath build/export -allowProvisioningUpdates
+```
+
+`build/ExportOptions.plist` (on the Mac, not in the repo) has `method`
+`app-store-connect`, `destination` `upload`, `signingStyle` `automatic`, the
+team ID, `manageAppVersionAndBuildNumber` true and `uploadSymbols` true. It
+uses the Apple account signed in to Xcode. Builds 1 to 4 were uploaded this
+way. Afterwards, raise the Xcode Cloud build number above the one uploaded.

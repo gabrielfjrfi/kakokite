@@ -85,5 +85,4 @@ used for advertising. The app contains no third-party SDKs.
 - GitHub Pages switched on for `docs/` on `main` (Settings, Pages).
 - Stool-scale licensing question answered (see the pull request for
   plan 012).
-- Apple team rename done, so Xcode Cloud can upload to TestFlight; then a
-  week of TestFlight on the owner's phone.
+- A week of TestFlight on the owner's phone.
