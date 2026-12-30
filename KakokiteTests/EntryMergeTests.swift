@@ -3,7 +3,7 @@ import SwiftData
 import Testing
 @testable import Kakokite
 
-@MainActor struct EntryMergeTests {
+@Suite(.simulatorOnly) @MainActor struct EntryMergeTests {
 
     private func makeContainer() throws -> ModelContainer {
         try AppStore.makeContainer(for: AppEnvironment(arguments: ["Kakokite", "-FixtureEmpty"]))

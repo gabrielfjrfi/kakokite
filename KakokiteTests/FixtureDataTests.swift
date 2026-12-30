@@ -3,7 +3,7 @@ import SwiftData
 import Testing
 @testable import Kakokite
 
-@MainActor struct FixtureDataTests {
+@Suite(.simulatorOnly) @MainActor struct FixtureDataTests {
 
     private func fixedNoon() throws -> (now: Date, calendar: Calendar) {
         var calendar = Calendar(identifier: .gregorian)

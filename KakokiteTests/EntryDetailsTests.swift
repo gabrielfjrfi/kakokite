@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Kakokite
 
-struct EntryDetailsTests {
+@Suite(.simulatorOnly) struct EntryDetailsTests {
 
     @Test func rawValuesAreStable() {
         #expect(Severity.allCases.map(\.rawValue) == ["none", "mild", "moderate", "severe"])

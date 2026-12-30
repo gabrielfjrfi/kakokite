@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Kakokite
 
-struct HistoryDaysTests {
+@Suite(.simulatorOnly) struct HistoryDaysTests {
 
     private func calendar(_ zone: String = "Europe/Madrid") throws -> Calendar {
         var calendar = Calendar(identifier: .gregorian)

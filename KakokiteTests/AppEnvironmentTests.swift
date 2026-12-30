@@ -1,7 +1,7 @@
 import Testing
 @testable import Kakokite
 
-struct AppEnvironmentTests {
+@Suite(.simulatorOnly) struct AppEnvironmentTests {
 
     @Test func fixtureDataArgument() {
         let environment = AppEnvironment(arguments: ["Kakokite", "-FixtureData"])

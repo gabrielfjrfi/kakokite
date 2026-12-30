@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Kakokite
 
-struct AppStoreTests {
+@Suite(.simulatorOnly) struct AppStoreTests {
 
     @Test func syncedStoreFileNamesDiffer() {
         let debug = AppStore.syncedStoreFileName(isDebugBuild: true)

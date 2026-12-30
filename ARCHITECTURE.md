@@ -128,15 +128,20 @@ Each screen state in `SCREENS.md` names the argument that reaches it.
 ## Testing and CI
 - App: the `KakokiteTests` target covers view models, summaries, report and
   CSV contents, formatting and migrations.
-- UI: checked by screenshots on a simulator per plan.
-- Xcode Cloud: every pull request runs all tests, and GitHub won't merge it
-  until they pass. A merge to `main` that changes the app is archived and
-  sent to TestFlight. Details are in `RELEASE.md` ("Builds and TestFlight").
+- UI: checked on a simulator per plan, one screenshot per changed screen.
+- Tests run only through `scripts/test.sh`, on the iPhone 18 Pro simulator.
+  Every suite is marked `@Suite(.simulatorOnly)`, so a run sent to a real
+  iPhone fails at once.
+- A pull request is green when the whole unit plan and the Release build pass
+  on the owner's Mac. TestFlight builds are uploaded from the Mac too
+  (`scripts/testflight.sh`). Xcode Cloud is the backup, started only when the
+  Mac isn't available. Details: `plans/README.md` and `RELEASE.md` ("Builds
+  and TestFlight").
 
 ## Release
 Bundle ID and team are set by the owner in the Xcode project.
-`MARKETING_VERSION` is set by hand per release; build numbers come from Xcode
-Cloud. Privacy policy and support URLs are served from `docs/` on GitHub
+`MARKETING_VERSION` is set by hand per release; build numbers are set at
+upload, never committed. Privacy policy and support URLs are served from `docs/` on GitHub
 Pages; the privacy policy is required because the app uses Apple Health.
 `PrivacyInfo.xcprivacy` declares no tracking and no collected data (entries
 synced to the user's own iCloud are not readable by us, so they are not

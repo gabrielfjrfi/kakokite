@@ -2,7 +2,7 @@ import SwiftData
 import Testing
 @testable import Kakokite
 
-struct SchemaTests {
+@Suite(.simulatorOnly) struct SchemaTests {
 
     @Test func schemaVersionIsTwo() {
         #expect(KakokiteSchemaV1.versionIdentifier == Schema.Version(1, 0, 0))

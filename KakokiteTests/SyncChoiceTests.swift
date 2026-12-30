@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Kakokite
 
-struct SyncChoiceTests {
+@Suite(.simulatorOnly) struct SyncChoiceTests {
 
     /// A UserDefaults suite of its own, so real preferences are never
     /// touched; removed again afterwards.

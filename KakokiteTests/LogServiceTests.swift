@@ -3,7 +3,7 @@ import SwiftData
 import Testing
 @testable import Kakokite
 
-@MainActor struct LogServiceTests {
+@Suite(.simulatorOnly) @MainActor struct LogServiceTests {
 
     private func makeService() throws -> (LogService, ModelContainer) {
         let container = try AppStore.makeContainer(for: AppEnvironment(arguments: ["Kakokite", "-FixtureEmpty"]))

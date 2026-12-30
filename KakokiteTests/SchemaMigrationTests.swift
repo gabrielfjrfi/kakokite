@@ -3,7 +3,7 @@ import SwiftData
 import Testing
 @testable import Kakokite
 
-@MainActor struct SchemaMigrationTests {
+@Suite(.simulatorOnly) @MainActor struct SchemaMigrationTests {
 
     /// What one entry holds, whatever the schema version.
     private struct Values: Equatable {

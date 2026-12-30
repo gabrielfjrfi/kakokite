@@ -2,7 +2,7 @@ import SwiftUI
 import Testing
 @testable import Kakokite
 
-struct AppearanceTests {
+@Suite(.simulatorOnly) struct AppearanceTests {
 
     @Test func rawValuesAreStable() {
         #expect(Appearance.allCases.map(\.rawValue) == ["system", "light", "dark"])

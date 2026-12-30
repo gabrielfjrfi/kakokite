@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Kakokite
 
-struct FixtureFiberTests {
+@Suite(.simulatorOnly) struct FixtureFiberTests {
 
     private func fixedNoon() throws -> (now: Date, calendar: Calendar) {
         var calendar = Calendar(identifier: .gregorian)

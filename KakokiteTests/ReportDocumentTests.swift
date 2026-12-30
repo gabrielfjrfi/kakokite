@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import Kakokite
 
-struct ReportDocumentTests {
+@Suite(.simulatorOnly) struct ReportDocumentTests {
 
     private let locale = Locale(identifier: "en_AU")
 
