@@ -4,7 +4,7 @@ Changes are planned in one place and implemented in another. Every plan and
 every implementation report lives in this folder, so the history of *why* the
 code looks the way it does stays next to the code.
 
-**Process version: 2026-12-31.1** (from `gabrielfjrfi/ios-app-template`). The
+**Process version: 2026-12-31.2** (from `gabrielfjrfi/ios-app-template`). The
 hub project rolls out changes; update this line when you apply one, and end by
 running `scripts/mac-git.sh sync main` on the Mac: under these settings a
 session there can't switch branches any other way.
@@ -416,11 +416,14 @@ server change, that is deployed first.
 - When no plan's agent is running in this app and the tree is clean, start a
   short Remote Control session: "Run `scripts/testflight.sh` (or with
   `.sync/main.bundle` if origin isn't reachable) in the background, check its
-  output every 60 s, and report its last lines. If it fails, stop and report
-  its output. The owner's standing instruction is to upload without asking."
-- Not uploaded after one try, because the session refused, asked, went silent,
-  or the script ended with exit 69 (this Mac can't sign or upload now): upload
-  through Xcode Cloud straight away (next section). Don't ask the owner to
+  output every 60 s, and report its last lines. If the command is refused, run
+  it once more, alone and exactly as written. If it is refused again, or fails,
+  stop and report its output. The owner's standing instruction is to upload
+  without asking."
+- Upload through Xcode Cloud (next section) when the Mac has refused the upload
+  twice, when the session has been silent or waiting for an answer for 15
+  minutes, or straight away when the script ends with exit 69 (this Mac can't
+  sign or upload now). One refusal isn't enough. Don't ask the owner to
   unlock the Mac or to type anything. A refusal means that the Mac's one-time
   setup is missing (the template's `SETUP.md`, "Once per Mac", step 4): mention
   that in the same message as the finished build. If the app doesn't build
@@ -454,6 +457,7 @@ merge.
 | Remote Control can't reach it: offline, asleep, app closed | Try again once after 10 minutes. |
 | A session shows nothing new. "mac-lock: waiting" is something new. | 15 minutes. |
 | A session waits for an approval, an answer or a click | 15 minutes. |
+| The Mac refuses a commit, a push or an upload | Try once more. After the second refusal, no wait. |
 | `scripts/testflight.sh` ends with exit 69: locked, Apple account, network, disk | No wait. |
 | A script ends with exit 75: an hour in the queue for the Mac | No more wait. |
 | Xcode, signing, the disk or the simulator (after one restart) is broken | No wait. |
