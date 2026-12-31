@@ -30,6 +30,12 @@
       "Bash(git switch*)",
       "Bash(git reset*)",
       "Bash(git stash*)",
+      "Bash(xcrun simctl create*)",
+      "Bash(xcrun simctl clone*)",
+      "Bash(xcrun simctl delete*)",
+      "Bash(xcrun simctl erase*)",
+      "Bash(scripts/mac-setup.sh*)",
+      "Bash(./scripts/mac-setup.sh*)",
       "Read(./.env)",
       "Read(./.env.*)",
       "Edit(scripts/mac-git.sh)",
@@ -38,6 +44,8 @@
       "Write(scripts/mac-lock.sh)",
       "Edit(scripts/testflight.sh)",
       "Write(scripts/testflight.sh)",
+      "Edit(scripts/mac-setup.sh)",
+      "Write(scripts/mac-setup.sh)",
       "Edit(.claude/settings.json)",
       "Write(.claude/settings.json)"
     ]

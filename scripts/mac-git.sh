@@ -4,8 +4,9 @@
 # files without a per-session prompt, and a branch switch, commit or merge
 # deletes files and lock files; Claude Code running natively on the Mac can.
 # So every git write on the Mac goes through this script, which the repo's
-# .claude/settings.json pre-approves. Plain git checkout/switch/commit stay
-# denied for the coding agent.
+# .claude/settings.json pre-approves. Plain git checkout/switch/commit/push stay
+# denied for the coding agent, so that the limits below always apply. This
+# script is the owner's approved way to commit and push, not a way around that.
 #
 #   scripts/mac-git.sh status
 #   scripts/mac-git.sh sync <branch> [.sync/<file>.bundle]
@@ -19,7 +20,9 @@
 # reads results back with device_stage_files. Works on main and on plan/...
 # and claude/... branches (cloud threads can push only claude/...). Pushes only
 # those two kinds, never main and never with force; never rewrites history,
-# never discards uncommitted work. Commits use the Mac's own git identity (the
+# never discards uncommitted work. `sync` accepts uncommitted changes only if the
+# branch on origin already has exactly the same ones (a cloud thread pushed them
+# because the Mac couldn't). Commits use the Mac's own git identity (the
 # owner's user.name and user.email).
 set -euo pipefail
 
@@ -59,10 +62,32 @@ cmd_status() {
   ls "$SYNC" 2>/dev/null | sed 's/^/sync:   /' || true
 }
 
+# The current branch has uncommitted changes and origin's copy is ahead: move to
+# it only if every changed file is already identical there. Otherwise nothing
+# changes and it returns 1.
+adopt() {
+  local branch="$1" target="origin/$1" path paths=()
+  [ "$(git branch --show-current)" = "$branch" ] || return 1
+  git merge-base --is-ancestor HEAD "$target" || return 1
+  git diff --cached --quiet || return 1
+  while IFS= read -r -d '' path; do
+    path="${path:3}"
+    if [ -L "$path" ]; then return 1
+    elif [ -f "$path" ]; then
+      [ "$(git hash-object -- "$path")" = "$(git rev-parse -q --verify "$target:$path")" ] || return 1
+    else
+      ! git cat-file -e "$target:$path" 2>/dev/null || return 1
+    fi
+    paths+=("$path")
+  done < <(git status --porcelain -z --no-renames --untracked-files=all -- . ":(exclude)$SYNC")
+  git --literal-pathspecs add -A -- "${paths[@]}"
+  git read-tree -m -u HEAD "$target" || { git reset -q; return 1; }
+  git update-ref "refs/heads/$branch" "$target"
+}
+
 cmd_sync() {
   local branch="${1:-}" bundle="${2:-}"
   valid_branch "$branch" || die "sync: branch must be main, plan/... or claude/..., got '$branch'"
-  [ -z "$(dirty)" ] || { dirty; die "sync: working tree not clean; nothing changed"; }
 
   if [ -n "$bundle" ]; then
     in_sync_dir "$bundle" || die "sync: bundle must be a file under $SYNC/"
@@ -70,6 +95,10 @@ cmd_sync() {
     git fetch -q "$bundle" "$branch:refs/remotes/origin/$branch"
   else
     git fetch -q origin "$branch" || die "sync: can't fetch $branch from origin; pass a bundle"
+  fi
+
+  if [ -n "$(dirty)" ] && ! adopt "$branch"; then
+    dirty; die "sync: working tree not clean, and not the same as origin/$branch; no file changed"
   fi
 
   if git show-ref --verify -q "refs/heads/$branch"; then
@@ -142,5 +171,5 @@ case "${1:-}" in
   commit) shift; cmd_commit "$@" ;;
   push)   shift; cmd_push "$@" ;;
   clean)  cmd_clean ;;
-  *) sed -n '2,24p' "$0"; exit 2 ;;
+  *) sed -n '2,28p' "$0"; exit 2 ;;
 esac

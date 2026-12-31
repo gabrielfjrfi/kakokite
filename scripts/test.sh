@@ -10,11 +10,16 @@
 #   scripts/test.sh Suite1 Suite2 …        test-without-building, one -only-testing per name
 #   scripts/test.sh --plan <Full> …        the same on another test plan (build it with `--plan <Full> build` first)
 #   scripts/test.sh --plan <Full>          the whole of that plan, no -only-testing
+#   scripts/test.sh restart-simulator      shut down and start that simulator, nothing else
 #   scripts/test.sh --mac …                any of the above on this Mac (platform=macOS),
 #                                          for an app that has a Mac version
 #
 # Only one app builds or tests on this Mac at a time: it waits its turn
 # (scripts/mac-lock.sh; exit 75 after an hour of waiting).
+#
+# If the simulator itself is stuck, it is restarted and the run repeated, once.
+# That happens while this script holds the lock, so no other app's tests are
+# running on it.
 #
 # A name without "/" goes to the unit test target, or to the UI test target
 # when it ends in "UITests"; a name with "/" is used as it is
@@ -61,6 +66,21 @@ common=(
 
 [[ -z "$plan" ]] || common+=(-testPlan "$plan")
 
+# Never longer than four minutes, even if the simulator doesn't answer.
+restart_simulator() {
+    echo "restarting the $SIMULATOR simulator"
+    perl -e 'alarm 60; exec @ARGV' xcrun simctl shutdown "$SIMULATOR" 9>&- >/dev/null 2>&1 || true
+    perl -e 'alarm 180; exec @ARGV' xcrun simctl bootstatus "$SIMULATOR" -b 9>&- >/dev/null 2>&1
+}
+
+if [[ "${1:-}" == "restart-simulator" ]]; then
+    source scripts/mac-lock.sh
+    mac_lock "$SCHEME simulator restart"
+    restart_simulator || { echo "test.sh: the $SIMULATOR simulator didn't start" >&2; exit 1; }
+    echo "the $SIMULATOR simulator is running"
+    exit 0
+fi
+
 command=(xcodebuild)
 if [[ "${1:-}" == "build" ]]; then
     action=(build-for-testing)
@@ -103,8 +123,19 @@ echo "destination: $where, test plan ${plan:-(scheme default)}"
 source scripts/mac-lock.sh
 mac_lock "$SCHEME $label"
 
-status=0
-"${command[@]}" "${action[@]}" ${common[@]+"${common[@]}"} 9>&- > "$log" 2>&1 || status=$?
+run() {
+    status=0
+    "${command[@]}" "${action[@]}" ${common[@]+"${common[@]}"} 9>&- > "$log" 2>&1 || status=$?
+}
+run
+simulator_trouble='Too many open files|Unable to boot|Failed to boot|CoreSimulatorService connection|Simulator device failed to|Test runner never began executing|Failed to prepare device'
+if [[ "$status" -ne 0 && "$destination" == *Simulator* && "${command[0]}" == xcodebuild ]] && grep -Eq "$simulator_trouble" "$log"; then
+    grep -Em1 "$simulator_trouble" "$log" | cut -c1-300
+    mv "$log" "${log%.log}-first-try.log"
+    [[ -z "$results" ]] || rm -rf "$results"
+    restart_simulator || echo "the $SIMULATOR simulator didn't start; trying the run anyway"
+    run
+fi
 
 # Swift Testing's and XCTest's totals (empty "Executed 0 tests" lines left
 # out), or the build's result.

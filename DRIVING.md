@@ -22,9 +22,9 @@ it to follow this file.
 | `status` | A short summary: what's being built, open pull request, latest TestFlight build, open questions for you, what's next. |
 | `release` | The coordinator works through `RELEASE.md`, fills in everything it can, and gives you a short list of what only you can do in App Store Connect. |
 
-Your only manual step is trying the TestFlight builds on your phone. While a
-plan runs, keep your Mac
-awake with the Claude desktop app open, and click Allow the first time Xcode
+Your only manual step is trying the TestFlight builds on your phone. Work is
+quicker and more thorough with your Mac awake, plugged in, unlocked and the
+Claude desktop app open, but it goes on without it. Click Allow the first time Xcode
 asks about a new app's project.
 
 ## What the coordinator does on its own
@@ -36,8 +36,7 @@ asks about a new app's project.
   core logic (rules, calculations, parsing, syncing). Otherwise it deletes
   both and says so in `ARCHITECTURE.md`.
 - Starts the coding agent on your Mac for each plan and stops it after the
-  review. If Remote Control is unavailable, it gives you the prompt to paste
-  into Xcode's agent instead.
+  review.
 - Picks plan numbers, creates `plan/NNN-...` branches, commits, pushes, opens
   pull requests, and keeps your Mac and GitHub in sync. Git on
   your Mac runs only through `scripts/mac-git.sh` in the Remote Control
@@ -46,8 +45,10 @@ asks about a new app's project.
 - Merges each pull request once its tests pass on your Mac, and uploads `main`
   to TestFlight from there (`scripts/testflight.sh`) after a merge that changes
   the app. Then it tells you to update your phone and what to check.
-- Uses Xcode Cloud only when your Mac isn't available: its 25 free hours a
-  month are shared by all your apps (`plans/README.md`).
+- Moves to Xcode Cloud by itself when your Mac is offline, asleep, locked or
+  stuck, after 15 minutes at most, or an hour if another app keeps the Mac busy,
+  and tells you afterwards. Only then: its 25 free hours a month are shared by
+  all your apps (`plans/README.md`, "When the Mac isn't available").
 - Chooses lite or full plans, and splits work so each pull request is small
   enough to judge from its screenshots.
 - Reads the test results. A failure becomes a fix plan without asking you,
@@ -72,9 +73,10 @@ Only these, as a short question with a recommended answer:
   user sees, how it looks (the mockups and app icon), anything that changes
   `PRODUCT.md` or the mockups.
 - Approvals for steps that can't be undone or cost money: App Store
-  submission and release, paid services (Xcode Cloud hours too), server
-  deploys, adding a third-party dependency, deleting data or files outside the
-  plan. Merging and TestFlight uploads need no approval.
+  submission and release, paid services (buying more Xcode Cloud hours too; the
+  free ones need no approval), server deploys, adding a third-party dependency, deleting data or files outside the
+  plan. Merging, TestFlight uploads (from the Mac or Xcode Cloud) and routine
+  steps on your Mac need no approval.
 - Things only you can do: Apple Developer and App Store Connect settings,
   signing, account keys, testing on your phone.
 
