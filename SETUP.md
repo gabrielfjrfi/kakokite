@@ -17,11 +17,28 @@ previews) through Xcode's MCP server. Set this up once:
 3. The first time the agent opens a project, Xcode asks you to approve Claude
    Code and its access to that project's folder: click Allow. Approving the
    agent is once; folder access is once per app.
+4. Give Claude your standing permission for the routine steps: commit and push of
+   `plan/...` and `claude/...` branches, tests, the simulator and TestFlight
+   uploads. Without it a session on the Mac can refuse them or stop to ask, even
+   if the repo's own settings and docs allow them. Only you can do this, in
+   Terminal, in your copy of this template:
+
+   ```
+   cd ~/Xcode/ios-app-template && git pull --ff-only && scripts/mac-setup.sh
+   ```
+
+   It shows what it adds to `~/.claude/settings.json` and `~/.claude/CLAUDE.md`,
+   and keeps a backup of both. It never allows pushing `main`, force-pushing or
+   App Store releases. It also lists the app folders that Claude Code doesn't
+   trust yet: run `claude` once in each of those and accept.
 
 Remote Control folders are added per app (step 3 below): adding the parent
 `~/Xcode` folder is not enough.
 
-While a plan runs, keep the Mac awake and the Claude desktop app open.
+In the Claude desktop app, Settings > Claude Code, set "Keep computer awake for
+Claude Code" to "While Remote Control is on". A Mac with its lid closed on battery
+still sleeps, and a locked one may not be able to upload: Xcode Cloud then takes
+over (`plans/README.md`, "When the Mac isn't available").
 
 ## Per app
 
@@ -131,11 +148,13 @@ Rules for you:
 - Implementation: for each plan, start a Remote Control session on my Mac in
   ~/Xcode/<AppName> with the prompt in plans/README.md ("Prompt for the coding
   agent"). It uses Xcode's MCP tools and reports back; review as soon as it
-  does, then stop the session so folder access returns. If Remote Control
-  isn't available, give me that prompt to paste into Xcode's agent instead.
+  does, then stop the session so folder access returns.
+- Take each plan all the way to TestFlight without me. If my Mac is offline,
+  asleep, locked or waiting for a click, don't ask me: move to Xcode Cloud as
+  plans/README.md says ("When the Mac isn't available") and tell me afterwards.
 - Git mechanics: write plans and push from your cloud clone. On my Mac,
   every git write goes through scripts/mac-git.sh in the Remote Control
-  session, with bundles in .sync/ ("Git on the Mac" in plans/README.md).
+  session, which commits and pushes the plan's branch itself, with bundles in .sync/ ("Git on the Mac" in plans/README.md).
   Never leave my Mac and origin diverged after a review.
 - Tests: only through scripts/test.sh on the simulator, never on a device,
   in tiers (touched suites while working, the whole unit plan before every

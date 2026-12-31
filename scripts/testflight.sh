@@ -2,7 +2,8 @@
 # Archive main and upload it to TestFlight (internal testing), run by the
 # Remote Control agent on the owner's Mac with the Apple account signed in to
 # Xcode. This is the normal way to TestFlight; Xcode Cloud is the backup for
-# when the Mac isn't available. Claude decides when to upload, without asking
+# when the Mac isn't available. Exit 69 means that this Mac can't sign or upload
+# now (locked, Apple account, network, disk): use Xcode Cloud. Claude decides when to upload, without asking
 # (plans/README.md, "TestFlight builds"). App Store release needs the owner.
 #
 #   scripts/testflight.sh [--no-upload] [--only iOS|macOS] [.sync/main.bundle]
@@ -80,6 +81,18 @@ cat > "$WORK/ExportOptions.plist" <<PLIST
 </plist>
 PLIST
 
+# Runs xcodebuild and keeps its output, so that can_not() can tell a Mac that
+# can't sign or upload from an app that doesn't build.
+xcode() { xcodebuild "$@" 9>&- 2>&1 | tee "$WORK/xcodebuild.log" 9>&-; }
+MAC_TROUBLE='User interaction is not allowed|errSecInteractionNotAllowed|errSecInternalComponent|App Store Connect access for|No Accounts|No signing certificate|Unable to log in|session has expired|Internet connection appears to be offline|network connection was lost|The request timed out|No space left on device'
+can_not() {
+  if grep -Eiq "$MAC_TROUBLE" "$WORK/xcodebuild.log"; then
+    echo "testflight: $1. This Mac can't sign or upload now (locked, Apple account, network or disk): use Xcode Cloud (plans/README.md, \"When the Mac isn't available\")" >&2
+    exit 69
+  fi
+  die "$1${2:+ ($2)}"
+}
+
 # Files inside an app that name this Mac's home folder.
 home_paths() {
   LC_ALL=C grep -rlaF -- "$HOME/" "$1" || true
@@ -92,7 +105,7 @@ for ENTRY in "${BUILDS[@]}"; do
   ARCHIVE="$WORK/$PLATFORM.xcarchive"
 
   echo "testflight: archiving $SCHEME for $PLATFORM, main $COMMIT as build $BUILD"
-  xcodebuild archive \
+  xcode archive \
     "$PROJECT_FLAG" "$PROJECT" \
     -scheme "$SCHEME" \
     -configuration Release \
@@ -101,8 +114,8 @@ for ENTRY in "${BUILDS[@]}"; do
     -derivedDataPath "$WORK/DerivedData" \
     -allowProvisioningUpdates \
     -quiet \
-    CURRENT_PROJECT_VERSION="$BUILD" 9>&- \
-    || die "$PLATFORM archive failed; $PLATFORM not uploaded"
+    CURRENT_PROJECT_VERSION="$BUILD" \
+    || can_not "$PLATFORM archive failed; $PLATFORM not uploaded"
 
   APPS="$ARCHIVE/Products/Applications"
   [ -d "$APPS" ] || die "the $PLATFORM archive has no app; $PLATFORM not uploaded"
@@ -110,13 +123,13 @@ for ENTRY in "${BUILDS[@]}"; do
   [ -z "$FOUND" ] || { echo "${FOUND//"$WORK"\//}" >&2; die "these files of the $PLATFORM app name this Mac's home folder; $PLATFORM not uploaded"; }
 
   echo "testflight: exporting $PLATFORM ($DEST)"
-  xcodebuild -exportArchive \
+  xcode -exportArchive \
     -archivePath "$ARCHIVE" \
     -exportOptionsPlist "$WORK/ExportOptions.plist" \
     -exportPath "$WORK/export-$PLATFORM" \
     -allowProvisioningUpdates \
-    -quiet 9>&- \
-    || die "$PLATFORM export/upload failed (is the Apple account signed in to Xcode > Settings > Accounts? Too low a build number means scripts/cloud-build-number is out of date)"
+    -quiet \
+    || can_not "$PLATFORM export/upload failed" "too low a build number means scripts/cloud-build-number is out of date: add 1 and try again"
 
   VERSION="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleShortVersionString' "$ARCHIVE/Info.plist" 2>/dev/null || echo '?')"
   if [ "$UPLOAD" = 1 ]; then
